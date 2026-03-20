@@ -1,0 +1,141 @@
+version: '3.8'
+
+services:
+  # .NET AI Development Platform API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-dev-platform-api
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000;https://+:5001
+      ConnectionStrings__DefaultConnection: "Server=mssql;Database=AiDevPlatform;User=sa;Password=DevPassword123!;"
+      LlmConfig__Provider: openai
+      LlmConfig__ApiKey: ${OPENAI_API_KEY}
+      LlmConfig__Model: gpt-4
+      LlmConfig__MaxTokens: 4000
+      LlmConfig__Temperature: 0.7
+      VectorDbConfig__Provider: qdrant
+      VectorDbConfig__Endpoint: http://qdrant:6333
+      VectorDbConfig__EmbeddingModel: text-embedding-3-small
+      VectorDbConfig__ApiKey: ${OPENAI_EMBEDDING_KEY}
+      CacheConfig__Provider: redis
+      CacheConfig__ConnectionString: redis:6379
+      Logging__LogLevel__Default: Information
+      Logging__LogLevel__Microsoft: Warning
+    depends_on:
+      mssql:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+  # SQL Server Database
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ai-dev-platform-mssql
+    environment:
+      ACCEPT_EULA: Y
+      SA_PASSWORD: DevPassword123!
+      MSSQL_PID: Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql/data
+      - ./scripts/init-db.sql:/tmp/init-db.sql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "DevPassword123!", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+  # Qdrant Vector Database
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: ai-dev-platform-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    environment:
+      QDRANT_API_KEY: ${QDRANT_API_KEY:-your-qdrant-api-key}
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - qdrant_snapshots:/qdrant/snapshots
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: ai-dev-platform-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-redis-dev-password}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+    networks:
+      - ai-network
+    restart: unless-stopped
+
+  # Optional: Seed data service (runs once on startup)
+  seed-data:
+    build:
+      context: .
+      dockerfile: Dockerfile.seed
+    container_name: ai-dev-platform-seed
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=mssql;Database=AiDevPlatform;User=sa;Password=DevPassword123!;"
+      VectorDbConfig__Endpoint: http://qdrant:6333
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    depends_on:
+      mssql:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    networks:
+      - ai-network
+    restart: on-failure
+
+volumes:
+  mssql_data:
+    driver: local
+  qdrant_data:
+    driver: local
+  qdrant_snapshots:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  ai-network:
+    driver: bridge

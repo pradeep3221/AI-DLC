@@ -244,5 +244,11 @@ backend/dotnet/[project-type]/[project-name]/
 ## References for prompts, skills and mcp for .net development
 https://devblogs.microsoft.com/dotnet/extend-your-coding-agent-with-dotnet-skills/
 https://github.com/microsoft/skills
+    /plugin marketplace add dotnet/skills
+    
+https://github.com/github/awesome-copilot/tree/main/instructions
+    https://github.com/SebastienDegodez/copilot-instructions
 MCP connector:
     Microsoft Learn - https://learn.microsoft.com/api/mcp 
+
+Cursor Rules, Skills, ubagents, Hooks, MCP: https://cursor.directory/plugins/dotnet

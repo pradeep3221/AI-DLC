@@ -1,0 +1,33 @@
+# Generate Entity Model
+
+## Context
+- **Project**: {{Project}}
+- **Feature**: {{FeatureName}}
+- **Database**: {{DatabaseType}}
+- **Relationships**: {{Relationships}}
+- **Validation Rules**: {{ValidationRules}}
+
+## Task
+Generate a production-ready Entity Framework Core entity class for {{FeatureName}}.
+
+## Requirements
+1. ✅ Proper data annotations for EF Core
+2. ✅ Validation attributes
+3. ✅ Navigation properties for relationships
+4. ✅ Constructor initialization
+5. ✅ Value objects for complex types
+6. ✅ Soft delete support if needed
+7. ✅ Audit fields (CreatedAt, ModifiedAt)
+
+## Best Practices to Follow
+- Use value objects for aggregates
+- Keep entities focused on domain logic
+- Use constructor for required fields
+- Add factory methods for complex creation
+- Implement equality by ID for root aggregates
+
+## Output
+1. Entity class with all properties
+2. Configuration class for EF Core
+3. Any required value objects
+4. Explanation of design decisions

@@ -1,0 +1,36 @@
+# Generate API Endpoint
+
+## Context
+- **Project**: {{Project}}
+- **Entity**: {{EntityName}}
+- **Database Model**: {{DatabaseModel}}
+- **Standards**: {{CodingStandards}}
+
+## Task
+Generate a production-ready ASP.NET Core API endpoint for the {{EntityName}} entity.
+
+## Requirements
+1. ✅ RESTful endpoint design (GET, POST, PUT, DELETE)
+2. ✅ Input validation with FluentValidation
+3. ✅ Error handling with ProblemDetails
+4. ✅ Async/await patterns throughout
+5. ✅ Proper HTTP status codes
+6. ✅ Logging at key points
+7. ✅ Unit testable design with dependency injection
+
+## Related Implementations
+{{SimilarImplementations}}
+
+## Architecture Standards
+- Use IMediator pattern if available
+- Inject dependencies through constructor
+- Follow clean code principles
+- Return DTO objects, not entities
+- Implement proper error handling
+
+## Output
+Provide:
+1. Controller class with endpoints
+2. DTOs for requests/responses
+3. Validators using FluentValidation
+4. Unit test stubs
