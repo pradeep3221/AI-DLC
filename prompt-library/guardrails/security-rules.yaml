@@ -1,0 +1,138 @@
+# ============================================================================
+# Security Rules
+# ============================================================================
+# File:    security-rules.yaml
+# Version: 1.0.0
+# Purpose: Enforce security best practices across all AI-DLC projects,
+#          aligned with OWASP Top 10 and industry standards.
+# Updated: 2026-03-21
+# Scope:   All AI-DLC projects
+# ============================================================================
+
+version: "1.0.0"
+updated: "2026-03-21"
+
+# ============================================================================
+# 1. OWASP Top 10 Compliance
+# ============================================================================
+owasp_compliance:
+
+  # --- A01: Broken Access Control -------------------------------------------
+  broken_access_control:
+    - id: SEC-001
+      severity: critical
+      rule: "All endpoints must enforce authentication and authorization"
+      check: "No controller/route handler without auth middleware or [Authorize] attribute"
+
+    - id: SEC-002
+      severity: critical
+      rule: "Implement principle of least privilege"
+      check: "Role-based or policy-based access control on every mutation endpoint"
+
+    - id: SEC-003
+      severity: high
+      rule: "Deny by default"
+      check: "Unauthenticated access only for health, OpenAPI, and explicitly public endpoints"
+
+  # --- A02: Cryptographic Failures ------------------------------------------
+  cryptographic_failures:
+    - id: SEC-010
+      severity: critical
+      rule: "No hardcoded secrets, keys, or connection strings in source code"
+      check: "Secrets sourced from environment variables, Key Vault, or secrets manager"
+
+    - id: SEC-011
+      severity: high
+      rule: "Use TLS 1.2+ for all external communication"
+
+    - id: SEC-012
+      severity: high
+      rule: "Hash passwords with bcrypt/argon2 — never MD5 or SHA-1"
+
+  # --- A03: Injection -------------------------------------------------------
+  injection:
+    - id: SEC-020
+      severity: critical
+      rule: "Use parameterised queries — no string concatenation for SQL"
+      check: "All ORM usage or parameterised ADO.NET / psycopg"
+
+    - id: SEC-021
+      severity: critical
+      rule: "Validate and sanitise all user input"
+      check: "Input validation on every controller/route accepting request bodies"
+
+  # --- A05: Security Misconfiguration ---------------------------------------
+  security_misconfiguration:
+    - id: SEC-030
+      severity: high
+      rule: "Disable detailed error messages in production"
+      check: "No stack traces in HTTP responses when ENVIRONMENT != development"
+
+    - id: SEC-031
+      severity: high
+      rule: "Set security headers"
+      check: "X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Content-Security-Policy"
+
+    - id: SEC-032
+      severity: medium
+      rule: "CORS must be explicitly configured — no wildcard in production"
+
+  # --- A07: Cross-Site Scripting (XSS) -------------------------------------
+  xss:
+    - id: SEC-040
+      severity: high
+      rule: "Encode output in all HTML templates"
+      check: "Framework auto-escaping enabled; no raw HTML injection"
+
+    - id: SEC-041
+      severity: high
+      rule: "Content-Security-Policy header set"
+
+  # --- A09: Security Logging and Monitoring Failures ------------------------
+  logging_and_monitoring:
+    - id: SEC-050
+      severity: medium
+      rule: "Log authentication events (login, logout, failures)"
+      check: "Structured logs include userId, action, timestamp, IP"
+
+    - id: SEC-051
+      severity: medium
+      rule: "Never log sensitive data"
+      check: "No passwords, tokens, PII, or credit card numbers in logs"
+
+# ============================================================================
+# 2. Dependency Security
+# ============================================================================
+dependency_security:
+  - id: SEC-060
+    severity: high
+    rule: "No known-vulnerable dependencies"
+    check: "CI pipeline runs dotnet list package --vulnerable, pip audit, or npm audit"
+
+  - id: SEC-061
+    severity: medium
+    rule: "Pin dependency versions"
+    check: "Lock files committed (packages.lock.json, poetry.lock, package-lock.json)"
+
+# ============================================================================
+# 3. API Security
+# ============================================================================
+api_security:
+  - id: SEC-070
+    severity: high
+    rule: "Rate limiting on public endpoints"
+
+  - id: SEC-071
+    severity: high
+    rule: "Request size limits configured"
+    check: "Max request body <= 10 MB for APIs, <= 100 MB for file uploads"
+
+  - id: SEC-072
+    severity: medium
+    rule: "API keys and tokens transmitted in headers, never in query strings"
+
+# ============================================================================
+# 4. Quality Gate
+# ============================================================================
+quality_gate:
+  minimum_passing: "Zero critical, zero high. Medium issues must have filed remediation tickets."

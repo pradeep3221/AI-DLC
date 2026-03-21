@@ -1,16 +1,17 @@
-# Prompt Library Configuration
+# ============================================================================
+# AI-DLC Prompt Library Configuration
+# ============================================================================
+# File:    prompt-library-config.yaml
+# Version: 1.0.0
+# Purpose: Central configuration for Prompt-as-Code execution
+# Updated: 2026-03-20
+#
+# Usage:
+#   - Load with your preferred YAML parser
+#   - Override per-environment with .env.development.yaml / .env.production.yaml
+#   - See prompt-library/docs/USER-GUIDE.md for detailed usage instructions
+# ============================================================================
 
----
-
-**File**: `prompt-library-config.yaml`  
-**Version**: 1.0.0  
-**Purpose**: Central configuration for Prompt-as-Code execution
-
----
-
-## Configuration Structure
-
-```yaml
 # ============================================================================
 # AI-DLC Prompt Library Configuration
 # ============================================================================
@@ -27,12 +28,12 @@ global:
   default_language: "python"
   default_framework: "fastapi"
   default_project_type: "greenfield"
-  
+
   # Streaming configuration
   streaming:
     enabled: true
     chunk_size: 1024
-  
+
   # Caching
   caching:
     enabled: true
@@ -53,7 +54,7 @@ ai_tools:
     streaming_compatible: true
     cost_per_1k_input: 0.03
     cost_per_1k_output: 0.06
-  
+
   claude-3:
     name: "Claude 3.5 Sonnet"
     model: "claude-3-5-sonnet-20241022"
@@ -65,7 +66,7 @@ ai_tools:
     streaming_compatible: true
     cost_per_1k_input: 0.003
     cost_per_1k_output: 0.015
-  
+
   copilot:
     name: "GitHub Copilot"
     integration: "vscode"
@@ -74,7 +75,7 @@ ai_tools:
       - chat
       - file_context
     streaming_compatible: true
-  
+
   cursor:
     name: "Cursor AI"
     integration: "vscode"
@@ -102,7 +103,7 @@ languages:
     orm:
       - entity-framework-core
     package_manager: nuget
-  
+
   python:
     name: "Python"
     versions:
@@ -117,7 +118,7 @@ languages:
     orm:
       - sqlalchemy
     package_manager: pip
-  
+
   java:
     name: "Java"
     versions:
@@ -130,7 +131,7 @@ languages:
       - testng
     orm:
       - jpa-hibernate
-  
+
   javascript:
     name: "JavaScript"
     frameworks:
@@ -140,7 +141,7 @@ languages:
     testing:
       - jest
       - mocha
-  
+
   typescript:
     name: "TypeScript"
     frameworks:
@@ -155,45 +156,89 @@ languages:
 # SDLC Phases Configuration
 # ============================================================================
 sdlc_phases:
+  planning:
+    name: "Planning & Estimation"
+    folder: "sdlc/01-planning"
+    prompts:
+      - effort-estimation
+      - sprint-planning
+      - roadmap-generation
+      - risk-assessment
+
   requirements:
     name: "Requirements & Analysis"
+    folder: "sdlc/02-requirements"
     prompts:
+      - requirements-gathering
       - functional-spec
       - user-story-generation
       - acceptance-criteria
-      - requirements-validation
-  
+
   architecture:
     name: "Architecture & Design"
+    folder: "sdlc/03-architecture"
     prompts:
+      - architecture-decision
       - system-design
       - api-design
-      - database-design
-      - domain-modeling
-  
+      - c4-diagrams
+      - data-modeling
+      - uml-diagrams
+
   development:
     name: "Development (Bolts)"
+    folder: "sdlc/04-development"
     prompts:
+      - bolt-sprint
       - code-generation
       - refactoring
-      - optimization
       - standards-enforcement
-  
+
   testing:
     name: "Testing & QA"
+    folder: "sdlc/05-testing"
     prompts:
       - unit-test-generation
-      - integration-test
-      - e2e-test
+      - integration-test-generation
+      - e2e-test-generation
       - test-data-generation
-  
+
+  review:
+    name: "Code Review & Quality"
+    folder: "sdlc/06-review"
+    prompts:
+      - code-review
+      - pr-review
+      - security-review
+      - style-guide-review
+      - performance-review
+
   devops:
     name: "DevOps & Deployment"
+    folder: "sdlc/07-devops"
     prompts:
-      - infrastructure-setup
-      - ci-cd-pipeline
-      - monitoring-alerting
-      - container-config
+      - cicd-pipeline
+      - dockerfile-generation
+      - k8s-manifests
+      - terraform-iac
+      - monitoring-observability
+
+  documentation:
+    name: "Documentation & Knowledge"
+    folder: "sdlc/08-documentation"
+    prompts:
+      - api-documentation
+      - adr-generation
+      - runbook-generation
+      - changelog-generation
+
+  operations:
+    name: "Operations & Reliability"
+    folder: "sdlc/09-operations"
+    prompts:
+      - incident-analysis
+      - post-mortem-template
+      - sla-monitoring
 
 # ============================================================================
 # Project Type Configurations
@@ -206,7 +251,7 @@ project_types:
       - domain-driven-design
       - api-first-development
     typical_duration_days: 30
-  
+
   legacy-modernization:
     name: "Legacy Modernization & Maintenance"
     key_prompts:
@@ -215,7 +260,7 @@ project_types:
       - reverse-engineering
       - business-logic-extraction
     typical_duration_days: 90
-  
+
   cloud-migration:
     name: "Cloud Migration & Optimization"
     key_prompts:
@@ -224,7 +269,7 @@ project_types:
       - replatforming-strategy
       - cost-optimization
     typical_duration_days: 60
-  
+
   digital-transformation:
     name: "Digital Transformation"
     key_prompts:
@@ -245,7 +290,21 @@ agents:
       - analyze-requirements
       - create-task-breakdown
       - estimate-effort
-  
+      - sprint-planning
+      - roadmap-generation
+      - risk-assessment
+
+  architect:
+    name: "Architecture Agent"
+    description: "Designs system architecture and produces diagrams"
+    prompts:
+      - architecture-decision
+      - system-design
+      - api-design
+      - c4-diagrams
+      - data-modeling
+      - uml-diagrams
+
   developer:
     name: "Developer Agent"
     description: "Generates production-ready code"
@@ -253,30 +312,36 @@ agents:
       - code-generation
       - refactoring
       - testing
-  
+
   reviewer:
     name: "Reviewer Agent"
     description: "Reviews code quality and compliance"
     prompts:
       - code-review
+      - pr-review
       - security-review
+      - style-guide-review
       - performance-review
-  
+
   tester:
     name: "Tester Agent"
     description: "Creates comprehensive test coverage"
     prompts:
-      - test-generation
+      - unit-test-generation
+      - integration-test-generation
+      - e2e-test-generation
       - test-data-generation
       - edge-case-testing
-  
+
   devops:
     name: "DevOps Agent"
     description: "Handles infrastructure and deployment"
     prompts:
-      - infrastructure-setup
-      - ci-cd-configuration
-      - deployment-strategy
+      - cicd-pipeline
+      - dockerfile-generation
+      - k8s-manifests
+      - terraform-iac
+      - monitoring-observability
 
 # ============================================================================
 # Prompt Preferences
@@ -289,7 +354,7 @@ prompts:
     include_tests: true
     test_coverage_target: 80
     add_documentation: true
-  
+
   code-review:
     ai_tool: "claude-3"
     temperature: 0.2
@@ -298,7 +363,42 @@ prompts:
       - performance
       - security
       - maintainability
-  
+
+  security-review:
+    ai_tool: "claude-3"
+    temperature: 0.2
+    checklist_items:
+      - injection
+      - authentication
+      - authorization
+      - data-protection
+      - input-validation
+      - dependencies
+      - api-security
+
+  style-guide-review:
+    ai_tool: "claude-3"
+    temperature: 0.2
+    checklist_items:
+      - naming-conventions
+      - formatting
+      - code-organization
+      - documentation
+      - language-idioms
+      - design-principles
+
+  performance-review:
+    ai_tool: "claude-3"
+    temperature: 0.2
+    checklist_items:
+      - algorithmic-complexity
+      - database-access
+      - memory-management
+      - concurrency
+      - caching
+      - network-io
+      - scalability
+
   architecture-design:
     ai_tool: "claude-3"
     temperature: 0.4
@@ -311,52 +411,78 @@ prompts:
 guardrails:
   enabled: true
   rules_path: "./prompt-library/guardrails"
-  
+
   coding_standards:
     - name: "Code Coverage"
       minimum: 80
       critical: true
-    
+
     - name: "Complexity"
       maximum_cyclomatic: 15
       critical: true
-    
+
     - name: "Documentation"
       minimum_coverage: 90
       critical: false
-  
+
   security:
     - name: "OWASP Top 10"
       check_enabled: true
       critical: true
-    
+
     - name: "Dependency Scanning"
       check_enabled: true
       critical: true
-    
+
     - name: "Secret Detection"
       check_enabled: true
       critical: true
-  
+
   performance:
     - name: "API Response Time"
       target_ms: 500
       critical: true
-    
+
     - name: "Database Query Time"
       target_ms: 1000
       critical: true
-  
+
   compliance:
     - name: "GDPR Compliance"
       check_enabled: true
       critical: true
 
+  # Hallucination & Assumption Prevention
+  hallucination_prevention:
+    enabled: true
+    severity: strict          # off | warn | strict
+    apply_to_all_prompts: true
+    rules_file: "guardrails/hallucination-prevention.yaml"
+    inject_anchors:
+      pre_instruction: true   # Inject factual accuracy rules before prompts
+      post_verification: true  # Inject self-check checklist after prompts
+    categories:
+      fabrication_prevention:
+        enabled: true
+        severity: critical     # Block output on violation
+      assumption_prevention:
+        enabled: true
+        severity: high
+      confidence_signaling:
+        enabled: true
+        severity: medium
+      verification_checkpoints:
+        enabled: true
+        severity: high
+      grounding_techniques:
+        enabled: true
+        severity: medium
+
 # ============================================================================
 # Workflow Definitions
 # ============================================================================
 workflows:
-  
+
   greenfield-development:
     name: "Greenfield Development Workflow"
     project_type: greenfield
@@ -367,35 +493,38 @@ workflows:
           - new-project-setup
           - api-design
         duration_hours: 4
-      
+
       - name: "Development"
         agent: developer
         prompts:
           - code-generation
           - unit-test-generation
         duration_hours: 8
-      
+
       - name: "Review"
         agent: reviewer
         prompts:
           - code-review
+          - pr-review
           - security-review
-        duration_hours: 2
-      
+          - style-guide-review
+          - performance-review
+        duration_hours: 3
+
       - name: "Testing"
         agent: tester
         prompts:
           - integration-test
           - e2e-test
         duration_hours: 4
-      
+
       - name: "Deployment"
         agent: devops
         prompts:
           - ci-cd-pipeline
           - container-config
         duration_hours: 2
-  
+
   legacy-modernization:
     name: "Legacy Modernization Workflow"
     project_type: legacy-modernization
@@ -406,21 +535,21 @@ workflows:
           - code-health-assessment
           - inventory-discovery
         duration_hours: 16
-      
+
       - name: "Planning"
         agent: planner
         prompts:
           - business-logic-extraction
           - modernization-roadmap
         duration_hours: 8
-      
+
       - name: "Modernization Sprints"
         agent: developer
         prompts:
           - refactoring
           - test-generation
         duration_hours: 40
-      
+
       - name: "Validation"
         agent: tester
         prompts:
@@ -438,16 +567,16 @@ execution:
       - "console"
       - "file"
       - "structured_logs"
-  
+
   monitoring:
     enabled: true
     metrics_collection: true
     error_tracking: true
-  
+
   parallelization:
     enabled: true
     max_parallel_tasks: 4
-  
+
   retry_policy:
     enabled: true
     max_retries: 3
@@ -462,13 +591,13 @@ context:
     - "architecture/*.md"
     - "docs/*.md"
     - "README.md"
-  
+
   # Context memory settings
   memory:
     enabled: true
     max_conversation_turns: 20
     context_window_percentage: 30  # Use 30% of token budget for context
-  
+
   # Embedding and retrieval
   embeddings:
     enabled: true
@@ -498,7 +627,7 @@ examples:
       - languages/python/code-generation-python
       - sdlc/development/code-generation
       - sdlc/testing/unit-test-generation
-  
+
   # Example 2: Modernize legacy .NET application
   example_2:
     name: "Modernize Legacy .NET Application"
@@ -513,79 +642,6 @@ examples:
 # Documentation & Help
 # ============================================================================
 documentation:
-  readme: "docs/README.md"
   user_guide: "docs/USER-GUIDE.md"
   contributing: "docs/CONTRIBUTION-GUIDE.md"
-  faq: "docs/FAQ.md"
-  api_docs: "docs/API-DOCUMENTATION.md"
-```
-
----
-
-## Usage Examples
-
-### Load Entire Workflow
-```bash
-# Use the greenfield development workflow
-source prompt-library-config.yaml
-execute-workflow: greenfield-development
-```
-
-### Use Specific Prompt with Configuration
-```bash
-# Execute code generation with Python + FastAPI defaults
-prompt-library-config.yaml:
-  language: python
-  framework: fastapi
-  ai_tool: gpt-4
-  execute: sdlc/development/code-generation
-```
-
-### Custom Configuration Override
-```bash
-# Use different AI tool for code review
-execute-prompt:
-  prompt: code-review
-  ai_tool: claude-3  # Override default
-  temperature: 0.2
-  include_checklist: true
-```
-
----
-
-## Configuration Validation
-
-When loading configuration:
-- ✅ Validate YAML syntax
-- ✅ Verify all referenced prompts exist
-- ✅ Check AI tool availability
-- ✅ Validate language/framework combinations
-- ✅ Ensure guardrails are consistent
-
----
-
-## Environment-Specific Configurations
-
-### Development Environment
-```yaml
-# .env.development.yaml
-environment: development
-ai_tools:
-  default: claude-3  # Lower cost for testing
-  streaming: false
-guardrails:
-  enabled: false  # Relaxed for faster iteration
-```
-
-### Production Environment
-```yaml
-# .env.production.yaml
-environment: production
-ai_tools:
-  default: gpt-4
-  streaming: true
-guardrails:
-  enabled: true
-  critical_only: true
-```
-
+  versioning: "docs/VERSIONING-STRATEGY.md"

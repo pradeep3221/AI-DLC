@@ -1,0 +1,98 @@
+# GitHub Actions workflow for prompt library CI/CD
+
+name: Prompt Library CI
+
+on:
+  push:
+    paths:
+      - 'prompt-library/**'
+  pull_request:
+    paths:
+      - 'prompt-library/**'
+
+jobs:
+  validate-frontmatter:
+    name: Validate Prompt Metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate frontmatter
+        run: python prompt-library/scripts/validate_frontmatter.py --strict
+
+  lint-guardrails:
+    name: Lint Guardrail Files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Validate YAML guardrails
+        run: |
+          python -c "
+          import yaml, sys
+          from pathlib import Path
+          errors = 0
+          for f in Path('prompt-library/guardrails').glob('*.yaml'):
+              try:
+                  yaml.safe_load(f.read_text())
+                  print(f'PASS {f.name}')
+              except Exception as e:
+                  print(f'FAIL {f.name}: {e}')
+                  errors += 1
+          sys.exit(errors)
+          "
+
+  test-prompts:
+    name: Run Prompt Tests
+    runs-on: ubuntu-latest
+    needs: [validate-frontmatter, lint-guardrails]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pytest pyyaml
+
+      - name: Run unit tests (no LLM calls)
+        run: pytest prompt-library/tests/ -v -m "unit or safety" --tb=short
+
+  test-integration:
+    name: Integration Tests (LLM)
+    runs-on: ubuntu-latest
+    needs: [test-prompts]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pytest pyyaml anthropic openai
+
+      - name: Run integration tests
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: pytest prompt-library/tests/ -v -m integration --tb=short

@@ -1,0 +1,183 @@
+{
+  "projectTypes": [
+    {
+      "id": "greenfield",
+      "name": "Greenfield",
+      "priority": 1,
+      "status": "done",
+      "description": "Net-new applications built from scratch.",
+      "starterNeeds": [
+        "Clean architecture scaffold",
+        "OpenAPI-first API design",
+        "CI/CD pipeline templates",
+        "Docker + docker-compose",
+        "Unit & integration test harness"
+      ]
+    },
+    {
+      "id": "cloud-migration",
+      "name": "Cloud Migration",
+      "priority": 2,
+      "status": "next",
+      "description": "Lift-and-shift or re-platform of on-premises applications to cloud.",
+      "starterNeeds": [
+        "Infrastructure-as-Code templates (Terraform / Bicep)",
+        "Managed identity & Key Vault configuration",
+        "Hybrid connectivity patterns",
+        "Health probes & readiness checks",
+        "Data migration CLI / scripts",
+        "Application Insights integration"
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI / ML",
+      "priority": 3,
+      "status": "next",
+      "description": "Machine learning model training, deployment, and MLOps.",
+      "starterNeeds": [
+        "Model serving endpoint (FastAPI + ONNX / MLflow)",
+        "Experiment tracking",
+        "Feature store integration",
+        "RAG pipeline scaffolds",
+        "Prompt engineering templates",
+        "Responsible AI evaluation harness"
+      ]
+    },
+    {
+      "id": "microservices",
+      "name": "Microservices",
+      "priority": 4,
+      "status": "next",
+      "description": "Decomposed services with independent deployment.",
+      "starterNeeds": [
+        "Service mesh configuration (Dapr / Istio)",
+        "Distributed tracing (OpenTelemetry)",
+        "Service discovery & API contracts",
+        "Saga / choreography patterns",
+        "Kubernetes manifests / Helm charts",
+        "API gateway configuration"
+      ]
+    },
+    {
+      "id": "legacy-modernization",
+      "name": "Legacy Modernization",
+      "priority": 5,
+      "status": "planned",
+      "description": "Refactoring or rewriting existing monoliths.",
+      "starterNeeds": [
+        "Strangler fig reverse-proxy configuration",
+        "Dual-write middleware",
+        "Legacy database adapters",
+        "Side-by-side running configuration",
+        "Backward compatibility test suite",
+        "Feature flags for gradual rollout"
+      ]
+    },
+    {
+      "id": "digital-transformation",
+      "name": "Digital Transformation",
+      "priority": 6,
+      "status": "planned",
+      "description": "Modernizing business processes with new digital capabilities.",
+      "starterNeeds": [
+        "API-first design with versioning",
+        "Event-driven messaging",
+        "Integration adapters",
+        "Workflow orchestration",
+        "Multi-channel UX patterns",
+        "Feature flag management"
+      ]
+    },
+    {
+      "id": "api-integration",
+      "name": "API Integration",
+      "priority": 7,
+      "status": "backlog",
+      "description": "Building an integration/API layer between multiple systems.",
+      "starterNeeds": [
+        "API gateway configuration",
+        "Rate limiting & throttling middleware",
+        "Circuit breaker patterns",
+        "Contract testing",
+        "Request/response transformation",
+        "OAuth2 / mTLS authentication"
+      ]
+    },
+    {
+      "id": "data-platform",
+      "name": "Data Platform",
+      "priority": 8,
+      "status": "backlog",
+      "description": "Analytics, data lakes, and ETL/ELT pipelines.",
+      "starterNeeds": [
+        "Spark / Databricks notebook starters",
+        "Data validation frameworks",
+        "Pipeline orchestration (Airflow / ADF)",
+        "Data lake structure (bronze / silver / gold)",
+        "Schema evolution & catalog",
+        "Data quality monitoring"
+      ]
+    },
+    {
+      "id": "event-driven",
+      "name": "Event-Driven",
+      "priority": 9,
+      "status": "backlog",
+      "description": "Systems built around messaging and streaming.",
+      "starterNeeds": [
+        "Producer / consumer scaffolds",
+        "Schema registry integration",
+        "Dead-letter queue handling",
+        "Idempotency & exactly-once processing",
+        "Event sourcing & CQRS patterns",
+        "Stream processing"
+      ]
+    },
+    {
+      "id": "iot",
+      "name": "IoT",
+      "priority": 10,
+      "status": "backlog",
+      "description": "Internet of Things ingestion and processing.",
+      "starterNeeds": [
+        "Device provisioning service configuration",
+        "Telemetry ingestion",
+        "Edge computing starters",
+        "Time-series database integration",
+        "Device twin management",
+        "Alert & anomaly detection"
+      ]
+    },
+    {
+      "id": "saas-product",
+      "name": "SaaS Product",
+      "priority": 11,
+      "status": "backlog",
+      "description": "Multi-tenant SaaS applications.",
+      "starterNeeds": [
+        "Tenant isolation strategies",
+        "Subscription & billing hooks",
+        "Tenant onboarding automation",
+        "Per-tenant configuration & branding",
+        "Usage metering & quota enforcement",
+        "Admin portal scaffold"
+      ]
+    },
+    {
+      "id": "low-code-extension",
+      "name": "Low-Code Extension",
+      "priority": 12,
+      "status": "backlog",
+      "description": "Extending Power Platform, Dynamics 365, or Salesforce.",
+      "starterNeeds": [
+        "Custom connector scaffolds",
+        "PCF control templates",
+        "Dynamics 365 plugin scaffold",
+        "Power Automate custom action templates",
+        "Dataverse solution packaging",
+        "ALM pipeline for solution deployment"
+      ]
+    }
+  ]
+}

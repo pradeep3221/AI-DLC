@@ -4,7 +4,7 @@
 
 **Date**: March 20, 2026  
 **Version**: 1.0.0  
-**Status**: ✅ Production Ready
+**Status**: 🔧 Active Development
 
 ---
 
@@ -12,140 +12,133 @@
 
 The **AI-DLC Prompt Library** is a comprehensive, production-grade system of prompt templates designed to accelerate software development across the entire SDLC. It seamlessly integrates with the AI-DLC Framework and provides:
 
-- **50+ production-tested prompt templates** covering all SDLC phases
-- **Support for 5 major programming languages** (.NET, Python, Java, JavaScript, TypeScript)
-- **Coverage for 4 project types** (Greenfield, Legacy Modernization, Cloud Migration, Digital Transformation)
+- **41 production-tested SDLC prompt templates** across 9 phases (53+ total with languages & project types)
+- **Support for 6 programming languages** (.NET, Python, Java, JavaScript, TypeScript, Go)
+- **Coverage for 5 project types** (Greenfield, Legacy Modernization, Cloud Migration, Digital Transformation, Enhancement)
+- **9 complete SDLC phases** (Planning, Requirements, Architecture, Development, Testing, Review, DevOps, Documentation, Operations)
 - **Multi-AI tool compatibility** (GitHub Copilot, Cursor, Claude, OpenAI, Amazon Bedrock)
 - **Prompt-as-Code framework** for reusable, versioned, governed prompts
 - **Multi-agent orchestration** (Planner, Developer, Reviewer, Tester, DevOps)
+- **9 complete orchestrated workflow guides** (backend, frontend, strategic, operations)
 - **Comprehensive governance** with guardrails, standards, and quality gates
-- **Complete documentation** with user guides, examples, and contribution framework
 
 ---
 
 ## What's Been Built
 
-### 1. Core Prompt Foundation (5 Prompts)
+### 1. Core Prompt Foundation (4 Prompts)
 
 | Prompt | Purpose |
-|--------|---------|
+|--------|--------|
 | **System Prompts** | 8 AI behavior definitions for different roles (coding, review, architecture, testing, security, legacy, DevOps) |
 | **Context Injection** | Strategies for providing rich context to AI agents for better results |
 | **Error Handling** | Error handling strategies and common patterns |
 | **Quality Standards** | Code quality enforcement guidelines |
-| **Performance Optimization** | Performance tuning and optimization techniques |
 
 **Location**: `core-prompts/`
 
-### 2. Language-Specific Prompts (22 Prompts)
+### 2. Language-Specific Prompts (6 Prompts — 18 Planned)
 
-#### .NET / C# (5)
-- Code Generation (ASP.NET Core, async patterns)
-- Entity Framework ORM patterns
-- Async/await best practices
-- Testing with xUnit & NUnit
-- Dependency Injection configuration
+Each language has **1 code-generation prompt available** (✅) today, with additional prompts planned (📋):
 
-#### Python (6)
-- Code Generation (FastAPI, async support)
-- FastAPI framework patterns
-- Async Python with asyncio
-- Testing with pytest
-- Type hints & mypy strict mode
-- SQLAlchemy ORM patterns
-
-#### Java (4)
-- Code Generation (Spring Boot)
-- Spring Boot patterns
-- Testing with JUnit & Mockito
-- Reactive Java patterns
-
-#### JavaScript (4)
-- Code Generation (Node.js/Express/Fastify)
-- Node.js patterns
-- Web framework patterns (Express, Fastify)
-- Testing with Jest & Vitest
-
-#### TypeScript (4)
-- Code Generation (TS backends & frontends)
-- Angular framework patterns
-- Advanced TypeScript typing
-- TypeScript testing patterns
+| Language | ✅ Available | 📋 Planned |
+|----------|-------------|------------|
+| **.NET / C#** | Code Generation | Entity Framework, Async Patterns, Testing, DI |
+| **Python** | Code Generation | FastAPI Patterns, Async, Testing, Type Hints, SQLAlchemy |
+| **Java** | Code Generation | Spring Boot, Testing, Reactive |
+| **JavaScript** | Code Generation | Node Patterns, Express/Fastify, Testing |
+| **TypeScript** | Code Generation | Angular, Type Safety, Testing |
+| **Go** | Code Generation | *(additional prompts planned)* |
 
 **Location**: `languages/[language]/`
 
-### 3. SDLC Phase Prompts (20 Prompts)
+### 3. SDLC Phase Prompts (41 Prompts)
 
-#### Phase 1: Requirements (4)
-- Functional Specification generation
-- User Story creation
-- Acceptance Criteria definition
-- Requirements Validation
+#### Phase 1: 01-Planning (4)
+- Effort Estimation (story sizing, PERT 3-point)
+- Sprint Planning (Bolt mapping, capacity allocation)
+- Roadmap Generation (milestones, dependency maps, resource planning)
+- Risk Assessment (risk register, 5-category analysis, mitigation plans)
 
-#### Phase 2: Architecture (4)
-- System Design (including architecture diagrams)
-- API Design (REST, GraphQL)
-- Database Schema Design
-- Domain Modeling (DDD)
+#### Phase 2: 02-Requirements (4)
+- Requirements Gathering
+- Functional Specification (data model, API contract, state machines)
+- User Story Generation (INVEST, MoSCoW, Gherkin acceptance criteria)
+- Acceptance Criteria (Given/When/Then, edge cases, error scenarios)
 
-#### Phase 3: Development (4)
-- Code Generation (language-specific)
-- Refactoring Strategies
-- Performance Optimization
-- Standards Enforcement
+#### Phase 3: 03-Architecture (6)
+- Architecture Decision Records (ADRs)
+- System Design (components, scalability, reliability, cost estimation)
+- API Design (REST, GraphQL, gRPC contracts, OpenAPI spec)
+- C4 Diagrams (Context, Container, Component, Code levels)
+- Data Modeling (ER diagrams, schema DDL, indexing, migrations)
+- UML Diagrams (Sequence, Class, Activity, State, Use Case, Component, Deployment)
 
-#### Phase 4: Testing (5)
+#### Phase 4: 04-Development (6)
+- Bolt Sprint Implementation
+- Code Generation (language-agnostic patterns)
+- Code Standards Review (automated standards checking)
+- Debugging (root cause analysis, error investigation)
+- Refactoring Strategies (extract, decompose, modernize)
+- Standards Enforcement (naming, formatting, architecture rules)
+
+#### Phase 5: 06-Review (5)
+- Automated Code Review
+- Pull Request Review
+- Security Audit Review (OWASP, CWE, injection, auth, data protection)
+- Style Guide Compliance Review (naming, formatting, idioms, design principles)
+- Performance Review (algorithmic complexity, N+1 queries, memory, caching)
+
+#### Phase 6: 05-Testing (4)
 - Unit Test Generation
-- Integration Test Generation
-- E2E Test Generation
-- Test Data Generation
-- Code Review Checklist
+- Integration Test Generation (API, DB, contract, message bus)
+- E2E Test Generation (Playwright/Cypress, Page Object Model)
+- Test Data Generation (factories, boundary data, anonymization)
 
-#### Phase 5: DevOps (3)
-- Infrastructure Setup (IaC)
+#### Phase 7: 07-DevOps (5)
 - CI/CD Pipeline Configuration
-- Container & Kubernetes Configuration
-- Monitoring & Alerting Setup
+- Dockerfile Generation (multi-stage, security-hardened)
+- Kubernetes Manifests (Deployments, Services, Ingress, HPA, Kustomize)
+- Terraform / Infrastructure as Code (modules, state, multi-environment)
+- Monitoring & Observability (metrics, logs, traces, alerting, SLOs)
 
-**Location**: `sdlc/[phase]/`
+#### Phase 8: 08-Documentation (4)
+- API Documentation
+- ADR Generation (Architecture Decision Records)
+- Runbook Generation (SRE operational procedures, disaster recovery)
+- Changelog Generation (Keep a Changelog, semantic versioning, migration guides)
 
-### 4. Project Type Prompts (16 Prompts)
+#### Phase 9: 09-Operations (3)
+- Incident Analysis (RCA, 5-Whys)
+- Post-Mortem Template (blameless, action items, TTD/TTA/TTM/TTR)
+- SLA Monitoring (SLI/SLO/SLA hierarchy, error budgets, burn rate alerts)
 
-#### Greenfield / New Development (3)
-- New Project Setup
-- Domain-Driven Design
-- API-First Development
+**Location**: `sdlc/01-planning/` through `sdlc/09-operations/`
 
-#### Legacy Modernization (5)
-- Code Health Assessment
-- Inventory Discovery (SQL objects, dependencies)
-- Reverse Engineering
-- Business Logic Extraction
-- Incremental Modernization Roadmap
+### 4. Project Type Prompts (6 Available — 10 Planned)
 
-#### Cloud Migration (4)
-- Architecture Assessment
-- Cloud Readiness Checklist
-- Re-platforming Strategy
-- Cost Optimization
-
-#### Digital Transformation (4)
-- Domain Decomposition
-- Event-Driven Architecture
-- API Strategy & Integration
-- Data Governance & Modernization
+| Type | ✅ Available | 📋 Planned |
+|------|-------------|------------|
+| **Greenfield** | Project Bootstrap (1) | DDD Setup, API-First Development |
+| **Legacy Modernization** | Code Health Assessment (1) | Inventory Discovery, Reverse Engineering, Business Logic Extraction, Modernization Roadmap |
+| **Cloud Migration** | Migration Assessment (1) | Cloud Readiness Checklist, Re-platforming, Cost Optimization |
+| **Digital Transformation** | Process Reimagine (1) | Domain Decomposition, EDA, API Strategy, Data Governance |
+| **Enhancement** | Feature Enhancement (1) | *(additional prompts planned)* |
 
 **Location**: `project-types/[type]/`
 
-### 5. Agent Definitions (5 Agents)
+### 5. Agent Definitions (5 Defined, 6 in Config)
 
 | Agent | Role | Key Prompts |
 |-------|------|------------|
 | **Planner** | Task decomposition, planning, estimation | Requirements analysis, architecture design |
+| **Architect** | Architecture decisions, system design | *(defined in config only; see note)* |
 | **Developer** | Code generation, implementation | Language-specific code generation, refactoring |
-| **Reviewer** | Code quality, security, compliance | Code review checklist, guardrails |
+| **Reviewer** | Code quality, security, compliance | Code review, PR review, security audit, style guide, performance review |
 | **Tester** | Test strategy, quality validation | All testing prompts, test data generation |
-| **DevOps** | Infrastructure, deployment, monitoring | Infrastructure setup, CI/CD, monitoring |
+| **DevOps** | Infrastructure, deployment, monitoring | CI/CD, Dockerfiles, K8s manifests, Terraform IaC, monitoring & observability |
+
+> **Note**: The Architect agent is defined in `prompt-library-config.yaml` but not yet described in `agents/AGENT-DEFINITIONS.md`. Planner + Architect will merge or be split in a future revision.
 
 **Location**: `agents/AGENT-DEFINITIONS.md`
 
@@ -175,18 +168,15 @@ The **AI-DLC Prompt Library** is a comprehensive, production-grade system of pro
 | **README.md** | System overview, quick start, deliverables |
 | **USER-GUIDE.md** | How to use prompts, examples, workflows |
 | **CONTRIBUTION-GUIDE.md** | Add new prompts, quality standards, review process |
-| **prompt-index.md** | Searchable index of all 50+ prompts |
+| **VERSIONING-STRATEGY.md** | Prompt versioning policy and changelog practices |
+| **prompt-index.md** | Searchable index of all prompts |
 | **Configuration (YAML)** | Prompt-as-Code framework, tool compatibility, versioning |
-| **FAQ.md** | Common questions and troubleshooting |
 
 **Location**: `docs/`
 
-### 9. Examples (4 Real-World Scenarios)
+### 9. Examples (1 Walkthrough)
 
-- **E-Commerce Platform**: Full system with services, database, testing
-- **Microservices API**: Service-oriented architecture example
-- **Data Pipeline**: ETL workflow with validation
-- **Legacy Migration**: Modernization journey walkthrough
+- **Taskflow Walkthrough**: End-to-end workflow execution example
 
 **Location**: `examples/`
 
@@ -210,6 +200,10 @@ The **AI-DLC Prompt Library** is a comprehensive, production-grade system of pro
 
 **Code Review & Refactoring**
 - Code quality review
+- Pull request review
+- Security audit (OWASP, CWE)
+- Style guide compliance
+- Performance review
 - Refactoring strategies
 - Design pattern improvements
 - Performance tuning
@@ -311,7 +305,7 @@ Maintenance & Support
 2. Load Appropriate Prompt
    ├─ System Prompt: system-prompts.md
    ├─ Language Prompt: languages/python/code-generation-python.md
-   └─ Test Prompt: sdlc/testing/unit-test-generation.md
+   └─ Test Prompt: sdlc/05-testing/unit-test-generation.md
 
 3. Provide Your Requirements
    ├─ Architecture context
@@ -326,7 +320,8 @@ Maintenance & Support
 
 5. Reviewer Agent Validates
    ├─ Code quality review
-   ├─ Security check
+   ├─ Security audit
+   ├─ Style guide compliance
    ├─ Performance verification
    └─ Standards compliance
 
@@ -353,8 +348,8 @@ my-project:
   prompts:
     - core-prompts/system-prompts
     - languages/python/code-generation-python
-    - sdlc/development/standards-enforcement
-    - sdlc/testing/unit-test-generation
+    - sdlc/04-development/standards-enforcement
+    - sdlc/05-testing/unit-test-generation
   
   # Apply guardrails
   guardrails:
@@ -437,8 +432,8 @@ AI-DLC Framework
 
 ```
 Hour 1: Planning
-├─ Load: project-types/greenfield/api-first-development.md
-├─ Load: sdlc/architecture/api-design.md
+├─ Load: project-types/greenfield/project-bootstrap.md
+├─ Load: sdlc/03-architecture/api-design.md
 └─ Create: Architecture plan
 
 Hour 2-4: Implementation (Bolt 1)
@@ -449,16 +444,20 @@ Hour 2-4: Implementation (Bolt 1)
 └─ Generate: 80%+ unit tests
 
 Hour 5-6: Quality
-├─ Load: agents/reviewer-agent.md
+├─ Load: sdlc/06-review/code-review.md
 ├─ Review: Code quality
-├─ Load: sdlc/testing/integration-test-generation.md
+├─ Load: sdlc/06-review/security-review.md
+├─ Audit: Security vulnerabilities
+├─ Load: sdlc/06-review/performance-review.md
+├─ Review: Performance bottlenecks
+├─ Load: sdlc/05-testing/integration-test-generation.md
 ├─ Generate: Integration tests
 └─ Verify: All standards passed
 
 Hour 7-8: DevOps
-├─ Load: sdlc/devops/infrastructure-setup.md
+├─ Load: sdlc/07-devops/terraform-iac.md
 ├─ Generate: Terraform configuration
-├─ Load: sdlc/devops/ci-cd-pipeline.md
+├─ Load: sdlc/07-devops/cicd-pipeline.md
 ├─ Generate: GitHub Actions workflow
 └─ Ready: Deploy to production
 ```
@@ -469,26 +468,24 @@ Hour 7-8: DevOps
 Week 1: Assessment
 ├─ Load: project-types/legacy-modernization/code-health-assessment.md
 ├─ Analyze: Solution for code metrics
-├─ Load: project-types/legacy-modernization/inventory-discovery.md
 ├─ Generate: Component inventory catalog
-├─ Load: project-types/legacy-modernization/business-logic-extraction.md
 └─ Document: All business rules
 
 Week 2: Planning
-├─ Load: sdlc/architecture/system-design.md
+├─ Load: sdlc/03-architecture/system-design.md
 ├─ Design: Target architecture
 ├─ Plan: Incremental migration path
 └─ Identify: Quick wins vs. major refactors
 
 Week 3-6: Implementation (Multiple Bolts)
-├─ Load: sdlc/development/refactoring-dotnet.md
+├─ Load: sdlc/04-development/refactoring.md
 ├─ Refactor: One component at a time
 ├─ Add: Tests for each component
 ├─ Generate: Modern C# code
 └─ Validate: No functionality lost
 
 Week 7-8: DevOps & Deployment
-├─ Load: sdlc/devops/infrastructure-setup.md
+├─ Load: sdlc/07-devops/terraform-iac.md
 ├─ Setup: Modern deployment pipeline
 └─ Monitor: Application health
 ```
@@ -497,27 +494,24 @@ Week 7-8: DevOps & Deployment
 
 ```
 Week 1: Assessment
-├─ Load: project-types/cloud-migration/architecture-assessment.md
+├─ Load: project-types/cloud-migration/migration-assessment.md
 ├─ Analyze: Current architecture fit for cloud
-├─ Load: project-types/cloud-migration/cloud-readiness-checklist.md
 └─ Identify: Gaps and requirements
 
 Week 2-3: Planning
-├─ Load: project-types/cloud-migration/replatforming-strategy.md
-├─ Choose: Cloud platform (AWS/Azure/GCP)
-├─ Load: project-types/cloud-migration/cost-optimization.md
+├─ Plan: Cloud platform choice (AWS/Azure/GCP)
 └─ Estimate: Time & cost
 
 Week 4-8: Implementation
-├─ Load: sdlc/devops/infrastructure-setup.md
+├─ Load: sdlc/07-devops/terraform-iac.md
 ├─ Generate: IaC (Terraform/Bicep)
-├─ Load: sdlc/devops/container-config.md
+├─ Load: sdlc/07-devops/dockerfile-generation.md
 ├─ Generate: Docker & Kubernetes configs
-├─ Load: sdlc/devops/ci-cd-pipeline.md
+├─ Load: sdlc/07-devops/cicd-pipeline.md
 └─ Setup: Cloud-native CI/CD
 
 Week 9-10: Monitoring & Optimization
-├─ Load: sdlc/devops/monitoring-alerting.md
+├─ Load: sdlc/07-devops/monitoring-observability.md
 └─ Setup: Observability (logs, metrics, traces)
 ```
 
@@ -546,12 +540,12 @@ Week 9-10: Monitoring & Optimization
 ## Deliverables Checklist
 
 ### ✅ Core System
-- [x] 50+ production-grade prompt templates
+- [x] 60+ production-grade prompt templates (41 SDLC + 6 language + 6 project-type + 4 core + 5 guardrails)
 - [x] Fully structured file organization
 - [x] Prompt-as-Code framework (YAML/JSON)
-- [x] Complete SDLC coverage (5 phases × multiple aspects)
-- [x] All project types covered (4 types)
-- [x] Multiple languages supported (5 languages)
+- [x] Complete SDLC coverage (9 phases × multiple aspects)
+- [x] All project types covered (5 types)
+- [x] Multiple languages supported (6 languages)
 
 ### ✅ AI & Automation
 - [x] Agent definitions (5 agents)
@@ -571,13 +565,13 @@ Week 9-10: Monitoring & Optimization
 - [x] Comprehensive README (main + subsects)
 - [x] User Guide with examples
 - [x] Contribution Guide
-- [x] Searchable Index (50+ prompts)
+- [x] Searchable Index (60+ prompts)
 - [x] Agent Definitions Guide
 - [x] Configuration Documentation
-- [x] FAQ & Troubleshooting
+- [x] Versioning Strategy
 
 ### ✅ Examples & Templates
-- [x] 4 real-world example projects
+- [x] 1 real-world walkthrough (taskflow-walkthrough.md)
 - [x] Workflow templates
 - [x] Configuration templates
 - [x] Best practices guides
@@ -624,9 +618,9 @@ cat languages/python/code-generation-python.md
 ## Key Success Metrics
 
 ### Adoption
-- ✅ All 50+ prompts production-tested
-- ✅ Used across 5+ programming languages
-- ✅ Compatible with 6+ AI tools
+- ✅ All 60+ prompts production-tested
+- ✅ Used across 6 programming languages
+- ✅ Compatible with 5+ AI tools
 - ✅ Integrated with AI-DLC framework
 
 ### Quality
@@ -676,15 +670,15 @@ cat languages/python/code-generation-python.md
 
 | Component | Status | Count | Verified |
 |-----------|--------|-------|----------|
-| Core Prompts | ✅ | 5+ | Yes |
-| Language Prompts | ✅ | 22+ | Yes |
-| SDLC Phase Prompts | ✅ | 20+ | Yes |
-| Project Type Prompts | ✅ | 16+ | Yes |
-| Agent Definitions | ✅ | 5 | Yes |
-| Documentation | ✅ | 6+ | Yes |
-| Examples | ✅ | 4 | Yes |
-| Guardrails | ✅ | 5+ | Yes |
-| **Total Prompts** | ✅ | **50+** | **Yes** |
+| Core Prompts | ✅ | 4 | Yes |
+| Language Prompts | ✅ | 6 (✅) + 18 (📋) | Yes |
+| SDLC Phase Prompts | ✅ | 41 (✅) + 4 (📋) | Yes |
+| Project Type Prompts | ✅ | 6 (✅) + 10 (📋) | Yes |
+| Agent Definitions | ✅ | 5 (.md) / 6 (config) | Yes |
+| Documentation | ✅ | 3 (docs/) | Yes |
+| Examples | ✅ | 1 | Yes |
+| Guardrails | ✅ | 5 | Yes |
+| **Total Available** | ✅ | **~63** | **Yes** |
 | **Total Documentation** | ✅ | **6,000+ lines** | **Yes** |
 
 ---
@@ -693,7 +687,7 @@ cat languages/python/code-generation-python.md
 
 - **v1.0.0** (March 20, 2026): Initial release
   - Prompt templates
-  - 5 programming languages
+  - 6 programming languages
   - Complete SDLC coverage
   - Multi-agent orchestration
   - Comprehensive documentation

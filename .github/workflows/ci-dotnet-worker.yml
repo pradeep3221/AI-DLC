@@ -1,0 +1,62 @@
+# ===========================================================================
+# .NET Worker Service CI Pipeline
+# ===========================================================================
+# Triggers on pushes/PRs that touch the .NET worker scaffolding.
+# Runs restore → build → test → (optionally) Docker build.
+# ---------------------------------------------------------------------------
+
+name: CI – .NET Worker Service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "project-starters/02-backend/dotnet/greenfield/starter-worker/**"
+      - ".github/workflows/ci-dotnet-worker.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "project-starters/02-backend/dotnet/greenfield/starter-worker/**"
+      - ".github/workflows/ci-dotnet-worker.yml"
+
+env:
+  DOTNET_VERSION: "8.0.x"
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET Worker)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: project-starters/02-backend/dotnet/greenfield/starter-worker
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Run tests
+        run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage"
+
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        working-directory: project-starters/02-backend/dotnet/greenfield/starter-worker
+        run: docker build -t ai-dlc-worker:${{ github.sha }} .

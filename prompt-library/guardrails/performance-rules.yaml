@@ -1,0 +1,130 @@
+# ============================================================================
+# Performance Rules
+# ============================================================================
+# File:    performance-rules.yaml
+# Version: 1.0.0
+# Purpose: Enforce performance targets and best practices across all
+#          AI-DLC projects.
+# Updated: 2026-03-21
+# Scope:   All AI-DLC projects
+# ============================================================================
+
+version: "1.0.0"
+updated: "2026-03-21"
+
+# ============================================================================
+# 1. API Response Time
+# ============================================================================
+api_response_time:
+  - id: PERF-001
+    severity: high
+    rule: "P95 API response time <= 500 ms for CRUD endpoints"
+    measure: "Application Insights / OpenTelemetry traces"
+
+  - id: PERF-002
+    severity: medium
+    rule: "P99 API response time <= 2000 ms for complex queries"
+
+  - id: PERF-003
+    severity: high
+    rule: "Health-check endpoint responds in <= 100 ms"
+
+# ============================================================================
+# 2. Database
+# ============================================================================
+database:
+  - id: PERF-010
+    severity: critical
+    rule: "No N+1 query patterns"
+    check: "Use eager loading / batch queries; monitor query count per request"
+
+  - id: PERF-011
+    severity: high
+    rule: "Queries returning large result sets must be paginated"
+    check: "All list endpoints accept skip/take or cursor parameters"
+
+  - id: PERF-012
+    severity: medium
+    rule: "Add indexes for columns used in WHERE, JOIN, ORDER BY"
+    check: "Query plans reviewed for full-table scans on tables > 10000 rows"
+
+  - id: PERF-013
+    severity: medium
+    rule: "Connection pooling configured"
+    check: ".NET: pooling enabled in connection string; Python: SQLAlchemy pool_size set"
+
+# ============================================================================
+# 3. Frontend
+# ============================================================================
+frontend:
+  - id: PERF-020
+    severity: high
+    rule: "Largest Contentful Paint (LCP) <= 2.5 s"
+
+  - id: PERF-021
+    severity: high
+    rule: "First Input Delay (FID) <= 100 ms"
+
+  - id: PERF-022
+    severity: medium
+    rule: "Cumulative Layout Shift (CLS) <= 0.1"
+
+  - id: PERF-023
+    severity: medium
+    rule: "JavaScript bundle size <= 250 KB gzipped for initial load"
+    check: "Lazy-load routes; tree-shake imports; analyse with webpack-bundle-analyzer or vite-plugin-inspect"
+
+  - id: PERF-024
+    severity: low
+    rule: "Images served in WebP/AVIF with responsive srcset"
+
+# ============================================================================
+# 4. Caching
+# ============================================================================
+caching:
+  - id: PERF-030
+    severity: medium
+    rule: "Read-heavy endpoints leverage caching (in-memory, Redis, or CDN)"
+    check: "Cache-Control headers set for static assets; application cache for repeated queries"
+
+  - id: PERF-031
+    severity: medium
+    rule: "Cache invalidation strategy documented"
+
+# ============================================================================
+# 5. Scalability
+# ============================================================================
+scalability:
+  - id: PERF-040
+    severity: high
+    rule: "Services are stateless — no in-process session state"
+    check: "Sessions stored in distributed cache or external store"
+
+  - id: PERF-041
+    severity: medium
+    rule: "Async I/O used for all external calls"
+    check: ".NET: async/await on all I/O methods; Python: async def with httpx/aiohttp"
+
+  - id: PERF-042
+    severity: medium
+    rule: "Background work offloaded to queues or worker services"
+    check: "No long-running tasks inside HTTP request handlers"
+
+# ============================================================================
+# 6. Load Testing
+# ============================================================================
+load_testing:
+  - id: PERF-050
+    severity: medium
+    rule: "Load test for target concurrency before production release"
+    check: "k6, JMeter, or Azure Load Testing run documented with results"
+
+  - id: PERF-051
+    severity: low
+    rule: "Autoscaling configured and verified"
+
+# ============================================================================
+# 7. Quality Gate
+# ============================================================================
+quality_gate:
+  minimum_passing: "Zero critical or high violations. Medium issues must have performance-improvement tickets."

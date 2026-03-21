@@ -1,266 +1,263 @@
+# ============================================================================
 # Guardrails: Coding Standards
+# ============================================================================
+# File:    coding-standards.yaml
+# Version: 1.0.0
+# Purpose: Enforce consistent coding standards across all generated code.
+# Updated: 2026-03-20
+# ============================================================================
 
----
+version: "1.0.0"
+updated: "2026-03-20"
 
-**Version**: 1.0.0  
-**Purpose**: Enforce consistent coding standards across all generated code  
-**Updated**: March 20, 2026
+# ============================================================================
+# 1. .NET / C# Standards
+# ============================================================================
+dotnet:
+  language: csharp
+  framework: aspnetcore
 
----
+  standards:
+    naming:
+      classes: PascalCase              # UserService
+      methods: PascalCase              # GetUserAsync
+      properties: PascalCase           # FirstName
+      private_fields: _camelCase       # _logger
+      constants: CONSTANT_CASE         # MAX_RETRIES
+      parameters: camelCase            # userId
+      local_variables: camelCase       # userName
 
-## .NET / C# Standards
+    formatting:
+      line_length: 120
+      indent_size: 4
+      use_spaces: true
+      brackets:
+        type: allman                   # Opening brace on new line
+        method: allman
+        class: allman
 
-```yaml
-language: csharp
-framework: aspnetcore
+    async:
+      all_io_async: true               # No blocking I/O
+      suffix_async: true               # Method names end with Async
+      use_configureawait: true         # For libraries
+      use_cancellation_token: true     # All async methods
 
-standards:
-  naming:
-    classes: PascalCase              # UserService
-    methods: PascalCase              # GetUserAsync
-    properties: PascalCase           # FirstName
-    private_fields: _camelCase       # _logger
-    constants: CONSTANT_CASE         # MAX_RETRIES
-    parameters: camelCase            # userId
-    local_variables: camelCase       # userName
+    null_handling:
+      nullable_reference_types: enabled
+      null_coalescing: preferred       # Use ??
+      null_forgiving: rare_only        # Only when absolutely necessary
 
-  formatting:
-    line_length: 120
-    indent_size: 4
-    use_spaces: true
-    brackets:
-      type: allman                   # Opening brace on new line
-      method: allman
-      class: allman
+    error_handling:
+      custom_exceptions: required      # Not generic Exception
+      handle_all_cases: true
+      log_all_errors: true
 
-  async:
-    all_io_async: true               # No blocking I/O
-    suffix_async: true               # Method names end with Async
-    use_configureawait: true         # For libraries
-    use_cancellation_token: true     # All async methods
+    testing:
+      framework: xunit
+      minimum_coverage: 80
+      structure: aaa                   # Arrange-Act-Assert
+      mock_framework: moq
 
-  null_handling:
-    nullable_reference_types: enabled
-    null_coalescing: preferred       # Use ??
-    null_forgiving: rare_only        # Only when absolutely necessary
+    performance:
+      max_cyclomatic_complexity: 15
+      max_method_length: 30            # Lines
+      avoid_linq_in_loops: true
+      use_string_builder: for_concat
+      async_all_database: true
 
-  error_handling:
-    custom_exceptions: required      # Not generic Exception
-    handle_all_cases: true
-    log_all_errors: true
+    security:
+      input_validation: required
+      parameterized_queries: required
+      no_hardcoded_secrets: true
+      use_dependency_injection: true
 
-  testing:
-    framework: xunit
-    minimum_coverage: 80
-    structure: aaa                   # Arrange-Act-Assert
-    mock_framework: moq
+    documentation:
+      xml_comments: required           # All public APIs
+      method_documentation: complete
+      parameter_documentation: all
+      return_value_documentation: required
 
-  performance:
-    max_cyclomatic_complexity: 15
-    max_method_length: 30            # Lines
-    avoid_linq_in_loops: true
-    use_string_builder: for_concat
-    async_all_database: true
+  quality_gates:
+    - name: "No Hard Fail Builds"
+      critical: true
+    - name: "Test Coverage >= 80%"
+      critical: true
+    - name: "No Critical Security Issues"
+      critical: true
+    - name: "Cyclomatic Complexity < 15"
+      critical: false
+    - name: "No Code Duplication > 3%"
+      critical: false
 
-  security:
-    input_validation: required
-    parameterized_queries: required
-    no_hardcoded_secrets: true
-    use_dependency_injection: true
+# ============================================================================
+# 2. Python Standards
+# ============================================================================
+python:
+  language: python
+  framework: fastapi
 
-  documentation:
-    xml_comments: required           # All public APIs
-    method_documentation: complete
-    parameter_documentation: all
-    return_value_documentation: required
+  standards:
+    naming:
+      modules: snake_case              # user_service.py
+      classes: PascalCase              # UserService
+      methods: snake_case              # get_user
+      functions: snake_case            # validate_email
+      constants: CONSTANT_CASE         # MAX_RETRIES
+      private: _snake_case             # _internal_method
 
-quality_gates:
-  - name: "No Hard Fail Builds"
-    critical: true
-  - name: "Test Coverage >= 80%"
-    critical: true
-  - name: "No Critical Security Issues"
-    critical: true
-  - name: "Cyclomatic Complexity < 15"
-    critical: false
-  - name: "No Code Duplication > 3%"
-    critical: false
+    formatting:
+      line_length: 120
+      style_guide: "PEP 8"
+      formatter: black
+      import_sort: isort
+      linter: ruff
 
----
+    typing:
+      strict_mode: true                # mypy strict mode
+      type_hints: required             # All functions
+      return_types: required
+      self_parameter: explicit         # Not implicit
 
-## Python Standards
+    async:
+      all_io_async: true
+      use_asyncio: required            # For concurrency
+      avoid_blocking: strict
 
-```yaml
-language: python
-framework: fastapi
+    error_handling:
+      custom_exceptions: required
+      try_except_specific: true        # Not bare except
+      log_all_errors: true
+      context_in_errors: required      # Exception chains
 
-standards:
-  naming:
-    modules: snake_case              # user_service.py
-    classes: PascalCase              # UserService
-    methods: snake_case              # get_user
-    functions: snake_case            # validate_email
-    constants: CONSTANT_CASE         # MAX_RETRIES
-    private: _snake_case             # _internal_method
+    testing:
+      framework: pytest
+      fixtures: use_conftest
+      async_support: pytest-asyncio
+      minimum_coverage: 80
+      parametrize: use_for_cases
 
-  formatting:
-    line_length: 120
-    style_guide: PEP 8
-    formatter: black
-    import_sort: isort
-    linter: ruff
+    code_quality:
+      max_line_complexity: 15
+      max_function_length: 40          # Lines
+      max_class_length: 300            # Lines
+      imports: at_top_only
+      no_star_imports: true
 
-  typing:
-    strict_mode: true                # mypy strict mode
-    type_hints: required             # All functions
-    return_types: required
-    self_parameter: explicit         # Not implicit
+    documentation:
+      docstrings: required             # All modules/functions
+      style: numpy_docstring           # Or Google style
+      type_hints_in_docs: preferred
 
-  async:
-    all_io_async: true
-    use_asyncio: required            # For concurrency
-    avoid_blocking: strict
+    performance:
+      database_async: required
+      connection_pooling: enabled
+      n_plus_one_prevent: required
+      caching: use_redis
+      background_tasks: use_queues
 
-  error_handling:
-    custom_exceptions: required
-    try_except_specific: true        # Not bare except
-    log_all_errors: true
-    context_in_errors: required      # Exception chains
+    security:
+      secrets_management: env_vars_only
+      sql_injection: parameterized_always
+      input_validation: required
+      cors_configuration: explicit
+      http_strict_transport: enabled
 
-  testing:
-    framework: pytest
-    fixtures: use_conftest
-    async_support: pytest-asyncio
-    minimum_coverage: 80
-    parametrize: use_for_cases
+  quality_gates:
+    - name: "mypy Strict Mode Passes"
+      critical: true
+    - name: "Test Coverage >= 80%"
+      critical: true
+    - name: "No Known CVEs"
+      critical: true
+    - name: "All linting passes (ruff)"
+      critical: true
+    - name: "Black formatting applied"
+      critical: true
 
-  code_quality:
-    max_line_complexity: 15
-    max_function_length: 40          # Lines
-    max_class_length: 300            # Lines
-    imports: at_top_only
-    no_star_imports: true
+# ============================================================================
+# 3. JavaScript / TypeScript Standards
+# ============================================================================
+javascript_typescript:
+  languages:
+    - javascript
+    - typescript
 
-  documentation:
-    docstrings: required             # All modules/functions
-    style: numpy_docstring           # Or Google style
-    type_hints_in_docs: preferred
+  standards:
+    naming:
+      files_modules: camelCase         # userService.ts
+      classes: PascalCase              # UserService
+      functions: camelCase             # getUser
+      constants: CONSTANT_CASE
+      private: _leadingUnderscore
+      interfaces: IPascalCase          # IUser
+      types: PascalCase
 
-  performance:
-    database_async: required
-    connection_pooling: enabled
-    n_plus_one_prevent: required
-    caching: use_redis
-    background_tasks: use_queues
+    formatting:
+      line_length: 120
+      indent: "2 spaces"
+      quotes: "double"
+      semicolons: required
+      trailing_comma: es5
+      formatter: prettier
 
-  security:
-    secrets_management: env_vars_only
-    sql_injection: parameterized_always
-    input_validation: required
-    cors_configuration: explicit
-    http_strict_transport: enabled
+    typescript:
+      strict_mode: true                # strict: true in tsconfig
+      strict_null_checks: true
+      strict_function_types: true
+      no_implicit_any: true
+      no_implicit_this: true
 
-quality_gates:
-  - name: "mypy Strict Mode Passes"
-    critical: true
-  - name: "Test Coverage >= 80%"
-    critical: true
-  - name: "No Known CVEs"
-    critical: true
-  - name: "All linting passes (ruff)"
-    critical: true
-  - name: "Black formatting applied"
-    critical: true
-```
+    async:
+      promises: use_async_await
+      no_callback_hell: true
+      error_handling: try_catch
 
----
+    testing:
+      framework: jest
+      coverage_minimum: 80
+      coverage_branches: 75
+      coverage_lines: 80
+      coverage_functions: 80
+      coverage_statements: 80
 
-## JavaScript/TypeScript Standards
+    linting:
+      linter: eslint
+      style_guide: airbnb
+      additional_rules:
+        - no-console_except_dev
+        - no_any_without_comment
 
-```yaml
-languages:
-  - javascript
-  - typescript
+    code_quality:
+      max_cyclomatic_complexity: 15
+      max_function_length: 40
+      max_nesting: 3
 
-standards:
-  naming:
-    files_modules: camelCase         # userService.ts
-    classes: PascalCase              # UserService
-    functions: camelCase             # getUser
-    constants: CONSTANT_CASE
-    private: _leadingUnderscore
-    interfaces: IPascalCase          # IUser
-    types: PascalCase
+    security:
+      dependency_scanning: required
+      no_hardcoded_secrets: true
+      input_validation: required
+      xss_prevention: required
+      csrf_protection: enabled
 
-  formatting:
-    line_length: 120
-    indent: 2 spaces
-    quotes: double quotes (")
-    semicolons: required
-    trailing_comma: es5
-    formatter: prettier
+  quality_gates:
+    - name: "All Tests Pass"
+      critical: true
+    - name: "Coverage >= 80%"
+      critical: true
+    - name: "No Lint Errors"
+      critical: true
+    - name: "No Type Errors (TS)"
+      critical: true
+    - name: "No Security Issues"
+      critical: true
 
-  typescript:
-    strict_mode: true                # strict: true in tsconfig
-    strict_null_checks: true
-    strict_function_types: true
-    no_implicit_any: true
-    no_implicit_this: true
-
-  async:
-    promises: use_async_await
-    no_callback_hell: true
-    error_handling: try_catch
-
-  testing:
-    framework: jest
-    coverage_minimum: 80
-    coverage_branches: 75
-    coverage_lines: 80
-    coverage_functions: 80
-    coverage_statements: 80
-
-  linting:
-    linter: eslint
-    style_guide: airbnb
-    additional_rules:
-      - no-console_except_dev
-      - no_any_without_comment
-
-  code_quality:
-    max_cyclomatic_complexity: 15
-    max_function_length: 40
-    max_nesting: 3
-
-  security:
-    dependency_scanning: required
-    no_hardcoded_secrets: true
-    input_validation: required
-    xss_prevention: required
-    csrf_protection: enabled
-
-quality_gates:
-  - name: "All Tests Pass"
-    critical: true
-  - name: "Coverage >= 80%"
-    critical: true
-  - name: "No Lint Errors"
-    critical: true
-  - name: "No Type Errors (TS)"
-    critical: true
-  - name: "No Security Issues"
-    critical: true
-```
-
----
-
-## Universal Standards (All Languages)
-
-```yaml
+# ============================================================================
+# 4. Universal Standards (All Languages)
+# ============================================================================
 universal:
   version_control:
     commit_messages: conventional_commits
-    branch_naming: feature/description
+    branch_naming: "feature/description"
     pr_required: true
     code_review: required
     squash_commits: preferred
@@ -279,8 +276,8 @@ universal:
     penetration_testing: quarterly
 
   performance:
-    response_time_api: < 500ms       # P99
-    response_time_database: < 1s     # For complex queries
+    response_time_api: "< 500ms"       # P99
+    response_time_database: "< 1s"     # For complex queries
     memory_usage: monitoring
     cpu_usage: monitoring
     scalability_testing: required
@@ -306,139 +303,102 @@ universal:
     encryption_at_rest: enabled
     encryption_in_transit: enabled
 
-quality_metrics:
-  - code_coverage: >= 80%
-  - technical_debt_ratio: < 5%
-  - critical_issues: 0
-  - major_issues: < 5
-  - uptime: >= 99.5%
-  - api_latency_p99: < 500ms
-```
+  quality_metrics:
+    - code_coverage: ">= 80%"
+    - technical_debt_ratio: "< 5%"
+    - critical_issues: 0
+    - major_issues: "< 5"
+    - uptime: ">= 99.5%"
+    - api_latency_p99: "< 500ms"
 
----
+# ============================================================================
+# 5. Compliance Checking
+# ============================================================================
+compliance_checking:
+  automated:
+    - "Code compiles / passes lint"
+    - "Tests run and pass"
+    - "Coverage requirements met"
+    - "No security vulnerabilities"
+    - "Performance targets met"
+    - "Documentation complete"
+    - "Standards followed"
 
-## Checking Compliance
+  manual:
+    - "Architecture alignment"
+    - "Pattern consistency"
+    - "Documentation clarity"
+    - "Security best practices"
+    - "Performance optimization"
+    - "Team standards met"
 
-### Automated Checking
+  ci_cd_integration:
+    quality_checks:
+      - name: Lint
+        run: |
+          # Language-specific linter
+          dotnet format --verify
+          # or: ruff check
+          # or: eslint .
+      - name: Test
+        run: |
+          # Run test suite
+          dotnet test
+          # or: pytest --cov
+          # or: npm test -- --coverage
+      - name: Security
+        run: |
+          # Scan for vulnerabilities
+          dotnet list package --vulnerable
+          # or: pip audit
+          # or: npm audit
+      - name: Coverage
+        run: |
+          # Verify coverage threshold — fail if < 80%
+          check-coverage --minimum 80
 
-Prompts include guardrails checking:
+# ============================================================================
+# 6. Overriding Standards
+# ============================================================================
+overriding_standards:
+  when_to_override:
+    - "Good reason documented"
+    - "Approved in code review"
+    - "Temporary (noted with TODO)"
+    - "Risk is acceptable"
 
-- [ ] Code compiles/passes lint
-- [ ] Tests run and pass
-- [ ] Coverage requirements met
-- [ ] No security vulnerabilities
-- [ ] Performance targets met
-- [ ] Documentation complete
-- [ ] Standards followed
+  how_to_override: >
+    Use an inline comment: // OVERRIDE: [reason] or # OVERRIDE: [reason].
+    Explain in PR comments, get explicit approval, and document in standards
+    if the override becomes a recurring pattern.
 
-### Manual Verification
+  approval_process:
+    - "Note override in code with // OVERRIDE: [reason]"
+    - "Explain in PR comments"
+    - "Get explicit approval"
+    - "Document in standards if becoming pattern"
 
-Code reviewers verify:
+# ============================================================================
+# 7. Continuous Improvement
+# ============================================================================
+continuous_improvement:
+  review_cadence:
+    quarterly: "Effectiveness review"
+    monthly: "Update check"
+    on_demand: "When new issues arise"
+    community: "Input from contributors"
 
-- [ ] Architecture alignment
-- [ ] Pattern consistency
-- [ ] Documentation clarity
-- [ ] Security best practices
-- [ ] Performance optimization
-- [ ] Team standards met
+  improvement_channels:
+    - "Standard issue discussions"
+    - "PR comments"
+    - "Regular retros"
+    - "Team meetings"
 
-### CI/CD Integration
-
-```yaml
-# GitHub Actions example
-quality_checks:
-  - name: Lint
-    run: |
-      # Language-specific linter
-      dotnet format --verify
-      # or
-      ruff check
-      # or
-      eslint .
-  
-  - name: Test
-    run: |
-      # Run test suite
-      dotnet test
-      # or
-      pytest --cov
-      # or
-      npm test -- --coverage
-  
-  - name: Security
-    run: |
-      # Scan for vulnerabilities
-      dotnet list package --vulnerable
-      # or
-      pip audit
-      # or
-      npm audit
-
-  - name: Coverage
-    run: |
-      # Verify coverage threshold
-      # Fail if < 80%
-      check-coverage --minimum 80
-```
-
----
-
-## Overriding Standards
-
-### When to Override
-
-Only override standards if:
-- ✅ Good reason documented
-- ✅ Approved in code review
-- ✅ Temporary (noted with TODO)
-- ✅ Risk is acceptable
-
-### How to Override
-
-Use comments to document:
-
-```csharp
-// STANDARD OVERRIDE: Using string concatenation because perf critical
-// and measured to be faster than StringBuilder in this hot path.
-// TODO: Remove once StringBuilder optimization is verified.
-var result = str1 + str2 + str3;
-```
-
-```python
-# STANDARD OVERRIDE: Blocking call is necessary here because
-# external API doesn't support async.
-# TODO: Switch to async when library updates.
-result = sync_api_call()
-```
-
-### Approval Process
-
-1. Note override in code with `// OVERRIDE: [reason]`
-2. Explain in PR comments
-3. Get explicit approval
-4. Document in standards if becoming pattern
-
----
-
-## Continuous Improvement
-
-Standards are reviewed:
-- **Quarterly**: Effectiveness review
-- **Monthly**: Update check
-- **On-demand**: When new issues arise
-- **Community**: Input from contributors
-
-Suggest improvements in:
-- Standard issue discussions
-- PR comments
-- Regular retros
-- Team meetings
-
----
-
-## See Also
-
-- [Security Rules](security-rules.yaml)
-- [Performance Rules](performance-rules.yaml)
-- [Compliance Rules](compliance-rules.yaml)
+# ============================================================================
+# See Also
+# ============================================================================
+see_also:
+  - security-rules.yaml
+  - performance-rules.yaml
+  - compliance-rules.yaml
 

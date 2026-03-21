@@ -1,0 +1,153 @@
+# AI-DLC Task Runner
+# https://taskfile.dev
+#
+# Install: https://taskfile.dev/installation/
+# Usage:   task <target>
+#          task --list
+
+version: "3"
+
+vars:
+  PROJECT_TYPE: '{{.PROJECT_TYPE | default "greenfield"}}'
+
+tasks:
+  # ---------------------------------------------------------------------------
+  # Quick Start
+  # ---------------------------------------------------------------------------
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  start:
+    desc: Start full stack (Python backend + React frontend)
+    deps: [start:python, start:react]
+
+  start:python:
+    desc: Start Python FastAPI backend
+    dir: project-starters/02-backend/python/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - python -m venv .venv || true
+      - cmd: .venv/Scripts/activate && pip install -q -r requirements.txt -r requirements-dev.txt && uvicorn src.main:app --reload --port 8000
+        platforms: [windows]
+      - cmd: source .venv/bin/activate && pip install -q -r requirements.txt -r requirements-dev.txt && uvicorn src.main:app --reload --port 8000
+        platforms: [linux, darwin]
+
+  start:dotnet:
+    desc: Start .NET backend
+    dir: project-starters/02-backend/dotnet/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - dotnet restore -q
+      - dotnet watch run --project src/AiDlc.Starter.API
+
+  start:react:
+    desc: Start React frontend
+    dir: project-starters/03-frontend/react/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - npm install --silent
+      - npm run dev
+
+  start:angular:
+    desc: Start Angular frontend
+    dir: project-starters/03-frontend/angular/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - npm install --silent
+      - npx ng serve
+
+  start:flutter:
+    desc: Start Flutter mobile app (web)
+    dir: project-starters/04-mobile/flutter/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - flutter pub get
+      - flutter run -d chrome
+
+  # ---------------------------------------------------------------------------
+  # Docker
+  # ---------------------------------------------------------------------------
+  docker:up:
+    desc: Start all services via Docker Compose
+    cmds:
+      - docker compose up --build
+
+  docker:down:
+    desc: Stop all Docker Compose services
+    cmds:
+      - docker compose down
+
+  docker:clean:
+    desc: Stop services and remove volumes
+    cmds:
+      - docker compose down -v --remove-orphans
+
+  # ---------------------------------------------------------------------------
+  # Testing
+  # ---------------------------------------------------------------------------
+  test:python:
+    desc: Run Python tests with coverage
+    dir: project-starters/02-backend/python/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - cmd: .venv/Scripts/activate && pytest --cov=src --cov-report=term-missing
+        platforms: [windows]
+      - cmd: source .venv/bin/activate && pytest --cov=src --cov-report=term-missing
+        platforms: [linux, darwin]
+
+  test:dotnet:
+    desc: Run .NET tests
+    dir: project-starters/02-backend/dotnet/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - dotnet test --verbosity normal
+
+  test:react:
+    desc: Run React tests
+    dir: project-starters/03-frontend/react/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - npm test -- --run
+
+  test:flutter:
+    desc: Run Flutter tests
+    dir: project-starters/04-mobile/flutter/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - flutter test --coverage
+
+  # ---------------------------------------------------------------------------
+  # Lint
+  # ---------------------------------------------------------------------------
+  lint:python:
+    desc: Lint Python code with ruff
+    dir: project-starters/02-backend/python/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - ruff check .
+      - ruff format --check .
+
+  lint:dotnet:
+    desc: Check .NET formatting
+    dir: project-starters/02-backend/dotnet/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - dotnet format --verify-no-changes
+
+  lint:react:
+    desc: Lint React code with ESLint
+    dir: project-starters/03-frontend/react/{{.PROJECT_TYPE}}/starter
+    cmds:
+      - npx eslint .
+
+  # ---------------------------------------------------------------------------
+  # Scaffold
+  # ---------------------------------------------------------------------------
+  scaffold:
+    desc: "Scaffold a new project type (usage: task scaffold PROJECT_TYPE=cloud-migration STACK=dotnet)"
+    vars:
+      STACK: '{{.STACK | default "all"}}'
+    cmds:
+      - cmd: powershell -File scripts/dev-start.ps1 -Action scaffold -ProjectType {{.PROJECT_TYPE}} -Stack {{.STACK}}
+        platforms: [windows]
+      - cmd: ./scripts/dev-start.sh scaffold --type {{.PROJECT_TYPE}} --stack {{.STACK}}
+        platforms: [linux, darwin]
+
+  list:
+    desc: List all project types and scaffold status
+    cmds:
+      - cmd: powershell -File scripts/dev-start.ps1 -Action list
+        platforms: [windows]
+      - cmd: ./scripts/dev-start.sh list
+        platforms: [linux, darwin]

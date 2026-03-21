@@ -1,0 +1,67 @@
+# ===========================================================================
+# Angular SPA CI Pipeline
+# ===========================================================================
+# Triggers on pushes/PRs that touch the Angular scaffolding.
+# Runs install → lint → test → build → (optionally) Docker build.
+# ---------------------------------------------------------------------------
+
+name: CI – Angular SPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "project-starters/03-frontend/angular/**"
+      - ".github/workflows/ci-angular.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "project-starters/03-frontend/angular/**"
+      - ".github/workflows/ci-angular.yml"
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  build-and-test:
+    name: Build & Test (Angular)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: project-starters/03-frontend/angular/greenfield/starter
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: project-starters/03-frontend/angular/greenfield/starter/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Run tests
+        run: npm run test -- --watch=false --browsers=ChromeHeadless
+
+      - name: Build production
+        run: npm run build -- --configuration=production
+
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        working-directory: project-starters/03-frontend/angular/greenfield/starter
+        run: docker build -t ai-dlc-angular-starter:${{ github.sha }} .

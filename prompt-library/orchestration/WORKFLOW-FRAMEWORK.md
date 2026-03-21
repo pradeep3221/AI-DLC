@@ -604,10 +604,10 @@ Parallel (3 hours):
 ## Next Steps
 
 1. Review specific workflow examples:
-   - [Microservice Development Workflow](./workflows/microservice-development.md)
-   - [Legacy Modernization Workflow](./workflows/legacy-modernization.md)
-   - [Cloud Migration Workflow](./workflows/cloud-migration.md)
-   - [TDD Workflow](./workflows/tdd-workflow.md)
+   - [Microservice Development Workflow](./workflows/02-backend/microservice-development.md)
+   - [Legacy Modernization Workflow](./workflows/07-operations/legacy-modernization.md)
+   - [Cloud Migration Workflow](./workflows/07-operations/cloud-migration.md)
+   - [TDD Workflow](./workflows/08-strategic/tdd-workflow.md)
 
 2. Choose a workflow that matches your scenario
 

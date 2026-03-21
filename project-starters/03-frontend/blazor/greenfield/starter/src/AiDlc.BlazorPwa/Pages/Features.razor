@@ -1,0 +1,54 @@
+@page "/features"
+@inject FeatureService FeatureService
+
+<PageTitle>Features — AI-DLC Blazor PWA</PageTitle>
+
+<h1>Features</h1>
+
+@if (_loading)
+{
+    <p><em>Loading features…</em></p>
+}
+else if (_error is not null)
+{
+    <p class="error">@_error</p>
+}
+else if (_features.Count == 0)
+{
+    <p>No features found.</p>
+}
+else
+{
+    <ul class="feature-list">
+        @foreach (var feature in _features)
+        {
+            <li>
+                <strong>@feature.Name</strong>
+                <span>@feature.Description</span>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private List<Feature> _features = new();
+    private bool _loading = true;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _features = await FeatureService.GetAllAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = "Failed to load features.";
+            Console.WriteLine(ex);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

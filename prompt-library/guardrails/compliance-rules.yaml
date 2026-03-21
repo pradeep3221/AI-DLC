@@ -1,0 +1,115 @@
+# ============================================================================
+# Compliance Rules
+# ============================================================================
+# File:    compliance-rules.yaml
+# Version: 1.0.0
+# Purpose: Enforce data-privacy, accessibility, licensing, audit, and
+#          environment-isolation compliance across all AI-DLC projects.
+# Updated: 2026-03-21
+# Scope:   All AI-DLC projects
+# ============================================================================
+
+version: "1.0.0"
+updated: "2026-03-21"
+
+# ============================================================================
+# 1. Data Privacy (GDPR / CCPA Baseline)
+# ============================================================================
+data_privacy:
+  - id: COMP-001
+    severity: critical
+    rule: "Personal data processing must have a documented lawful basis"
+    check: "Privacy impact assessment completed before collecting PII"
+
+  - id: COMP-002
+    severity: critical
+    rule: "Provide data-subject rights endpoints (access, delete, export)"
+    check: "API supports GET /me, DELETE /me, GET /me/export at minimum"
+
+  - id: COMP-003
+    severity: high
+    rule: "Consent captured and stored before optional data processing"
+    check: "Consent audit trail with timestamp, scope, and version"
+
+  - id: COMP-004
+    severity: high
+    rule: "Data retention policy enforced"
+    check: "Soft-delete with scheduled hard-purge; retention period documented"
+
+  - id: COMP-005
+    severity: high
+    rule: "Data minimisation — collect only what is necessary"
+    check: "No superfluous PII fields in data models"
+
+# ============================================================================
+# 2. Accessibility (WCAG 2.1 AA Baseline)
+# ============================================================================
+accessibility:
+  - id: COMP-010
+    severity: high
+    rule: "All interactive elements are keyboard navigable"
+    check: "Tab order logical; focus indicators visible"
+
+  - id: COMP-011
+    severity: high
+    rule: "Images have meaningful alt text"
+
+  - id: COMP-012
+    severity: high
+    rule: "Colour contrast ratio >= 4.5:1 for normal text"
+
+  - id: COMP-013
+    severity: medium
+    rule: "ARIA roles and labels on custom components"
+    check: "axe-core or Lighthouse accessibility audit >= 90"
+
+  - id: COMP-014
+    severity: medium
+    rule: "Forms have associated labels and error messages"
+
+# ============================================================================
+# 3. Licensing
+# ============================================================================
+licensing:
+  - id: COMP-020
+    severity: high
+    rule: "No copyleft (GPL, AGPL) dependencies in proprietary projects"
+    check: "License audit in CI (license-checker, dotnet-delice, pip-licenses)"
+
+  - id: COMP-021
+    severity: medium
+    rule: "Third-party licenses documented in NOTICE or THIRD-PARTY-LICENSES file"
+
+# ============================================================================
+# 4. Audit Trail
+# ============================================================================
+audit_trail:
+  - id: COMP-030
+    severity: high
+    rule: "All data mutations logged with actor, timestamp, and change delta"
+    check: "Audit log table or event stream capturing create/update/delete"
+
+  - id: COMP-031
+    severity: medium
+    rule: "Audit logs are immutable and tamper-evident"
+    check: "Append-only storage; no UPDATE/DELETE on audit tables"
+
+# ============================================================================
+# 5. Environment Isolation
+# ============================================================================
+environment_isolation:
+  - id: COMP-040
+    severity: critical
+    rule: "Production data never used in development or testing"
+    check: "Seed data or anonymised snapshots used in non-prod"
+
+  - id: COMP-041
+    severity: high
+    rule: "Environment-specific configuration is not shared across environments"
+    check: "Separate Key Vault / secrets manager per environment"
+
+# ============================================================================
+# 6. Quality Gate
+# ============================================================================
+quality_gate:
+  minimum_passing: "Zero critical. High issues must be resolved or have approved exception before release."

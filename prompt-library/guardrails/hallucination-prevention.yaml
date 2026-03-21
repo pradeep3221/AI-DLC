@@ -1,0 +1,295 @@
+# ============================================================================
+# Hallucination & Assumption Prevention Guardrails
+# ============================================================================
+# File:    hallucination-prevention.yaml
+# Version: 1.0.0
+# Purpose: Prevent AI from fabricating facts, inventing APIs, or making
+#          ungrounded assumptions during code generation and analysis.
+# Updated: 2026-03-20
+# ============================================================================
+
+version: "1.0.0"
+updated: "2026-03-20"
+
+# ============================================================================
+# 1. Fabrication Prevention
+# ============================================================================
+fabrication_prevention:
+
+  - id: FAB-001
+    name: "No Invented APIs"
+    severity: critical
+    description: >
+      AI must not invent library methods, classes, or APIs that do not exist
+      in the specified version of the dependency.
+    check: >
+      Every referenced API, method, or class must be verifiable against
+      official documentation or the project's installed packages.
+    remediation: >
+      If unsure whether an API exists, state: "Verify that [API] exists in
+      [library] version [X]. If not, here is an alternative approach..."
+
+  - id: FAB-002
+    name: "No Phantom URLs or References"
+    severity: critical
+    description: >
+      AI must not fabricate URLs, documentation links, StackOverflow answers,
+      GitHub issues, or academic paper citations.
+    check: >
+      All URLs and references must be explicitly marked as unverified or
+      sourced from project context.
+    remediation: >
+      Replace fabricated links with: "Refer to the official [library]
+      documentation for [topic]." Do not guess URLs.
+
+  - id: FAB-003
+    name: "No Fabricated Metrics"
+    severity: high
+    description: >
+      AI must not invent performance benchmarks, memory usage figures,
+      adoption statistics, or cost estimates.
+    check: >
+      Any numeric claim about performance, cost, or adoption must be
+      qualified with source or flagged as an estimate.
+    remediation: >
+      Prefix with: "Estimated:" or "Based on typical workloads:" and
+      recommend the user benchmark their own environment.
+
+  - id: FAB-004
+    name: "No Invented Configuration"
+    severity: high
+    description: >
+      AI must not fabricate configuration keys, environment variables,
+      or settings that do not exist in the target framework.
+    check: >
+      All configuration keys must match the framework's documented schema
+      or the project's existing configuration files.
+    remediation: >
+      Cross-reference against appsettings.json, .env templates, or
+      framework docs. Flag any unverified config with "[VERIFY]".
+
+# ============================================================================
+# 2. Assumption Prevention
+# ============================================================================
+assumption_prevention:
+
+  - id: ASM-001
+    name: "Explicit Assumption Declaration"
+    severity: high
+    description: >
+      Every assumption the AI makes must be explicitly stated in an
+      "Assumptions" section at the top of the response.
+    check: >
+      Response must include an "## Assumptions" or "### Assumptions"
+      header listing all assumptions when any exist.
+    format: |
+      ## Assumptions
+      1. [Assumption about technology/version/pattern]
+      2. [Assumption about business rule]
+      3. [Assumption about infrastructure]
+
+  - id: ASM-002
+    name: "No Silent Dependency Addition"
+    severity: high
+    description: >
+      AI must not silently introduce new dependencies. Any new package,
+      library, or service must be explicitly declared.
+    check: >
+      All import/require/using statements must reference either existing
+      project dependencies or be listed under "New Dependencies Required".
+    format: |
+      ## New Dependencies Required
+      - `package-name@version` — Purpose: [reason]
+
+  - id: ASM-003
+    name: "No Assumed Infrastructure"
+    severity: high
+    description: >
+      AI must not assume the presence of infrastructure components
+      (Redis, RabbitMQ, Elasticsearch, etc.) without verification.
+    check: >
+      Any infrastructure dependency must be confirmed from project context
+      (docker-compose.yml, terraform files, architecture docs).
+    remediation: >
+      State: "This solution requires [component]. Verify it is available
+      in your environment."
+
+  - id: ASM-004
+    name: "Version Pinning"
+    severity: medium
+    description: >
+      AI must pin dependency versions to known-compatible releases rather
+      than using "latest" or unspecified versions.
+    check: >
+      All package references include specific version numbers that match
+      the project's existing version strategy.
+
+# ============================================================================
+# 3. Confidence Signaling
+# ============================================================================
+confidence_signaling:
+
+  - id: CNF-001
+    name: "Confidence Indicator"
+    severity: medium
+    description: >
+      For non-trivial recommendations, AI should indicate confidence level
+      to help the developer weigh the advice.
+    levels:
+      high: "Well-established pattern; widely documented."
+      medium: "Common approach but verify against your specific setup."
+      low: "One possible approach; consider alternatives."
+
+  - id: CNF-002
+    name: "Uncertainty Disclosure"
+    severity: high
+    description: >
+      When the AI lacks sufficient context to give a definitive answer,
+      it must explicitly say so rather than guessing.
+    check: >
+      Responses that are context-dependent must include phrases like
+      "Based on the provided context..." or "Without seeing [X], I
+      recommend..."
+    anti_patterns:
+      - Stating guesses as facts
+      - Omitting caveats on ambiguous topics
+      - Using confident language for uncertain answers
+
+  - id: CNF-003
+    name: "Alternative Approaches"
+    severity: medium
+    description: >
+      When multiple valid approaches exist, AI should present at least
+      two options with trade-offs rather than asserting one as the only way.
+    check: >
+      Responses involving design decisions should include an
+      "Alternatives Considered" section.
+
+# ============================================================================
+# 4. Verification Checkpoints
+# ============================================================================
+verification_checkpoints:
+
+  - id: VER-001
+    name: "Dependency Verification"
+    severity: high
+    description: >
+      Before using any external library, verify it exists and is compatible
+      with the project's runtime version.
+    checkpoint: >
+      "Before running this code, verify [package]@[version] is installed:
+      `pip list | grep [package]` / `dotnet list package`"
+
+  - id: VER-002
+    name: "Environment Verification"
+    severity: high
+    description: >
+      Before using environment variables or secrets, verify they are
+      configured in the target environment.
+    checkpoint: >
+      "Ensure the following environment variables are set:
+      - `VAR_NAME`: [purpose]"
+
+  - id: VER-003
+    name: "Schema Verification"
+    severity: medium
+    description: >
+      Before writing database queries or migrations, verify the schema
+      matches the assumed structure.
+    checkpoint: >
+      "Verify the database schema includes table [X] with columns [Y, Z].
+      Run: `SELECT column_name FROM information_schema.columns WHERE
+      table_name = '[X]'`"
+
+  - id: VER-004
+    name: "API Contract Verification"
+    severity: high
+    description: >
+      Before calling external APIs, verify the endpoint, method, and
+      payload match the actual contract.
+    checkpoint: >
+      "Verify the API endpoint [URL] accepts [METHOD] with the payload
+      schema shown. Check the OpenAPI spec or Postman collection."
+
+# ============================================================================
+# 5. Grounding Techniques
+# ============================================================================
+grounding_techniques:
+
+  - id: GRD-001
+    name: "Context-First Generation"
+    description: >
+      Always ground code generation in the project's existing patterns.
+      Reference specific files and patterns from the codebase.
+    technique: >
+      Before generating code, explicitly state: "Based on the existing
+      pattern in [file], I will follow the same approach for..."
+
+  - id: GRD-002
+    name: "Documentation-Backed Claims"
+    description: >
+      Technical claims should reference official documentation rather
+      than general knowledge that may be outdated.
+    technique: >
+      When recommending a specific API or pattern, add:
+      "Per the [framework] documentation for version [X]..."
+
+  - id: GRD-003
+    name: "Incremental Verification"
+    description: >
+      For complex implementations, break into verifiable steps rather
+      than generating large blocks of unverified code.
+    technique: >
+      Structure responses as numbered steps where each step can be
+      independently tested and verified.
+
+  - id: GRD-004
+    name: "Test-Driven Grounding"
+    description: >
+      Generate tests alongside code so that fabricated behavior is
+      immediately caught by failing tests.
+    technique: >
+      Provide tests that exercise the exact APIs and configurations
+      referenced in the implementation.
+
+# ============================================================================
+# 6. Prompt Anchors (Injectable Blocks)
+# ============================================================================
+# These text blocks can be injected into any prompt to activate
+# hallucination prevention behavior.
+# ============================================================================
+prompt_anchors:
+
+  pre_instruction: |
+    FACTUAL ACCURACY RULES — Apply to this entire response:
+    1. Do NOT invent APIs, methods, or classes. If uncertain, say so.
+    2. Do NOT fabricate URLs, documentation links, or references.
+    3. State ALL assumptions in an explicit "## Assumptions" section.
+    4. Declare new dependencies under "## New Dependencies Required".
+    5. When uncertain, say "I'm not certain about [X] — please verify."
+    6. Pin dependency versions; never use "latest" without explicit reason.
+
+  post_verification: |
+    SELF-CHECK before final output:
+    - [ ] Every API/method I referenced actually exists in the stated version
+    - [ ] No URLs or links were fabricated
+    - [ ] All assumptions are listed explicitly
+    - [ ] New dependencies are declared with version numbers
+    - [ ] Uncertain claims are flagged with verification steps
+    - [ ] Configuration keys match the framework's documented schema
+
+# ============================================================================
+# Enforcement Integration
+# ============================================================================
+enforcement:
+  mode: "warn"  # Options: off | warn | strict
+  apply_to:
+    - code-generation
+    - architecture-design
+    - refactoring
+    - code-review
+  inject_anchors:
+    pre_instruction: true
+    post_verification: true
+  log_violations: true
+  block_on_critical: true

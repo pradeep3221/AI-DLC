@@ -1,0 +1,19 @@
+# Flutter build artifacts
+build/
+.dart_tool/
+.packages
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Platform-specific (not needed for web build)
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/.symlinks/
+
+# Misc
+.git/
+*.md

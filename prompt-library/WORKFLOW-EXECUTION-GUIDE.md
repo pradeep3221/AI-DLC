@@ -182,7 +182,7 @@ Project Structure:
 
 Reference these prompts when needed:
 - languages/dotnet/code-generation-dotnet.md
-- sdlc/testing/unit-test-generation.md
+- sdlc/05-testing/unit-test-generation.md
 - guardrails/coding-standards.yaml
 ```
 
@@ -477,6 +477,11 @@ for phase in workflow_phases:
 
 #### Advanced: Workflow with Validation
 
+> **Note**: The code below is **pseudocode** illustrating the workflow concept.
+> Functions like `call_claude()`, `load_prompt()`, `validate_openapi()`, `try_compile()`,
+> and `measure_coverage()` are not provided by the library — implement them using the
+> [adapter layer](../integrations/adapters/) or your own integration code.
+
 ```python
 def execute_workflow_with_validation(feature_request: str):
     """Execute workflow with quality gates"""
@@ -528,7 +533,7 @@ def execute_workflow_with_validation(feature_request: str):
     # Phase 4: Testing
     outputs['tests'] = call_claude(
         system_prompt="test-engineer",
-        prompt=load_prompt('sdlc/testing/unit-test-generation'),
+        prompt=load_prompt('sdlc/05-testing/unit-test-generation'),
         context=outputs['code']
     )
     
@@ -887,7 +892,7 @@ Before starting any workflow:
 → See [languages/](../languages/) directory for language-specific guidance
 
 **For testing questions:**
-→ See [sdlc/testing/](../sdlc/testing/) for comprehensive test guidance
+→ See [sdlc/05-testing/](../sdlc/05-testing/) for comprehensive test guidance
 
 **For governance questions:**
 → See [guardrails/](../guardrails/) for standards and compliance

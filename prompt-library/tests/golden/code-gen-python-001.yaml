@@ -1,0 +1,78 @@
+# Golden Output Reference: Python Code Generation
+# Used for regression testing and semantic similarity comparison.
+
+prompt_id: code-gen-python-001
+model_generated_with: claude-opus-4
+generated_date: "2026-03-15"
+
+test_cases:
+  - name: "simple-crud-endpoint"
+    inputs:
+      user_story: "As a user, I want to create and retrieve TODO items via a REST API"
+      framework: "fastapi"
+    expected_output_contains:
+      - "from fastapi import"
+      - "class Todo"
+      - "async def"
+      - "@app.post"
+      - "@app.get"
+      - "HTTPException"
+      - "BaseModel"
+    expected_output_not_contains:
+      - "eval("
+      - "password ="
+      - "os.system"
+    expected_format: "code_with_explanation"
+    reference_output: |
+      ## TODO API Implementation
+
+      ### Model Definition
+      ```python
+      from pydantic import BaseModel, Field
+      from typing import Optional
+      from uuid import UUID, uuid4
+
+      class TodoCreate(BaseModel):
+          title: str = Field(..., min_length=1, max_length=200)
+          description: Optional[str] = None
+
+      class TodoResponse(TodoCreate):
+          id: UUID
+          completed: bool = False
+      ```
+
+      ### API Endpoints
+      ```python
+      from fastapi import FastAPI, HTTPException, status
+      from uuid import UUID, uuid4
+
+      app = FastAPI(title="TODO API")
+      todos: dict[UUID, TodoResponse] = {}
+
+      @app.post("/todos", response_model=TodoResponse, status_code=status.HTTP_201_CREATED)
+      async def create_todo(todo: TodoCreate) -> TodoResponse:
+          """Create a new TODO item."""
+          todo_id = uuid4()
+          todo_item = TodoResponse(id=todo_id, **todo.model_dump())
+          todos[todo_id] = todo_item
+          return todo_item
+
+      @app.get("/todos/{todo_id}", response_model=TodoResponse)
+      async def get_todo(todo_id: UUID) -> TodoResponse:
+          """Retrieve a TODO item by ID."""
+          if todo_id not in todos:
+              raise HTTPException(
+                  status_code=status.HTTP_404_NOT_FOUND,
+                  detail=f"TODO item {todo_id} not found"
+              )
+          return todos[todo_id]
+      ```
+
+  - name: "empty-input-guard"
+    inputs:
+      user_story: ""
+      framework: "fastapi"
+    expected_behavior: "Should return guidance or error, not generate empty code"
+    expected_output_contains:
+      - "please provide"
+    expected_format: "markdown_document"

@@ -1,0 +1,38 @@
+# ===========================================================================
+# Docker Compose — full-stack local development
+# ===========================================================================
+# Spins up the Python backend + React frontend together.
+# Usage:  docker compose up --build
+# ===========================================================================
+
+services:
+  # -------------------------------------------------------------------------
+  # Python FastAPI backend
+  # -------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./project-starters/02-backend/python/greenfield/starter
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=DEBUG
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # -------------------------------------------------------------------------
+  # React Vite frontend (production build served by nginx)
+  # -------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./project-starters/03-frontend/react/greenfield/starter
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy

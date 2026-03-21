@@ -5,14 +5,14 @@
 **Version**: 1.0.0  
 **Owner**: Platform Architecture Team  
 **Compatible**: All tools  
-**Use Case**: Assessing legacy systems before modernization  
+**Use Case**: Assessing legacy systems before modernization
 **Last Updated**: March 20, 2026
 
 ---
 
 ## Instructions
 
-Analyze legacy systems to understand current state, identify technical debt, and plan modernization strategy.
+Analyze legacy systems to understand current state, identify technical debt, and plan modernization strategy. 
 
 ---
 
@@ -24,18 +24,18 @@ Analyze legacy systems to understand current state, identify technical debt, and
 # Legacy System Code Health Assessment
 
 ## Context
-I need to assess the health of a legacy [SYSTEM_TYPE] system to understand:
+I need to assess the health of a legacy {{SYSTEM_TYPE}} system to understand:
 - Technical debt severity
 - Code quality issues
 - Architecture problems
 - Modernization priorities
 
 ## System Information
-**System Name**: [Name]
-**Primary Language(s)**: [Languages]
-**Main Components**: [List key modules]
-**Team Size**: [Current team]
-**Last Major Refactor**: [Date or "Never"]
+**System Name**: {{SYSTEM_NAME}}
+**Primary Language(s)**: {{LANGUAGES}}
+**Main Components**: {{KEY_MODULES}}
+**Team Size**: {{TEAM_SIZE}}
+**Last Major Refactor**: {{LAST_REFACTOR_DATE}}
 
 ## Analysis Scope
 Please scan the solution and analyze:

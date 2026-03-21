@@ -1,0 +1,29 @@
+# React Starter .gitignore (supplements repo root .gitignore)
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.production.local
+
+# Testing
+coverage/
+*.lcov
+
+# Vite
+*.local
+
+# IDE
+.idea/
+.vscode/
+
+# Misc
+npm-debug.log*
+yarn-error.log
+.DS_Store

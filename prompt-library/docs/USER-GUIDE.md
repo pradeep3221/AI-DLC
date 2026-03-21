@@ -85,10 +85,10 @@ Use Case: [Specific application]
 |------|---------|---------|
 | **System Prompts** | Foundation instructions for AI behavior | core-prompts/system-prompts.md |
 | **Code Generation** | Create code for specific languages | languages/python/code-generation-python.md |
-| **Architecture** | Design system architecture | sdlc/architecture/system-design.md |
-| **Testing** | Generate comprehensive tests | sdlc/testing/unit-test-generation.md |
+| **Architecture** | Design system architecture | sdlc/03-architecture/system-design.md |
+| **Testing** | Generate comprehensive tests | sdlc/05-testing/unit-test-generation.md |
 | **Legacy** | Analyze & modernize existing systems | project-types/legacy-modernization/ |
-| **Workflow** | Multi-step orchestration | orchestration/workflow-definitions.yaml |
+| **Workflow** | Multi-step orchestration | orchestration/chain-spec.yaml |
 
 ---
 
@@ -133,7 +133,8 @@ languages/
 ├── python/                  # FastAPI, Django
 ├── java/                    # Spring Boot
 ├── javascript/              # Node.js
-└── typescript/              # Angular, React, NestJS
+├── typescript/              # Angular, React, NestJS
+└── go/                      # Go services
 ```
 
 ### By Project Type
@@ -143,7 +144,8 @@ project-types/
 ├── greenfield/                  # Start from scratch
 ├── legacy-modernization/        # Upgrade existing systems
 ├── cloud-migration/             # Move to cloud
-└── digital-transformation/      # Business transformation
+├── digital-transformation/      # Business transformation
+└── enhancement/                 # Feature enhancements
 ```
 
 ---
@@ -303,19 +305,19 @@ Use multiple agents for different responsibilities:
 
 ```
 1. Planner Agent
-   Load: agents/planner-agent.md
+   Defined in: agents/AGENT-DEFINITIONS.md (Planner section)
    Task: Break down requirements into tasks
    
 2. Developer Agent
-   Load: agents/developer-agent.md
+   Defined in: agents/AGENT-DEFINITIONS.md (Developer section)
    Task: Implement each task
    
 3. Reviewer Agent
-   Load: agents/reviewer-agent.md
+   Defined in: agents/AGENT-DEFINITIONS.md (Reviewer section)
    Task: Review code for quality
    
 4. Tester Agent
-   Load: agents/tester-agent.md
+   Defined in: agents/AGENT-DEFINITIONS.md (Tester section)
    Task: Create comprehensive tests
 ```
 
@@ -354,11 +356,11 @@ Phase 2: Planning
 - Document: Business rules and dependencies
 
 Phase 3: Implementation
-- Load: sdlc/development/refactoring-[language].md
+- Load: sdlc/04-development/refactoring.md
 - Generate: Modernized code incrementally
 
 Phase 4: Validation
-- Load: sdlc/testing/regression-testing.md
+- Load: sdlc/05-testing/unit-test-generation.md
 - Verify: No breaking changes
 ```
 
@@ -643,15 +645,14 @@ A: Yes! Contributions welcome. See CONTRIBUTION-GUIDE.md
 
 ## Resources
 
-- 📖 **Main README**: [README.md](README.md)
+- 📖 **Main README**: [README.md](../README.md)
 - 🤝 **Contributing**: [CONTRIBUTION-GUIDE.md](CONTRIBUTION-GUIDE.md)
 - ⚙️ **Configuration**: [prompt-library-config.yaml](../prompt-library-config.yaml)
-- 📋 **Versioning**: [PROMPT-VERSIONING.md](PROMPT-VERSIONING.md)
-- 🛠️ **AI Tool Setup**: [AI-TOOL-COMPATIBILITY.md](AI-TOOL-COMPATIBILITY.md)
+- 📝 **Versioning**: [VERSIONING-STRATEGY.md](VERSIONING-STRATEGY.md)
 
 ---
 
-**Need help?** Check [FAQ.md](FAQ.md) or open an issue on GitHub.
+**Need help?** Open an issue on GitHub.
 
 **Ready to start?** [Choose your SDLC phase](#by-sdlc-phase) above and load the relevant prompts!
 

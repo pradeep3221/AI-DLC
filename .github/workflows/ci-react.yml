@@ -1,0 +1,73 @@
+# ===========================================================================
+# React Frontend CI Pipeline
+# ===========================================================================
+# Triggers on pushes/PRs that touch the React frontend scaffolding.
+# Runs install → lint → type-check → test → build → (optionally) Docker.
+# ---------------------------------------------------------------------------
+
+name: CI – React Frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "project-starters/03-frontend/react/**"
+      - ".github/workflows/ci-react.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "project-starters/03-frontend/react/**"
+      - ".github/workflows/ci-react.yml"
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  lint-test-build:
+    name: Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: project-starters/03-frontend/react/greenfield/starter
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: project-starters/03-frontend/react/greenfield/starter/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm run test -- --coverage --watchAll=false
+
+      - name: Build
+        run: npm run build
+
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: lint-test-build
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -f project-starters/03-frontend/react/greenfield/starter/Dockerfile \
+            -t ai-dlc-react-starter:${{ github.sha }} \
+            project-starters/03-frontend/react/greenfield/starter

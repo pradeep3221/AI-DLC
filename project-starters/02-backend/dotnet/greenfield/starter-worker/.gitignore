@@ -1,0 +1,34 @@
+# .NET Worker Starter .gitignore (supplements repo root .gitignore)
+
+# Build outputs
+bin/
+obj/
+publish/
+
+# User-specific
+*.user
+*.suo
+*.cache
+*.userosscache
+*.sln.docstates
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+packages.lock.json
+
+# Rider / VS
+.idea/
+*.DotSettings.user
+.vs/
+
+# Test results
+TestResults/
+coverage/
+*.trx
+
+# Secrets
+appsettings.Development.json
+appsettings.Local.json

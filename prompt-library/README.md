@@ -5,11 +5,13 @@
 The **AI-DLC Prompt Library** is a production-ready, modular system of prompt templates designed to accelerate software development across the entire SDLC. It supports multiple programming languages, project types, and AI coding tools while maintaining versioning, governance, and reusability through Prompt-as-Code.
 
 ### Key Statistics
-- **50+** production-grade prompt templates
-- **5** major programming languages
-- **7** SDLC phases
+- **39** SDLC phase prompt templates across 9 phases. All 9 SDLC stages now have prompt coverage.
+- **63** total production-grade prompts (SDLC, languages, core, guardrails, project types, orchestration)
+- **5** programming languages (.NET, Python, Java, JavaScript, TypeScript)
+- **9** SDLC phases (Planning, Requirements, Architecture, Development, Testing, Review, DevOps, Documentation, Operations)
 - **4** project types
 - **6+** AI tool compatibility
+- **9** orchestrated workflow guides
 - **100%** Git-based version control
 
 ---
@@ -19,11 +21,15 @@ The **AI-DLC Prompt Library** is a production-ready, modular system of prompt te
 ### 1. Choose Your SDLC Phase
 ```bash
 cd sdlc/
-├── requirements/      # Ideation, requirements analysis, user stories
-├── architecture/      # Design, system architecture, technical decisions
-├── development/       # Code generation, refactoring, optimization
-├── testing/          # Unit tests, integration tests, E2E testing
-└── devops/           # Deployment, infrastructure, monitoring
+├── 01-planning/          # Sprint planning, roadmaps, risk assessment, estimation
+├── 02-requirements/      # User stories, acceptance criteria, functional specs
+├── 03-architecture/      # System design, API design, C4, data modeling, UML
+├── 04-development/       # Code generation, refactoring, standards enforcement
+├── 05-testing/           # Unit, integration, E2E, test data generation
+├── 06-review/            # Code review, security audit, style guide, performance
+├── 07-devops/            # CI/CD, Docker, K8s, Terraform, monitoring
+├── 08-documentation/     # ADRs, API docs, runbooks, changelogs
+└── 09-operations/        # Incident analysis, post-mortems, SLA monitoring
 ```
 
 ### 2. Choose Your Project Type
@@ -49,7 +55,7 @@ cd languages/
 Use your AI tool to load the prompt:
 ```markdown
 # GitHub Copilot / Cursor / Claude
-Load: prompt-library/sdlc/development/code-generation-dotnet.md
+Load: prompt-library/sdlc/04-development/code-generation-dotnet.md
 
 # Or use Prompt-as-Code
 Load config: prompt-library-config.yaml
@@ -69,115 +75,40 @@ Execute: dotnet.code-generation.v1
 │   ├── error-handling.md           # Error resolution strategies
 │   └── quality-standards.md        # Code quality enforcement
 │
-├── /templates                       # Reusable prompt components
-│   ├── base-template.md            # Template structure
-│   ├── chain-of-thought.md         # Multi-step reasoning
-│   ├── domain-prompt-block.md      # Domain-specific modular blocks
-│   └── context-extension.md        # Context enrichment
-│
-├── /sdlc                           # SDLC Phase-specific prompts
-│   ├── /requirements               # Phase 1: Ideation & Requirements
-│   │   ├── functional-spec.md
-│   │   ├── user-story-generation.md
-│   │   ├── acceptance-criteria.md
-│   │   └── requirements-validation.md
-│   │
-│   ├── /architecture               # Phase 2: Architecture & Design
-│   │   ├── system-design.md
-│   │   ├── api-design.md
-│   │   ├── database-design.md
-│   │   └── domain-modeling.md
-│   │
-│   ├── /development                # Phase 3: Development (Bolts)
-│   │   ├── code-generation-*.md
-│   │   ├── refactoring-*.md
-│   │   ├── performance-optimization.md
-│   │   └── standards-enforcement.md
-│   │
-│   ├── /testing                    # Phase 4: Testing & QA
-│   │   ├── unit-test-generation.md
-│   │   ├── integration-test.md
-│   │   ├── e2e-test.md
-│   │   ├── test-data-generation.md
-│   │   └── code-review-checklist.md
-│   │
-│   └── /devops                     # Phase 5: DevOps & Deployment
-│       ├── infrastructure-setup.md
-│       ├── container-config.md
-│       ├── ci-cd-pipeline.md
-│       └── monitoring-alerting.md
+├── /sdlc                           # SDLC Phase-specific prompts (39 files)
+│   ├── /01-planning                # Sprint planning, roadmaps, risk, estimation
+│   ├── /02-requirements            # User stories, acceptance criteria, specs
+│   ├── /03-architecture            # System design, API, C4, data modeling, UML
+│   ├── /04-development             # Code generation, refactoring, standards
+│   ├── /05-testing                 # Unit, integration, E2E, test data
+│   ├── /06-review                  # Code review, security audit, style, perf
+│   ├── /07-devops                  # CI/CD, Docker, K8s, Terraform, monitoring
+│   ├── /08-documentation           # ADRs, API docs, runbooks, changelogs
+│   └── /09-operations              # Incident analysis, post-mortems, SLA
 │
 ├── /project-types                  # Project-specific prompt variations
-│   ├── /greenfield
-│   │   ├── new-project-setup.md
-│   │   ├── domain-driven-design.md
-│   │   └── api-first-development.md
-│   │
-│   ├── /legacy-modernization
-│   │   ├── code-health-assessment.md
-│   │   ├── inventory-discovery.md
-│   │   ├── reverse-engineering.md
-│   │   ├── business-logic-extraction.md
-│   │   └── incremental-modernization.md
-│   │
-│   ├── /cloud-migration
-│   │   ├── architecture-assessment.md
-│   │   ├── cloud-readiness-checklist.md
-│   │   ├── replatforming-strategy.md
-│   │   └── cost-optimization.md
-│   │
-│   └── /digital-transformation
-│       ├── domain-decomposition.md
-│       ├── event-driven-architecture.md
-│       ├── api-strategy.md
-│       └── data-governance.md
+│   └── /legacy-modernization
+│       └── code-health-assessment.md
 │
 ├── /languages                      # Language/Framework-specific prompts
-│   ├── /dotnet
-│   │   ├── code-generation-dotnet.md
-│   │   ├── entity-framework-patterns.md
-│   │   ├── async-patterns-dotnet.md
-│   │   ├── testing-nunit-xunit.md
-│   │   └── dependency-injection.md
-│   │
-│   ├── /python
-│   │   ├── code-generation-python.md
-│   │   ├── fastapi-patterns.md
-│   │   ├── async-python.md
-│   │   ├── testing-pytest.md
-│   │   ├── type-hints-mypy.md
-│   │   └── sqlalchemy-orm.md
-│   │
-│   ├── /java
-│   │   ├── code-generation-java.md
-│   │   ├── spring-boot-patterns.md
-│   │   ├── testing-junit-mockito.md
-│   │   └── reactive-java.md
-│   │
-│   ├── /javascript
-│   │   ├── code-generation-js.md
-│   │   ├── node-patterns.md
-│   │   ├── express-fastify.md
-│   │   └── testing-jest-vitest.md
-│   │
-│   └── /typescript
-│       ├── code-generation-ts.md
-│       ├── angular-patterns.md
-│       ├── type-safety-advanced.md
-│       └── testing-ts.md
+│   ├── /dotnet                     # code-generation-dotnet.md
+│   ├── /python                     # code-generation-python.md
+│   ├── /java                       # code-generation-java.md
+│   ├── /javascript                 # code-generation-js.md
+│   └── /typescript                 # code-generation-ts.md
 │
-├── /agents                         # Multi-agent orchestration
-│   ├── planner-agent.md            # Task decomposition
-│   ├── developer-agent.md          # Code generation
-│   ├── reviewer-agent.md           # Code review
-│   ├── tester-agent.md             # Test strategy
-│   └── devops-agent.md             # Infrastructure
+├── /agents                         # Multi-agent definitions
+│   └── AGENT-DEFINITIONS.md       # Planner, Developer, Reviewer, Tester, DevOps
 │
 ├── /orchestration                  # Workflow orchestration
-│   ├── workflow-definitions.yaml   # Workflow composition
-│   ├── task-chains.md              # Multi-step orchestration
-│   ├── conditional-execution.md    # Branching logic
-│   └── feedback-loops.md           # Iteration patterns
+│   ├── chain_executor.py           # DAG-based prompt chain execution
+│   ├── chain-spec.yaml             # Chain specification format
+│   ├── WORKFLOW-FRAMEWORK.md       # Framework documentation
+│   └── /workflows                  # 9 orchestrated workflow guides
+│       ├── /02-backend             # Microservice, monolith, monorepo
+│       ├── /03-frontend            # SPA, micro frontends
+│       ├── /07-operations          # Cloud migration, legacy modernization
+│       └── /08-strategic           # DDD, TDD
 │
 ├── /guardrails                     # Governance & safety
 │   ├── coding-standards.yaml       # Language standards
@@ -186,30 +117,34 @@ Execute: dotnet.code-generation.v1
 │   ├── compliance-rules.yaml       # Compliance requirements
 │   └── output-validation.md        # Quality gates
 │
+├── /integrations                   # Adapter layer & CLI
+│   ├── /adapters                   # Anthropic, OpenAI adapters
+│   ├── /cli                        # prompt_runner.py CLI
+│   └── /ci                         # GitHub Actions pipeline
+│
 ├── /examples                       # Real-world examples
-│   ├── ecommerce-platform/
-│   ├── microservices-api/
-│   ├── data-pipeline/
-│   └── legacy-migration/
+│   └── taskflow-walkthrough.md     # Step-by-step example
 │
 ├── /docs                           # Documentation
-│   ├── README.md                   # This file
 │   ├── USER-GUIDE.md               # How to use prompts
-│   ├── CONTRIBUTION-GUIDE.md       # How to add new prompts
-│   ├── PROMPT-VERSIONING.md        # Version management
-│   ├── AI-TOOL-COMPATIBILITY.md    # Tool-specific configs
-│   └── FAQ.md                      # Common questions
+│   └── CONTRIBUTION-GUIDE.md       # How to add new prompts
 │
-├── /engine                         # Optional .NET Prompt Engine
-│   ├── PromptLibraryEngine.csproj
-│   ├── PromptTemplate.cs
-│   ├── PromptExecutor.cs
-│   ├── LLMIntegration.cs
-│   └── WorkflowOrchestrator.cs
+├── /schemas                        # Validation schemas
+│   └── prompt-metadata-schema.yaml # Frontmatter validation
+│
+├── /scripts                        # Utility scripts
+│   └── validate_frontmatter.py     # YAML frontmatter linter
+│
+├── /tests                          # Prompt testing framework
+│   ├── test_code_generation.py
+│   ├── test_guardrails.py
+│   └── /evaluators                 # Quality evaluators
 │
 ├── prompt-library-config.yaml      # Main configuration
-├── prompt-index.json              # Searchable index of all prompts
-└── VERSION                         # Current version (1.0.0)
+├── prompt-index.md                 # Searchable index of all prompts
+├── STRUCTURE.md                    # Auto-generated directory reference
+├── SYSTEM-OVERVIEW.md              # Architecture overview
+└── WORKFLOW-EXECUTION-GUIDE.md     # How to execute workflows
 ```
 
 ---
@@ -223,7 +158,7 @@ Prompts for all major engineering workflows:
 |----------|----------|
 | **Code Generation** | Greenfield, refactoring, boilerplate |
 | **Coding Standards** | Language conventions, best practices |
-| **Code Review** | Review patterns, refactoring strategies |
+| **Code Review** | Code review, PR review, security audit, style guide, performance review |
 | **Debugging** | Root cause analysis, error patterns |
 | **Performance** | Optimization, benchmarking |
 | **Testing** | Unit, integration, E2E, data generation |
@@ -235,6 +170,7 @@ Every phase of the development lifecycle:
 - ✅ Architecture & Design
 - ✅ Development (Bolts)
 - ✅ Testing & QA
+- ✅ Code Review & Security Audit
 - ✅ Deployment & DevOps
 - ✅ Maintenance & Support
 - ✅ Documentation & Knowledge Transfer
@@ -371,7 +307,7 @@ Load: agents/planner-agent.md
 
 # 2. Developer Agent: Generate code
 Load: agents/developer-agent.md
-Use: sdlc/development/code-generation-*.md
+Use: sdlc/04-development/code-generation-*.md
 
 # 3. Reviewer Agent: Code review
 Load: agents/reviewer-agent.md
@@ -439,7 +375,7 @@ Prompts are optimized for streaming LLM responses:
 
 ## Deliverables Checklist
 
-- ✅ 50+ production-grade prompt templates
+- ✅ 63 production-grade prompt templates
 - ✅ Fully structured GitHub repository
 - ✅ Prompt-as-Code framework (YAML/JSON)
 - ✅ SDLC-aligned prompt collections
@@ -496,7 +432,7 @@ This prompt library is designed for internal organizational use. Customize and a
 
 **Version**: 1.0.0  
 **Last Updated**: March 20, 2026  
-**Status**: ✅ Production Ready
+**Status**: 🔧 Active Development — core prompts and workflows ready, expanding coverage
 
 ---
 

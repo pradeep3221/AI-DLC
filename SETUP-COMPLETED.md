@@ -28,25 +28,29 @@ Your AI-DLC (AI-Driven Development Lifecycle) framework repository has been succ
 ### 3. **Project Structure by Framework**
 
 #### Backend (.NET)
-- ✅ [.NET Guide](backend/dotnet/README.md)
+- ✅ [.NET Guide](project-starters/02-backend/dotnet/README.md)
 - ✅ Folders for: Greenfield, Legacy Modernization, Digital Transformation, Cloud Migration
-- ✅ [Example Greenfield Project](backend/dotnet/greenfield/README-EXAMPLE.md)
+- ✅ [Example Greenfield Project](project-starters/02-backend/dotnet/greenfield/README-EXAMPLE.md)
 
-#### Frontend (Angular & React)
-- ✅ [Frontend Guide](frontend/README.md)
-  - ✅ [Angular Setup](frontend/angular/)
-  - ✅ [React Setup](frontend/react/)
+#### Backend (Python)
+- ✅ [Python Guide](project-starters/02-backend/python/README.md)
 - ✅ Folders for: Greenfield, Legacy Modernization, Digital Transformation, Cloud Migration
-- ✅ [Example React Greenfield Project](frontend/react/greenfield/README-EXAMPLE.md)
+- ✅ [Example Greenfield Project](project-starters/02-backend/python/greenfield/README-EXAMPLE.md)
+
+#### Frontend (React)
+- ✅ [Frontend Guide](project-starters/03-frontend/README.md)
+  - ✅ [React Setup](project-starters/03-frontend/react/)
+- ✅ Folders for: Greenfield, Legacy Modernization, Digital Transformation, Cloud Migration
+- ✅ [Example React Greenfield Project](project-starters/03-frontend/react/greenfield/README-EXAMPLE.md)
 
 #### Integrations
-- ✅ [Integration Guide](04integrations/README.md)
+- ✅ [Integration Guide](project-starters/05-integration-platform/README.md)
 - ✅ Folders for: Greenfield, Legacy Modernization, Digital Transformation, Cloud Migration
 
 #### Mobile (Flutter)
-- ✅ [Mobile Guide](mobile/README.md)
+- ✅ [Mobile Guide](project-starters/04-mobile/README.md)
 - ✅ Folders for Flutter with project types
-- ✅ [Example Flutter Greenfield Project](mobile/flutter/greenfield/README-EXAMPLE.md)
+- ✅ [Example Flutter Greenfield Project](project-starters/04-mobile/flutter/greenfield/README-EXAMPLE.md)
 
 ### 4. **Shared Resources**
 - ✅ [Shared Components & Utilities](shared/README.md)
@@ -77,38 +81,31 @@ AI-DLC/
 │   ├── mob-elaboration-template.md    # Planning phase template
 │   └── bolt-sprint-template.md        # Development phase template
 │
-├── backend/
-│   └── dotnet/
-│       ├── README.md                  # .NET guide
+├── project-starters/02-backend/
+│   ├── dotnet/
+│   │   ├── README.md                  # .NET guide
+│   │   ├── greenfield/                # New development
+│   │   ├── legacy-modernization/      # System modernization
+│   │   ├── digital-transformation/    # Business transformation
+│   │   ├── cloud-migration/           # Cloud migration
+│   │   └── greenfield/README-EXAMPLE.md  # Example project
+│   └── python/
+│       ├── README.md                  # Python guide
 │       ├── greenfield/                # New development
 │       ├── legacy-modernization/      # System modernization
 │       ├── digital-transformation/    # Business transformation
-│       ├── cloud-migration/           # Cloud migration
-│       └── greenfield/README-EXAMPLE.md  # Example project
+│       └── cloud-migration/           # Cloud migration
 │
-├── frontend/
+├── project-starters/03-frontend/
 │   ├── README.md                      # Frontend guide
-│   ├── angular/
-│   │   ├── greenfield/               
-│   │   ├── legacy-modernization/
-│   │   ├── digital-transformation/
-│   │   └── cloud-migration/
 │   └── react/
-│       ├── README.md                  # React guide
 │       ├── greenfield/
 │       │   └── README-EXAMPLE.md      # Example project
 │       ├── legacy-modernization/
 │       ├── digital-transformation/
 │       └── cloud-migration/
 │
-├── integrations/
-│   ├── README.md                      # Integration guide
-│   ├── greenfield/
-│   ├── legacy-modernization/
-│   ├── digital-transformation/
-│   └── cloud-migration/
-│
-├── mobile/
+├── project-starters/04-mobile/
 │   ├── README.md                      # Mobile guide
 │   └── flutter/
 │       ├── greenfield/
@@ -116,6 +113,20 @@ AI-DLC/
 │       ├── legacy-modernization/
 │       ├── digital-transformation/
 │       └── cloud-migration/
+│
+├── project-starters/05-integration-platform/
+│   ├── README.md                      # Integration guide
+│   ├── greenfield/
+│   ├── legacy-modernization/
+│   ├── digital-transformation/
+│   └── cloud-migration/
+│
+├── project-starters/06-data-platform/
+│   ├── README.md                      # Data guide
+│   ├── greenfield/
+│   ├── legacy-modernization/
+│   ├── digital-transformation/
+│   └── cloud-migration/
 │
 └── shared/
     ├── README.md                      # Shared resources
@@ -182,7 +193,7 @@ e.g., /backend/dotnet/greenfield/
 3. [Code Review Checklist](docs/guides/code-review-checklist.md)
 
 ### For Developers
-1. Your tech stack README (e.g., [React Guide](02frontend/react/README.md))
+1. Your tech stack README (e.g., [React Guide](project-starters/03-frontend/react/README.md))
 2. [Bolt Sprint Template](templates/bolt-sprint-template.md)
 3. [Implementation Patterns](docs/framework/patterns-and-practices.md)
 
@@ -257,17 +268,17 @@ e.g., /backend/dotnet/greenfield/
 ### I want to...
 
 **Start a new .NET backend project**
-→ Go to [Backend .NET Guide](01backend/dotnet/README.md)
+→ Go to [Backend .NET Guide](project-starters/02-backend/dotnet/README.md)
 → Choose your project type
 → Follow [Project Setup Guide](docs/guides/project-setup.md)
 
 **Start a new React frontend project**
-→ Go to [Frontend Guide](02frontend/README.md)
+→ Go to [Frontend Guide](project-starters/03-frontend/README.md)
 → Choose React and your project type
 → Follow [Project Setup Guide](docs/guides/project-setup.md)
 
 **Start a new Flutter mobile app**
-→ Go to [Mobile Guide](03mobile/README.md)
+→ Go to [Mobile Guide](project-starters/04-mobile/README.md)
 → Follow [Project Setup Guide](docs/guides/project-setup.md)
 
 **Understand the AI-DLC framework**
@@ -339,9 +350,11 @@ e.g., /backend/dotnet/greenfield/
 - **Review Questions**: See [Code Review Checklist](docs/guides/code-review-checklist.md)
 
 ### Example Projects
-- [.NET Example](01backend/dotnet/greenfield/README-EXAMPLE.md)
-- [React Example](02frontend/react/greenfield/README-EXAMPLE.md)
-- [Flutter Example](03mobile/flutter/greenfield/README-EXAMPLE.md)
+- [.NET Example](project-starters/02-backend/dotnet/greenfield/README-EXAMPLE.md)
+- [Python Example](project-starters/02-backend/python/greenfield/README-EXAMPLE.md)
+- [React Example](project-starters/03-frontend/react/greenfield/README-EXAMPLE.md)
+- [Flutter Example](project-starters/04-mobile/flutter/greenfield/README-EXAMPLE.md)
+- [Data Example](project-starters/06-data-platform/greenfield/README-EXAMPLE.md)
 
 ---
 

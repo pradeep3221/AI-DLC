@@ -319,3 +319,67 @@ Before asking AI for code generation:
 - **New Phase**: Refresh when moving to new SDLC phase
 - **New Team Member**: Full context onboarding
 
+---
+
+## Anti-Hallucination Context Injection
+
+These injectable blocks anchor AI responses to verifiable facts and prevent fabricated APIs, phantom URLs, and ungrounded assumptions. Inject them into any prompt using the Prompt Engine or manually.
+
+### Pre-Instruction Block
+
+Inject **before** the main task instruction to set factual accuracy rules:
+
+```markdown
+## Factual Accuracy Rules — Apply to This Entire Response
+
+1. **No Invented APIs**: Do NOT reference methods, classes, or endpoints unless you can confirm they exist in the specified library version. If uncertain, state: "Verify that [API] exists in [library] v[X]."
+2. **No Fabricated URLs**: Do NOT generate documentation links, StackOverflow URLs, or GitHub issue references. Instead say: "Refer to the official [library] documentation for [topic]."
+3. **Explicit Assumptions**: List ALL assumptions in an `## Assumptions` section. Never silently assume infrastructure, services, or configuration.
+4. **Declare Dependencies**: Any new package must appear under `## New Dependencies Required` with a pinned version and purpose.
+5. **Uncertainty Disclosure**: When unsure, say "I'm not certain about [X] — please verify against [source]." Never present guesses as facts.
+6. **Bounded Responses**: Only answer within the scope of the provided context. If context is insufficient, state what additional information is needed.
+```
+
+### Post-Response Verification Block
+
+Inject **after** the main task instruction to trigger self-verification:
+
+```markdown
+## Self-Verification Checklist — Complete Before Submitting
+
+Before finalising your response, confirm each item:
+- [ ] Every API, method, and class I referenced exists in the stated library version
+- [ ] No URLs or documentation links were fabricated
+- [ ] All assumptions are listed in an explicit Assumptions section
+- [ ] New dependencies are declared with pinned version numbers
+- [ ] Uncertain claims are flagged with verification steps
+- [ ] Configuration keys match the framework's documented schema
+- [ ] No infrastructure components assumed without evidence from project context
+```
+
+### Injection Configuration
+
+Control injection via `prompt-library-config.yaml`:
+
+```yaml
+guardrails:
+  hallucination_prevention:
+    enabled: true
+    severity: strict        # off | warn | strict
+    apply_to_all_prompts: true
+    inject_anchors:
+      pre_instruction: true   # Inject factual accuracy rules
+      post_verification: true  # Inject self-check checklist
+```
+
+### When to Use
+
+| Scenario | Pre-Instruction | Post-Verification |
+|---|---|---|
+| Code generation | ✅ Always | ✅ Always |
+| Architecture design | ✅ Always | ✅ Always |
+| Code review | ✅ Always | Optional |
+| Documentation | ✅ Always | Optional |
+| Refactoring | ✅ Always | ✅ Always |
+| Planning / estimation | Optional | Optional |
+

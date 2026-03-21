@@ -1,0 +1,24 @@
+# Blazor Starter .gitignore (supplements repo root .gitignore)
+
+# Build outputs
+bin/
+obj/
+publish/
+
+# User-specific
+*.user
+*.suo
+*.cache
+.vs/
+
+# NuGet
+*.nupkg
+packages.lock.json
+
+# Rider
+.idea/
+*.DotSettings.user
+
+# Test results
+TestResults/
+coverage/

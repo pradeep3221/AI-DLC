@@ -36,15 +36,56 @@ AI maintains deep understanding of:
 
 ---
 
+## Architecture Overview
+
+```mermaid
+graph TB
+    subgraph "AI-DLC Framework"
+        direction TB
+
+        subgraph Prompt["Prompt Library"]
+            PO[Orchestration<br/>9 Workflows]
+            CP[Core Prompts<br/>System + Error + Quality]
+            LP[Language Prompts<br/>.NET · Python · Java · JS · TS · Go]
+            GR[Guardrails<br/>Security · Performance · Compliance]
+        end
+
+        subgraph Starters["Starter Templates"]
+            BE["Backend<br/>.NET API · .NET Worker · FastAPI"]
+            FE["Frontend<br/>Angular · Blazor · React · React MFE"]
+            MB["Mobile<br/>Flutter"]
+            INT["Integrations"]
+            DP["Data Pipelines"]
+        end
+
+        subgraph SDLC["SDLC Phases"]
+            REQ[Requirements] --> ARCH[Architecture]
+            ARCH --> DEV[Development<br/>Bolts]
+            DEV --> TEST[Testing]
+            TEST --> OPS[DevOps / Deploy]
+        end
+
+        PO --> SDLC
+        CP --> DEV
+        LP --> DEV
+        GR --> TEST
+    end
+
+    Human[👤 Human-in-the-Loop] -->|Review & Approve| SDLC
+    AI[🤖 AI Agent] -->|Generate & Test| DEV
+```
+
+---
+
 ## 🚀 Quick Start - Choose Your Path
 
 **New to AI-DLC?** Start here: [📍 NAVIGATION.md](NAVIGATION.md)
 
 Orchestrated Workflows (fastest path):
-- [Backend Architecture](prompt-library/orchestration/workflows/backend/) - Microservices, Monolith, Monorepo
-- [Frontend Architecture](prompt-library/orchestration/workflows/frontend/) - SPA, Micro Frontends
-- [Strategic Design](prompt-library/orchestration/workflows/strategic/) - DDD, TDD
-- [Operations](prompt-library/orchestration/workflows/operations/) - Cloud Migration, Legacy Modernization
+- [Backend Architecture](prompt-library/orchestration/workflows/02-backend/) - Microservices, Monolith, Monorepo
+- [Frontend Architecture](prompt-library/orchestration/workflows/03-frontend/) - SPA, Micro Frontends
+- [Strategic Design](prompt-library/orchestration/workflows/08-strategic/) - DDD, TDD
+- [Operations](prompt-library/orchestration/workflows/07-operations/) - Cloud Migration, Legacy Modernization
 
 Or choose traditional path by tech stack below.
 
@@ -74,16 +115,16 @@ ai-dlc/
 ├── prompt-library/                    # 🤖 AI Prompts & Workflows
 │   ├── orchestration/
 │   │   └── workflows/                 # 9 Complete orchestrated workflows
-│   │       ├── backend/               # Microservices, Monolith, Monorepo
-│   │       ├── frontend/              # SPA, Micro Frontends
-│   │       ├── strategic/             # DDD, TDD
-│   │       └── operations/            # Cloud Migration, Legacy Modernization
+│   │       ├── 02-backend/               # Microservices, Monolith, Monorepo
+│   │       ├── 03-frontend/              # SPA, Micro Frontends
+│   │       ├── 08-strategic/             # DDD, TDD
+│   │       └── 07-operations/            # Cloud Migration, Legacy Modernization
 │   ├── core-prompts/
 │   ├── languages/                     # .NET, Python, JS/TS, Java, Go
 │   ├── agents/                        # 5-agent orchestration system
 │   └── [prompt templates]
 │
-├── 01backend/                         # 📚 Backend services
+├── project-starters/02-backend/                         # 📚 Backend services
 │   ├── dotnet/                        # .NET technologies (ASP.NET Core)
 │   │   ├── greenfield/
 │   │   ├── legacy-modernization/
@@ -95,8 +136,13 @@ ai-dlc/
 │       ├── digital-transformation/
 │       └── cloud-migration/
 │
-├── 02frontend/                        # 🎨 Frontend applications
-│   ├── angular/                       # Angular framework
+├── project-starters/03-frontend/                        # 🎨 Frontend applications
+│   ├── angular/                       # Angular framework (SPA)
+│   │   ├── greenfield/
+│   │   ├── legacy-modernization/
+│   │   ├── digital-transformation/
+│   │   └── cloud-migration/
+│   ├── blazor/                        # Blazor WebAssembly (PWA)
 │   │   ├── greenfield/
 │   │   ├── legacy-modernization/
 │   │   ├── digital-transformation/
@@ -107,20 +153,20 @@ ai-dlc/
 │       ├── digital-transformation/
 │       └── cloud-migration/
 │
-├── 04integrations/                    # 🔗 System integration
-│   ├── greenfield/
-│   ├── legacy-modernization/
-│   ├── digital-transformation/
-│   └── cloud-migration/
-│
-├── 03mobile/                          # 📱 Mobile applications
+├── project-starters/04-mobile/                          # 📱 Mobile applications
 │   └── flutter/                       # Flutter framework
 │       ├── greenfield/
 │       ├── legacy-modernization/
 │       ├── digital-transformation/
 │       └── cloud-migration/
 │
-├── 05data/                            # 📊 Data projects
+├── project-starters/05-integration-platform/            # 🔗 System integration
+│   ├── greenfield/
+│   ├── legacy-modernization/
+│   ├── digital-transformation/
+│   └── cloud-migration/
+│
+├── project-starters/06-data-platform/                            # 📊 Data projects
 │   ├── greenfield/
 │   ├── legacy-modernization/
 │   ├── digital-transformation/
@@ -170,21 +216,23 @@ Moving to and optimizing cloud platforms:
 ## Available Technologies
 
 ### Backend
-- **[.NET](01backend/dotnet/)** - Enterprise-scale applications with C# and ASP.NET Core
-- **[Python](01backend/python/)** - Flexible APIs with FastAPI or Django
+- **[.NET](project-starters/02-backend/dotnet/)** - Enterprise-scale applications with C# and ASP.NET Core
+- **[Python](project-starters/02-backend/python/)** - Flexible APIs with FastAPI or Django
 
 ### Frontend
-- **[Angular](02frontend/angular/)** - Enterprise JavaScript framework
-- **[React](02frontend/react/)** - Modern library with hooks
+- **[Angular](project-starters/03-frontend/angular/)** - Enterprise JavaScript framework (SPA)
+- **[Blazor](project-starters/03-frontend/blazor/)** - .NET WebAssembly progressive web app (PWA)
+- **[React](project-starters/03-frontend/react/)** - Modern library with hooks
+- **[React MFE](project-starters/03-frontend/react/greenfield/starter-mfe/)** - Micro frontend template (Module Federation)
 
 ### Mobile
-- **[Flutter](03mobile/flutter/)** - Cross-platform mobile development
+- **[Flutter](project-starters/04-mobile/flutter/)** - Cross-platform mobile development
 
 ### Integrations
-- **[Integration Projects](04integrations/)** - System-to-system communication, ETL/ELT, APIs
+- **[Integration Projects](project-starters/05-integration-platform/)** - System-to-system communication, ETL/ELT, APIs
 
 ### Data
-- **[Data Projects](05data/)** - ETL pipelines, data warehouses, analytics, ML pipelines
+- **[Data Projects](project-starters/06-data-platform/)** - ETL pipelines, data warehouses, analytics, ML pipelines
 
 ---
 
@@ -192,11 +240,11 @@ Moving to and optimizing cloud platforms:
 
 ### 1. Choose Your Tech Stack
 Pick the technology that best fits your needs:
-- Backend: [.NET](01backend/dotnet/) or [Python](01backend/python/)
-- Frontend: [Angular](02frontend/angular/) or [React](02frontend/react/)
-- Mobile: [Flutter](03mobile/flutter/)
-- Data: [Data Projects](05data/)
-- Integration: [Integrations](04integrations/)
+- Backend: [.NET](project-starters/02-backend/dotnet/) or [Python](project-starters/02-backend/python/)
+- Frontend: [Angular](project-starters/03-frontend/angular/), [Blazor](project-starters/03-frontend/blazor/), or [React](project-starters/03-frontend/react/)
+- Mobile: [Flutter](project-starters/04-mobile/flutter/)
+- Data: [Data Projects](project-starters/06-data-platform/)
+- Integration: [Integrations](project-starters/05-integration-platform/)
 
 ### 2. Choose Your Project Type
 Select from:
@@ -208,10 +256,10 @@ Select from:
 ### 3. Navigate to Your Project folder
 ```bash
 # Example: Python backend greenfield
-cd 01backend/python/greenfield
+cd project-starters/02-backend/python/greenfield
 
 # Example: React frontend greenfield
-cd 02frontend/react/greenfield
+cd project-starters/03-frontend/react/greenfield
 ```
 
 ### 4. Follow Framework Guidelines
@@ -262,15 +310,20 @@ Release to production:
 
 ## Supported Project Types Summary
 
+> **Legend**: ✅ Scaffolded (runnable code) | 📖 Guidance README | 📋 Planned (folder reserved)
+
 | Framework | Greenfield | Legacy | Transformation | Cloud Migration | Guide |
 |-----------|-----------|--------|-----------------|-----------------|-------|
-| **.NET Backend** | ✅ | ✅ | ✅ | ✅ | [→](01backend/dotnet/) |
-| **Python Backend** | ✅ | ✅ | ✅ | ✅ | [→](01backend/python/) |
-| **Angular Frontend** | ✅ | ✅ | ✅ | ✅ | [→](02frontend/angular/) |
-| **React Frontend** | ✅ | ✅ | ✅ | ✅ | [→](02frontend/react/) |
-| **Flutter Mobile** | ✅ | ✅ | ✅ | ✅ | [→](03mobile/flutter/) |
-| **Integrations** | ✅ | ✅ | ✅ | ✅ | [→](04integrations/) |
-| **Data Projects** | ✅ | ✅ | ✅ | ✅ | [→](05data/) |
+| **.NET Backend API** | ✅ | 📖 | 📖 | 📖 | [→](project-starters/02-backend/dotnet/) |
+| **.NET Worker Service** | ✅ | 📖 | 📖 | 📖 | [→](project-starters/02-backend/dotnet/) |
+| **Python Backend** | ✅ | � | 📖 | 📖 | [→](project-starters/02-backend/python/) |
+| **Angular SPA** | ✅ | 📖 | 📖 | 📖 | [→](project-starters/03-frontend/angular/) |
+| **Blazor PWA** | ✅ | 📖 | 📖 | 📖 | [→](project-starters/03-frontend/blazor/) |
+| **React SPA** | ✅ | 📖 | 📖 | 📖 | [→](project-starters/03-frontend/react/) |
+| **React MFE** | ✅ | — | — | — | [→](project-starters/03-frontend/react/greenfield/starter-mfe/) |
+| **Flutter Mobile** | ✅ | 📖 | 📖 | 📖 | [→](project-starters/04-mobile/flutter/) |
+| **Integrations** | 📖 | 📋 | 📋 | 📋 | [→](project-starters/05-integration-platform/) |
+| **Data Projects** | 📖 | 📋 | 📋 | 📋 | [→](project-starters/06-data-platform/) |
 
 ---
 
@@ -292,14 +345,43 @@ Release to production:
 
 ---
 
+## Starter Scaffolds (Executable)
+
+Ready-to-run project starters that embody AI-DLC conventions. Each includes source code, tests, Dockerfile, and CI pipeline:
+
+| Stack | Location | Run locally | Docs |
+|-------|----------|-------------|------|
+| **.NET 8 API** | `project-starters/02-backend/dotnet/greenfield/starter/` | `dotnet run` | Swagger at `/swagger` |
+| **.NET 8 Worker** | `project-starters/02-backend/dotnet/greenfield/starter-worker/` | `dotnet run` | Scheduled, queued & CPU workers |
+| **Python FastAPI** | `project-starters/02-backend/python/greenfield/starter/` | `uvicorn src.main:app --reload` | OpenAPI at `/docs` |
+| **Angular 18 SPA** | `project-starters/03-frontend/angular/greenfield/starter/` | `ng serve` | `http://localhost:4200` |
+| **Blazor PWA** | `project-starters/03-frontend/blazor/greenfield/starter/` | `dotnet run` | Installable PWA |
+| **React + Vite** | `project-starters/03-frontend/react/greenfield/starter/` | `npm run dev` | `http://localhost:5173` |
+| **React MFE** | `project-starters/03-frontend/react/greenfield/starter-mfe/` | See README | Module Federation shell + remote |
+| **Flutter** | `project-starters/04-mobile/flutter/greenfield/starter/` | `flutter run` | Material 3 app |
+
+**Full-stack quick start:**
+```bash
+# Option A — Docker (recommended)
+docker compose up --build        # backend :8000 + frontend :3000
+
+# Option B — Scripts
+./scripts/dev-start.sh all       # Linux/macOS
+.\scripts\dev-start.ps1 -Stack all  # Windows
+```
+
+All starters have matching **GitHub Actions CI** in `.github/workflows/`.
+
+---
+
 ## Example Projects
 
 See real-world examples of how to structure projects:
-- [.NET Greenfield Example](01backend/dotnet/greenfield/README-EXAMPLE.md)
-- [Python Greenfield Example](01backend/python/greenfield/README-EXAMPLE.md)
-- [React Greenfield Example](02frontend/react/greenfield/README-EXAMPLE.md)
-- [Flutter Greenfield Example](03mobile/flutter/greenfield/README-EXAMPLE.md)
-- [Data Greenfield Example](05data/greenfield/README-EXAMPLE.md)
+- [.NET Greenfield Example](project-starters/02-backend/dotnet/greenfield/README-EXAMPLE.md)
+- [Python Greenfield Example](project-starters/02-backend/python/greenfield/README-EXAMPLE.md)
+- [React Greenfield Example](project-starters/03-frontend/react/greenfield/README-EXAMPLE.md)
+- [Flutter Greenfield Example](project-starters/04-mobile/flutter/greenfield/README-EXAMPLE.md)
+- [Data Greenfield Example](project-starters/06-data-platform/greenfield/README-EXAMPLE.md)
 
 ---
 
@@ -424,22 +506,17 @@ See [Example Projects](#example-projects) above
 ## Quick Start Commands
 
 ```bash
-# Navigate to your tech stack
-cd 01backend/dotnet/greenfield    # .NET greenfield
-cd 01backend/python/greenfield     # Python greenfield  
-cd 02frontend/react/greenfield     # React greenfield
-cd 02frontend/angular/greenfield   # Angular greenfield
-cd 03mobile/flutter/greenfield     # Flutter greenfield
-cd 05data/greenfield               # Data greenfield
-cd 04integrations/greenfield       # Integration greenfield
+# Run a starter directly
+cd project-starters/02-backend/dotnet/greenfield/starter && dotnet run --project src/AiDlc.Starter.API
+cd project-starters/02-backend/dotnet/greenfield/starter-worker && dotnet run --project src/AiDlc.Worker
+cd project-starters/02-backend/python/greenfield/starter && uvicorn src.main:app --reload
+cd project-starters/03-frontend/angular/greenfield/starter && npm install && ng serve
+cd project-starters/03-frontend/blazor/greenfield/starter && dotnet run --project src/AiDlc.BlazorPwa
+cd project-starters/03-frontend/react/greenfield/starter && npm install && npm run dev
+cd project-starters/04-mobile/flutter/greenfield/starter && flutter run
 
-# Follow the project-specific README
-cat README.md
-
-# Refer to framework templates
-cd ../../templates/
-cat mob-elaboration-template.md    # For planning
-cat bolt-sprint-template.md        # For development
+# Or use Docker Compose for the full stack
+docker compose up --build
 ```
 
 ---
@@ -460,7 +537,9 @@ The AI-DLC Framework synthesizes modern software development best practices with
 
 ✅ **Framework**: Complete and ready for use
 ✅ **Documentation**: Comprehensive coverage
-✅ **Examples**: Real-world examples included
+✅ **Starters**: Executable scaffolds for .NET (API + Worker), Python, Angular, Blazor, React (SPA + MFE), Flutter
+✅ **CI/CD**: GitHub Actions pipelines for all starters (8 workflows)
+✅ **Docker**: Dockerfiles + Compose for local & production
 ✅ **Templates**: Ready-to-use workflow templates
 
 **Last Updated**: March 2026
@@ -470,10 +549,10 @@ The AI-DLC Framework synthesizes modern software development best practices with
 **Ready to get started?** [→ Project Setup Guide](docs/guides/project-setup.md)
 
 Or explore by technology:
-- [Backend (.NET & Python)](01backend/)
-- [Frontend (Angular & React)](02frontend/)
-- [Mobile (Flutter)](03mobile/)
-- [Data Projects](05data/)
-- [Integrations](04integrations/)
+- [Backend (.NET & Python)](project-starters/02-backend/)
+- [Frontend (Angular, Blazor & React)](project-starters/03-frontend/)
+- [Mobile (Flutter)](project-starters/04-mobile/)
+- [Data Projects](project-starters/06-data-platform/)
+- [Integrations](project-starters/05-integration-platform/)
 
 Or start with **[Orchestrated Workflows](prompt-library/orchestration/workflows/)** for fastest implementation with AI assistance.

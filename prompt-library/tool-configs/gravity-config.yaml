@@ -1,0 +1,73 @@
+# Gravity AI Configuration
+# Copy to .gravity/config.yaml in your project root
+
+project:
+  name: "{{PROJECT_NAME}}"
+  description: "{{PROJECT_DESCRIPTION}}"
+  language: "{{PRIMARY_LANGUAGE}}"
+  framework: "{{FRAMEWORK}}"
+  architecture: "{{ARCHITECTURE}}"
+
+context:
+  database: "{{DATABASE}}"
+  orm: "{{ORM}}"
+  cloud: "{{CLOUD_PROVIDER}}"
+  test_framework: "{{TEST_FRAMEWORK}}"
+  cicd: "{{CICD_TOOL}}"
+
+standards:
+  coding_standard: "{{CODING_STANDARD}}"
+  naming_convention: "{{NAMING_CONVENTION}}"
+  max_function_lines: 30
+  max_nesting_depth: 3
+  max_class_lines: 300
+  coverage_target: 80
+
+rules:
+  enforce:
+    - "All I/O operations must be async"
+    - "Use dependency injection for all services"
+    - "Follow SOLID principles"
+    - "Structured logging with correlation IDs"
+    - "DTOs at API boundaries"
+    - "Domain layer has zero external dependencies"
+    - "All public APIs must have doc comments"
+    - "Unit tests for all new public methods"
+
+  prohibit:
+    - "Hardcoded secrets or credentials"
+    - "Empty catch blocks"
+    - "Magic numbers or strings"
+    - "Static mutable state"
+    - "Synchronous I/O in async contexts"
+    - "Direct database access from presentation layer"
+    - "God classes (> 300 lines)"
+    - "Functions > max_function_lines"
+
+  patterns:
+    error_handling: "structured-exceptions"  # or "result-pattern"
+    validation: "fluent-validation"
+    logging: "structured"
+    testing: "arrange-act-assert"
+    data_access: "repository-pattern"
+
+security:
+  - "Validate all user input"
+  - "Parameterized queries only"
+  - "HTTPS everywhere"
+  - "Principle of least privilege"
+  - "OWASP Top 10 compliance"
+
+directories:
+  source: "src/"
+  tests: "tests/"
+  docs: "docs/"
+  scripts: "scripts/"
+  infrastructure: "infra/"
+
+commands:
+  install: "{{INSTALL_COMMAND}}"
+  build: "{{BUILD_COMMAND}}"
+  test: "{{TEST_COMMAND}}"
+  run: "{{RUN_COMMAND}}"
+  lint: "{{LINT_COMMAND}}"

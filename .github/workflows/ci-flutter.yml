@@ -1,0 +1,78 @@
+# ===========================================================================
+# Flutter Mobile CI Pipeline
+# ===========================================================================
+# Triggers on pushes/PRs that touch the Flutter mobile scaffolding.
+# Runs pub get → analyze → test → build (APK).
+# ---------------------------------------------------------------------------
+
+name: CI – Flutter Mobile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "project-starters/04-mobile/flutter/**"
+      - ".github/workflows/ci-flutter.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "project-starters/04-mobile/flutter/**"
+      - ".github/workflows/ci-flutter.yml"
+
+env:
+  FLUTTER_VERSION: "3.22.x"
+
+jobs:
+  analyze-and-test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: project-starters/04-mobile/flutter/greenfield/starter
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        run: flutter test --coverage
+
+  build-apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    needs: analyze-and-test
+    if: github.ref == 'refs/heads/main'
+
+    defaults:
+      run:
+        working-directory: project-starters/04-mobile/flutter/greenfield/starter
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build APK
+        run: flutter build apk --release

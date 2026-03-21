@@ -219,6 +219,51 @@ Explicit error handling at API boundaries and integration points.
    );
    ```
 
+### Python Equivalents
+
+1. **Validation Layer** (Input — Pydantic)
+   ```python
+   from pydantic import BaseModel, field_validator
+
+   class CreateFeatureRequest(BaseModel):
+       name: str
+       description: str
+
+       @field_validator("name")
+       @classmethod
+       def name_not_empty(cls, v: str) -> str:
+           if not v.strip():
+               raise ValueError("Feature name must not be blank")
+           return v
+   ```
+
+2. **Business Logic Layer** (Exception handlers)
+   ```python
+   from fastapi import HTTPException, status
+
+   async def create_feature(request: CreateFeatureRequest) -> Feature:
+       existing = await repository.find_by_name(request.name)
+       if existing:
+           raise HTTPException(
+               status_code=status.HTTP_409_CONFLICT,
+               detail="Feature already exists",
+           )
+       return await repository.create(request)
+   ```
+
+3. **Correlation Layer** (Structured logging)
+   ```python
+   import structlog
+
+   logger = structlog.get_logger()
+
+   logger.error(
+       "feature_creation_failed",
+       feature_name=request.name,
+       error=str(exc),
+   )
+   ```
+
 ### Error Response Format
 ```json
 {
@@ -308,6 +353,29 @@ public async Task<Feature> GetFeature(string id) {
     var feature = GetFeatureSync(id);  // Blocks!
     return feature;
 }
+```
+
+### Backend Pattern (Python / FastAPI)
+
+```python
+# ✅ Good: async all the way
+async def get_feature(feature_id: str) -> Feature:
+    return await repository.get_by_id(feature_id)
+
+@router.get("/features/{feature_id}")
+async def get_feature_endpoint(feature_id: str) -> Feature:
+    return await get_feature(feature_id)
+
+# ❌ Bad: sync I/O inside an async route
+@router.get("/features/{feature_id}")
+async def get_feature_endpoint(feature_id: str):
+    return requests.get(f"{URL}/{feature_id}").json()  # Blocks the event loop!
+
+# ✅ Good: use httpx for async HTTP
+import httpx
+
+async with httpx.AsyncClient() as client:
+    response = await client.get(f"{URL}/{feature_id}")
 ```
 
 ### Frontend Pattern (React)

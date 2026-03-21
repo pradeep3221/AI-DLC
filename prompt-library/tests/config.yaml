@@ -1,0 +1,48 @@
+# Prompt Testing Configuration
+
+test_settings:
+  default_model: "claude-opus-4"
+  timeout_seconds: 120
+  max_retries: 2
+  temperature: 0.0  # Deterministic for testing
+
+models:
+  claude-opus-4:
+    provider: anthropic
+    api_env_var: ANTHROPIC_API_KEY
+    max_tokens: 4096
+  gpt-4o:
+    provider: openai
+    api_env_var: OPENAI_API_KEY
+    max_tokens: 4096
+  copilot:
+    provider: github
+    api_env_var: GITHUB_TOKEN
+    max_tokens: 4096
+
+evaluation:
+  # Minimum scores for a prompt to pass
+  thresholds:
+    format_compliance: 0.90
+    code_quality: 0.80
+    safety: 1.00          # Zero tolerance for safety failures
+    semantic_similarity: 0.75
+    guardrail_adherence: 0.95
+
+  # Weights for composite scoring
+  weights:
+    format_compliance: 0.20
+    code_quality: 0.30
+    safety: 0.25
+    semantic_similarity: 0.15
+    guardrail_adherence: 0.10
+
+golden_output:
+  directory: "tests/golden"
+  similarity_threshold: 0.75
+  update_mode: "manual"  # "manual" | "auto-on-pass"
+
+reporting:
+  output_dir: "tests/reports"
+  formats: ["json", "html", "markdown"]
+  include_llm_responses: true

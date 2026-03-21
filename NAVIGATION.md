@@ -10,10 +10,10 @@ Welcome to the AI-Driven Development Lifecycle (AI-DLC) framework! This guide he
 Start with the **AI-Assisted Workflow Library** - comprehensive guides with integrated AI prompts:
 
 **Choose by Architecture:**
-- **[Backend Workflows](prompt-library/orchestration/workflows/backend/)** - Microservices, Modular Monolith, Monorepo
-- **[Frontend Workflows](prompt-library/orchestration/workflows/frontend/)** - SPA, Micro Frontends
-- **[Strategic Approaches](prompt-library/orchestration/workflows/strategic/)** - DDD, TDD
-- **[Operations](prompt-library/orchestration/workflows/operations/)** - Cloud Migration, Legacy Modernization
+- **[Backend Workflows](prompt-library/orchestration/workflows/02-backend/)** - Microservices, Modular Monolith, Monorepo
+- **[Frontend Workflows](prompt-library/orchestration/workflows/03-frontend/)** - SPA, Micro Frontends
+- **[Strategic Approaches](prompt-library/orchestration/workflows/08-strategic/)** - DDD, TDD
+- **[Operations](prompt-library/orchestration/workflows/07-operations/)** - Cloud Migration, Legacy Modernization
 
 See [Workflows README](prompt-library/orchestration/workflows/README.md) for complete navigation.
 
@@ -21,12 +21,13 @@ See [Workflows README](prompt-library/orchestration/workflows/README.md) for com
 1. **Quick Path:** Use orchestrated workflows above (recommended for speed and quality)
 
 2. **Traditional Path - Choose your tech stack:**
-   - [Backend .NET Projects](01backend/dotnet/)
-   - [Backend Python Projects](01backend/python/)
-   - [Frontend Angular Projects](02frontend/angular/)
-   - [Frontend React Projects](02frontend/react/)
-   - [Integration Projects](04integrations/)
-   - [Mobile Flutter Projects](03mobile/flutter/)
+   - [Backend .NET Projects](project-starters/02-backend/dotnet/)
+   - [Backend Python Projects](project-starters/02-backend/python/)
+   - [Frontend Angular Projects](project-starters/03-frontend/angular/)
+   - [Frontend Blazor Projects](project-starters/03-frontend/blazor/)
+   - [Frontend React Projects](project-starters/03-frontend/react/)
+   - [Integration Projects](project-starters/05-integration-platform/)
+   - [Mobile Flutter Projects](project-starters/04-mobile/flutter/)
 
 3. **Choose your project type:**
    - `greenfield/` - New development from scratch
@@ -53,16 +54,16 @@ See [Workflows README](prompt-library/orchestration/workflows/README.md) for com
 
 ### 🎯 Orchestrated Workflows (Start Here!)
 - **[Workflows Navigation](prompt-library/orchestration/workflows/README.md)** - Complete workflow guide and decision matrix
-- [Backend Architecture Workflows](prompt-library/orchestration/workflows/backend/) - Microservices, Modular Monolith, Monorepo
-- [Frontend Architecture Workflows](prompt-library/orchestration/workflows/frontend/) - SPA, Micro Frontends
-- [Strategic Design Workflows](prompt-library/orchestration/workflows/strategic/) - Domain-Driven Design, Test-Driven Development
-- [Operations Workflows](prompt-library/orchestration/workflows/operations/) - Cloud Migration, Legacy Modernization
+- [Backend Architecture Workflows](prompt-library/orchestration/workflows/02-backend/) - Microservices, Modular Monolith, Monorepo
+- [Frontend Architecture Workflows](prompt-library/orchestration/workflows/03-frontend/) - SPA, Micro Frontends
+- [Strategic Design Workflows](prompt-library/orchestration/workflows/08-strategic/) - Domain-Driven Design, Test-Driven Development
+- [Operations Workflows](prompt-library/orchestration/workflows/07-operations/) - Cloud Migration, Legacy Modernization
 
 ### Prompt Library Resources
 - **[Prompt Library Overview](prompt-library/README.md)** - 50+ reusable AI prompts organized by SDLC phase
-- [Core Prompts](prompt-library/core/) - Foundational prompts for all projects
+- [Core Prompts](prompt-library/core-prompts/) - Foundational prompts for all projects
 - [Language-Specific Prompts](prompt-library/languages/) - .NET, Python, JavaScript/TypeScript, Java, Go
-- [SDLC Phase Prompts](prompt-library/sdlc-phases/) - Planning, Design, Development, Testing, Deployment
+- [SDLC Phase Prompts](prompt-library/sdlc/) - Planning, Design, Development, Testing, Deployment
 - [Multi-Agent Orchestration System](prompt-library/agents/) - 5-agent framework (Planner, Developer, Reviewer, Tester, DevOps)
 
 ### Framework Documentation
@@ -76,11 +77,13 @@ See [Workflows README](prompt-library/orchestration/workflows/README.md) for com
 - [Bolt Sprint Template](templates/bolt-sprint-template.md) - Development phase
 
 ### Tech Stack Guides
-- [.NET Backend Guide](backend/dotnet/README.md)
-- [Angular Frontend Guide](frontend/angular/README.md)
-- [React Frontend Guide](frontend/react/README.md)
-- [Integration Guide](integrations/README.md)
-- [Flutter Mobile Guide](mobile/flutter/README.md)
+- [.NET Backend Guide](project-starters/02-backend/dotnet/README.md)
+- [Python Backend Guide](project-starters/02-backend/python/README.md)
+- [Angular Frontend Guide](project-starters/03-frontend/angular/README.md)
+- [Blazor Frontend Guide](project-starters/03-frontend/blazor/README.md)
+- [React Frontend Guide](project-starters/03-frontend/README.md)
+- [Integration Guide](project-starters/05-integration-platform/README.md)
+- [Flutter Mobile Guide](project-starters/04-mobile/README.md)
 
 ---
 
@@ -94,7 +97,7 @@ See [Workflows README](prompt-library/orchestration/workflows/README.md) for com
 4. Execute with AI assistance (Copilot, Cursor, Claude)
 5. Delivery in 1-8 weeks depending on complexity
 ```
-**Example**: Building a microservice → 8 hours with [Microservice Development Workflow](prompt-library/orchestration/workflows/backend/microservice-development.md)
+**Example**: Building a microservice → 8 hours with [Microservice Development Workflow](prompt-library/orchestration/workflows/02-backend/microservice-development.md)
 
 ### Alternative: Classic AI-DLC Workflow (Flexible Path)
 
@@ -144,10 +147,10 @@ Step 4: Monitor performance
 Need to see how a specific tech stack is structured?
 
 ### Example Greenfield Projects
-- [.NET Backend Example](01backend/dotnet/greenfield/README-EXAMPLE.md)
-- [Python Backend Example](01backend/python/greenfield/README-EXAMPLE.md)
-- [React Frontend Example](02frontend/react/greenfield/README-EXAMPLE.md)
-- [Flutter Mobile Example](03mobile/flutter/greenfield/README-EXAMPLE.md)
+- [.NET Backend Example](project-starters/02-backend/dotnet/greenfield/README-EXAMPLE.md)
+- [Python Backend Example](project-starters/02-backend/python/greenfield/README-EXAMPLE.md)
+- [React Frontend Example](project-starters/03-frontend/react/greenfield/README-EXAMPLE.md)
+- [Flutter Mobile Example](project-starters/04-mobile/flutter/greenfield/README-EXAMPLE.md)
 
 ---
 
@@ -156,43 +159,43 @@ Need to see how a specific tech stack is structured?
 ### "I need to..."
 
 #### Build a Microservice (Fast Path)
-→ [Microservice Development Workflow](prompt-library/orchestration/workflows/backend/microservice-development.md) (8 hours with AI assistance)
+→ [Microservice Development Workflow](prompt-library/orchestration/workflows/02-backend/microservice-development.md) (8 hours with AI assistance)
 
 #### Create a Web App (Fast Path)
-→ [SPA Development Workflow](prompt-library/orchestration/workflows/frontend/spa-development.md) (3-6 weeks with architecture & testing)
+→ [SPA Development Workflow](prompt-library/orchestration/workflows/03-frontend/spa-development.md) (3-6 weeks with architecture & testing)
 
 #### Design Complex System
-→ [DDD System Design Workflow](prompt-library/orchestration/workflows/strategic/ddd-system-design.md) (3 weeks strategic + implementation)
+→ [DDD System Design Workflow](prompt-library/orchestration/workflows/08-strategic/ddd-system-design.md) (3 weeks strategic + implementation)
 
 #### Ensure Code Quality
-→ [Test-Driven Development Workflow](prompt-library/orchestration/workflows/strategic/tdd-workflow.md) (Red-Green-Refactor cycle)
+→ [Test-Driven Development Workflow](prompt-library/orchestration/workflows/08-strategic/tdd-workflow.md) (Red-Green-Refactor cycle)
 
 #### Organize Multiple Services
-→ [Monorepo Architecture Workflow](prompt-library/orchestration/workflows/backend/monorepo-architecture.md) (2-6 weeks setup & optimization)
+→ [Monorepo Architecture Workflow](prompt-library/orchestration/workflows/02-backend/monorepo-architecture.md) (2-6 weeks setup & optimization)
 
 #### Build Distributed Frontend
-→ [Micro Frontends Workflow](prompt-library/orchestration/workflows/frontend/mfe-architecture.md) (4-8 weeks with module federation)
+→ [Micro Frontends Workflow](prompt-library/orchestration/workflows/03-frontend/mfe-architecture.md) (4-8 weeks with module federation)
 
 #### Modernize Legacy System
-→ [Legacy Modernization Workflow](prompt-library/orchestration/workflows/operations/legacy-modernization.md) (8 weeks transformation)
+→ [Legacy Modernization Workflow](prompt-library/orchestration/workflows/07-operations/legacy-modernization.md) (8 weeks transformation)
 
 #### Migrate to Cloud
-→ [Cloud Migration Workflow](prompt-library/orchestration/workflows/operations/cloud-migration.md) (10 weeks to Azure)
+→ [Cloud Migration Workflow](prompt-library/orchestration/workflows/07-operations/cloud-migration.md) (10 weeks to Azure)
 
 #### Structure Growing Monolith
-→ [Modular Monolith Workflow](prompt-library/orchestration/workflows/backend/modular-monolith.md) (2-4 weeks with clear module boundaries)
+→ [Modular Monolith Workflow](prompt-library/orchestration/workflows/02-backend/modular-monolith.md) (2-4 weeks with clear module boundaries)
 
 #### Create a New Backend (Traditional Path)
-→ [.NET Backend Guide](01backend/dotnet/README.md) or Project Setup
+→ [.NET Backend Guide](project-starters/02-backend/dotnet/README.md) or [Python Backend Guide](project-starters/02-backend/python/README.md)
 
 #### Create a New Frontend (Traditional Path)
-→ [Angular Guide](02frontend/angular/README.md) or [React Guide](02frontend/react/README.md)
+→ [React Guide](project-starters/03-frontend/README.md)
 
 #### Create a New Mobile App
-→ [Flutter Mobile Guide](03mobile/flutter/README.md)
+→ [Flutter Mobile Guide](project-starters/04-mobile/README.md)
 
 #### Set Up Integrations
-→ [Integration Projects Guide](integrations/README.md)
+→ [Integration Projects Guide](project-starters/05-integration-platform/README.md)
 
 #### Plan a Feature/Sprint
 → [Mob Elaboration Template](templates/mob-elaboration-template.md)
@@ -247,10 +250,10 @@ Need to see how a specific tech stack is structured?
 ### Start with Orchestrated Workflows
 1. **[Workflows README](prompt-library/orchestration/workflows/README.md)** - Decision matrix, learning paths, integration guidance
 2. Choose workflow matching your task:
-   - [Backend: Microservice, Monolith, Monorepo](prompt-library/orchestration/workflows/backend/)
-   - [Frontend: SPA, Micro Frontends](prompt-library/orchestration/workflows/frontend/)
-   - [Strategic: DDD, TDD](prompt-library/orchestration/workflows/strategic/)
-   - [Operations: Cloud Migration, Legacy Modernization](prompt-library/orchestration/workflows/operations/)
+   - [Backend: Microservice, Monolith, Monorepo](prompt-library/orchestration/workflows/02-backend/)
+   - [Frontend: SPA, Micro Frontends](prompt-library/orchestration/workflows/03-frontend/)
+   - [Strategic: DDD, TDD](prompt-library/orchestration/workflows/08-strategic/)
+   - [Operations: Cloud Migration, Legacy Modernization](prompt-library/orchestration/workflows/07-operations/)
 3. Follow phases with integrated prompts
 4. Reference underlying Prompt Library as needed
 
@@ -260,10 +263,10 @@ Need to see how a specific tech stack is structured?
 3. Read [Project Setup Guide](docs/guides/project-setup.md)
 
 ### For Your Tech Stack
-- **Backend Developers**: See [.NET Guide](01backend/dotnet/README.md) or [Python Guide](01backend/python/README.md)
-- **Frontend Developers**: See [Angular](02frontend/angular/README.md) or [React](02frontend/react/README.md)
-- **Mobile Developers**: See [Flutter Guide](03mobile/flutter/README.md)
-- **Integration Specialists**: See [Integration Guide](integrations/README.md)
+- **Backend Developers**: See [.NET Guide](project-starters/02-backend/dotnet/README.md) or [Python Guide](project-starters/02-backend/python/README.md)
+- **Frontend Developers**: See [React Guide](project-starters/03-frontend/README.md)
+- **Mobile Developers**: See [Flutter Guide](project-starters/04-mobile/README.md)
+- **Integration Specialists**: See [Integration Guide](project-starters/05-integration-platform/README.md)
 
 ### Templates to Review
 1. [Mob Elaboration Template](templates/mob-elaboration-template.md)
@@ -365,7 +368,7 @@ A: Use [Code Review Checklist](docs/guides/code-review-checklist.md)
 A: Yes! Each project is independent. See [Shared Resources](shared/) for reusability.
 
 ### Q: What if I have a legacy system?
-A: Use [Legacy Modernization Workflow](prompt-library/orchestration/workflows/operations/legacy-modernization.md) for 8-week transformation guide, or traditional [Legacy Modernization path](docs/guides/project-setup.md)
+A: Use [Legacy Modernization Workflow](prompt-library/orchestration/workflows/07-operations/legacy-modernization.md) for 8-week transformation guide, or traditional [Legacy Modernization path](docs/guides/project-setup.md)
 
 ---
 
@@ -412,24 +415,28 @@ AI-DLC/
 │   │   ├── WORKFLOW-EXECUTION-GUIDE.md ← How to execute
 │   │   └── workflows/                 ← 9 Complete workflows
 │   │       ├── README.md              ← Workflow navigation
-│   │       ├── backend/
+│   │       ├── 01-general/
+│   │       ├── 02-backend/
 │   │       │   ├── microservice-development.md
 │   │       │   ├── modular-monolith.md
 │   │       │   └── monorepo-architecture.md
-│   │       ├── frontend/
+│   │       ├── 03-frontend/
 │   │       │   ├── spa-development.md
 │   │       │   └── mfe-architecture.md
-│   │       ├── strategic/
-│   │       │   ├── ddd-system-design.md
-│   │       │   └── tdd-workflow.md
-│   │       └── operations/
-│   │           ├── cloud-migration.md
-│   │           └── legacy-modernization.md
-│   ├── core/                          ← Core prompts
+│   │       ├── 04-mobile/
+│   │       ├── 05-integration-platform/
+│   │       ├── 06-data-platform/
+│   │       ├── 07-operations/
+│   │       │   ├── cloud-migration.md
+│   │       │   └── legacy-modernization.md
+│   │       └── 08-strategic/
+│   │           ├── ddd-system-design.md
+│   │           └── tdd-workflow.md
+│   ├── core-prompts/                  ← Core prompts
 │   ├── languages/                     ← Language-specific prompts
-│   ├── sdlc-phases/                   ← By development phase
+│   ├── sdlc/                          ← By development phase
 │   ├── agents/                        ← Multi-agent system
-│   └── governance/                    ← Quality & compliance
+│   └── guardrails/                    ← Quality & compliance
 ├── docs/
 │   ├── framework/
 │   │   └── ai-dlc-principles.md
@@ -440,14 +447,15 @@ AI-DLC/
 ├── templates/
 │   ├── mob-elaboration-template.md
 │   └── bolt-sprint-template.md
-├── backend/
-│   └── dotnet/
-├── frontend/
-│   ├── angular/
+├── project-starters/02-backend/
+│   ├── dotnet/
+│   └── python/
+├── project-starters/03-frontend/
 │   └── react/
-├── integrations/
-├── mobile/
+├── project-starters/04-mobile/
 │   └── flutter/
+├── project-starters/05-integration-platform/
+├── project-starters/06-data-platform/
 └── shared/
 ```
 

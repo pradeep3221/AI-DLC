@@ -1,0 +1,135 @@
+# Prompt Metadata Schema v1.0
+# All prompt files MUST include this frontmatter block at the top.
+
+schema_version: "1.0.0"
+
+required_fields:
+  id:
+    type: string
+    pattern: "^[a-z0-9-]+$"
+    description: "Unique identifier for the prompt (kebab-case)"
+    example: "code-gen-python-001"
+
+  version:
+    type: string
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+    description: "Semantic version of the prompt"
+    example: "1.2.0"
+
+  title:
+    type: string
+    description: "Human-readable title"
+    example: "Python Code Generation Prompt"
+
+  category:
+    type: enum
+    values:
+      - core-prompt
+      - code-generation
+      - architecture
+      - testing
+      - devops
+      - requirements
+      - review
+      - documentation
+      - operations
+      - guardrail
+      - orchestration
+      - agent
+    description: "Primary classification"
+
+  sdlc_phase:
+    type: enum
+    values:
+      - requirements
+      - design
+      - architecture
+      - development
+      - testing
+      - review
+      - deployment
+      - operations
+      - monitoring
+      - cross-cutting
+    description: "SDLC phase this prompt supports"
+
+optional_fields:
+  author:
+    type: string
+    description: "Team or individual who created the prompt"
+    example: "team-platform"
+
+  tags:
+    type: array[string]
+    description: "Searchable tags for discovery"
+    example: ["python", "generation", "backend", "fastapi"]
+
+  compatible_models:
+    type: array[string]
+    description: "Models this prompt has been tested against"
+    example: ["gpt-4o", "claude-opus-4", "copilot", "gemini-2.0"]
+
+  min_context_window:
+    type: integer
+    description: "Minimum context window in tokens required"
+    example: 8000
+
+  last_tested:
+    type: string
+    format: date
+    description: "Date prompt was last validated against compatible models"
+    example: "2026-03-15"
+
+  deprecated:
+    type: boolean
+    default: false
+    description: "Whether this prompt is deprecated"
+
+  superseded_by:
+    type: string
+    description: "ID of the prompt that replaces this one"
+    example: "code-gen-python-002"
+
+  depends_on:
+    type: array[string]
+    description: "IDs of prompts this prompt requires as input"
+    example: ["context-injection-001", "coding-standards-001"]
+
+  inputs:
+    type: array[object]
+    description: "Expected input variables"
+    example:
+      - name: "user_story"
+        type: "string"
+        required: true
+        description: "The user story to implement"
+      - name: "tech_stack"
+        type: "string"
+        required: false
+        default: "python-fastapi"
+
+  outputs:
+    type: array[object]
+    description: "Expected output artifacts"
+    example:
+      - name: "source_code"
+        type: "code"
+        language: "python"
+      - name: "explanation"
+        type: "markdown"
+
+  quality_score:
+    type: float
+    range: [0.0, 1.0]
+    description: "Last measured quality score from automated testing"
+
+  changelog:
+    type: array[object]
+    description: "Version history"
+    example:
+      - version: "1.2.0"
+        date: "2026-03-15"
+        changes: "Added error handling patterns"
+      - version: "1.1.0"
+        date: "2026-02-01"
+        changes: "Improved output formatting"

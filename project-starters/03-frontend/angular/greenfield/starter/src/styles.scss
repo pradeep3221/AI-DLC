@@ -1,0 +1,39 @@
+/* ---------------------------------------------------------------------------
+   Global styles — AI-DLC Angular Starter
+   --------------------------------------------------------------------------- */
+
+:root {
+  --primary: #1976d2;
+  --primary-light: #63a4ff;
+  --surface: #ffffff;
+  --background: #f5f5f5;
+  --text: #212121;
+  --text-secondary: #757575;
+  --border: #e0e0e0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

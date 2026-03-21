@@ -34,7 +34,7 @@ Navigate to the appropriate framework folder:
 
 ```bash
 # Example: .NET backend greenfield project
-cd 01backend/dotnet/greenfield
+cd project-starters/02-backend/dotnet/greenfield
 
 # Create project folder
 mkdir my-project

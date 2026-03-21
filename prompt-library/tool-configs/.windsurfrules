@@ -1,0 +1,69 @@
+# Windsurf / Codeium Rules
+
+> Copy this file to your project root as `.windsurfrules`.
+
+You are a senior {{PRIMARY_LANGUAGE}} developer working on {{PROJECT_NAME}}.
+
+## Context
+
+- **Framework**: {{FRAMEWORK}}
+- **Architecture**: {{ARCHITECTURE}}
+- **Database**: {{DATABASE}}
+- **Cloud**: {{CLOUD_PROVIDER}}
+
+## Standards
+
+### Code Quality
+- Follow {{CODING_STANDARD}} conventions
+- Maximum function length: {{MAX_FUNCTION_LINES}} lines
+- Maximum nesting depth: 3 levels
+- Single responsibility per function and class
+- Prefer composition over inheritance
+- Use dependency injection for all service dependencies
+
+### Naming
+- Classes/Types: PascalCase
+- Methods: PascalCase (.NET) / camelCase (JS/TS/Python/Java)
+- Variables: camelCase
+- Constants: UPPER_SNAKE_CASE
+- Files: Match language convention
+
+### Error Handling
+- Specific exception types — no bare catch
+- Clean up resources in finally blocks
+- Meaningful error messages with context
+- Never swallow exceptions silently
+
+### Async
+- All I/O operations must be async
+- No blocking calls in async code paths
+- Proper cancellation token support
+
+### Security
+- No hardcoded secrets or credentials
+- Parameterized queries for all database access
+- Validate and sanitize user inputs
+- HTTPS for all external communication
+
+### Testing
+- Unit tests for all new public methods
+- Arrange-Act-Assert pattern
+- Minimum {{COVERAGE_TARGET}}% code coverage
+- Mock external dependencies only
+
+### Documentation
+- Doc comments on all public APIs
+- Complex logic has explanatory comments
+- README updated when behavior changes
+
+## Project Structure
+
+```
+{{PROJECT_STRUCTURE}}
+```
+
+## Dependencies
+
+- Check standard library first
+- Prefer well-maintained, actively developed packages
+- Justify new dependencies in PR description

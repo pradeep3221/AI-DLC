@@ -1,12 +1,26 @@
+---
+type: bolt-sprint
+version: "1.0.0"
+updated: "2026-03-21"
+status: template
+tags: [sprint, execution, bolt, code-generation]
+---
+
 # Bolt Sprint Template
 
+> **Version**: 1.0.0 | **Last Updated**: 2026-03-21
+
 ## Sprint Information
+- **Sprint ID**: [BOLT-YYYY-MM-DD-NNN] <!-- e.g., BOLT-2026-03-21-001 -->
 - **Sprint Name**: [Feature Name - Bolt #X]
 - **Start Date**: [DATE]
 - **Estimated Duration**: [2-4 hours typically]
 - **Lead**: [Human lead for this sprint]
 - **AI Agent**: [Assigned]
-- **Related Mob Elaboration**: [Link to session]
+- **Related Mob Elaboration**:
+  - **Session ID**: [MOB-YYYY-MM-DD-NNN]
+  - **Date**: [DATE]
+  - **Link**: [Link to session document]
 
 ---
 
@@ -52,7 +66,7 @@
 ### Code Standards to Follow
 - **Language/Framework**: [Specify version/variant]
 - **Style Guide**: [Reference/link]
-- **Patterns to Use**: [List established patterns]
+- **Patterns to Use**: [List — see also [`patterns-and-practices.md`](../docs/framework/patterns-and-practices.md)]
 - **Patterns to Avoid**: [List anti-patterns]
 
 ### Key Considerations
@@ -75,6 +89,18 @@ Generate code with:
 - [ ] Error handling for all code paths
 - [ ] Logging at appropriate levels
 
+### Applicable Guardrails
+Check off and enforce the guardrails that apply to this sprint:
+
+- [ ] [Coding Standards](../prompt-library/guardrails/coding-standards.yaml) — Naming, formatting, async, error handling
+- [ ] [Security Rules](../prompt-library/guardrails/security-rules.yaml) — OWASP compliance, auth, encryption
+- [ ] [Performance Rules](../prompt-library/guardrails/performance-rules.yaml) — Response times, DB optimization, caching
+- [ ] [Hallucination Prevention](../prompt-library/guardrails/hallucination-prevention.yaml) — No invented APIs, phantom URLs
+- [ ] [Compliance Rules](../prompt-library/guardrails/compliance-rules.yaml) — Regulatory requirements
+- [ ] [Output Validation](../prompt-library/guardrails/output-validation.md) — Validate generated output
+
+**Guardrail overrides / notes**: [Any sprint-specific exceptions]
+
 ---
 
 ## Implementation Checklist
@@ -92,28 +118,31 @@ Generate code with:
 - [ ] Performance verified
 - [ ] Code coverage at/above target
 
-### Review Readiness Phase
+### Self-Review Readiness
 - [ ] Code compiles/lint passes
 - [ ] All tests pass
 - [ ] Documentation updated
 - [ ] Commit messages clear and atomic
-- [ ] Ready for human review
+- [ ] Ready for peer review
 
 ---
 
 ## Checkpoint Tracking
 
-### Checkpoint 1: [Timing]
+### Checkpoint 1: [+30 min / After Phase X]
 **Expected progress**: [What should be complete]
-**Status**: ⬜ Not started | 🟡 In progress | ✅ Complete
+**Status**: ⬜ Not started | 🟡 In progress | ✅ Complete | 🔴 Blocked
+**Notes**: [Blockers or observations]
 
-### Checkpoint 2: [Timing]
+### Checkpoint 2: [+1 hour / After Phase Y]
 **Expected progress**: [What should be complete]
-**Status**: ⬜ Not started | 🟡 In progress | ✅ Complete
+**Status**: ⬜ Not started | 🟡 In progress | ✅ Complete | 🔴 Blocked
+**Notes**: [Blockers or observations]
 
-### Checkpoint 3: [Timing]
+### Checkpoint 3: [+2 hours / After Phase Z]
 **Expected progress**: [What should be complete]
-**Status**: ⬜ Not started | 🟡 In progress | ✅ Complete
+**Status**: ⬜ Not started | 🟡 In progress | ✅ Complete | 🔴 Blocked
+**Notes**: [Blockers or observations]
 
 ---
 
@@ -172,12 +201,13 @@ Generate code with:
 
 ## Handoff to Review
 
-### Code Review Checklist
+### Code Review Checklist (Peer Review)
 - [ ] All code follows style guide
 - [ ] All tests pass
 - [ ] Documentation is complete
 - [ ] Performance requirements met
 - [ ] Security checklist completed
+- [ ] Guardrails verified (see [Applicable Guardrails](#applicable-guardrails))
 
 ### Coverage Report
 - Current coverage: [%]
@@ -192,7 +222,14 @@ Generate code with:
 - Breaking changes: [Yes/No, details]
 - Database migrations: [Yes/No]
 - Environment variables: [New/changed ones]
-- Rollback plan: [If needed]
+- Rollback plan:
+  - **Trigger**: [What condition triggers a rollback?]
+  - **Steps**:
+    1. [Revert commit / redeploy previous tag]
+    2. [Restore database backup if migration was applied]
+    3. [Verify rollback — run smoke tests]
+  - **Communication**: [Who to notify, channel/email]
+  - **Verified by**: [Name/Role]
 
 ---
 
@@ -258,4 +295,4 @@ Generate code with:
 
 **Next Sprint**: [Link to next Bolt sprint if planning continues]
 
-**Related Mob Elaboration**: [Link]
+**Related Mob Elaboration**: [Session ID] — [Link]

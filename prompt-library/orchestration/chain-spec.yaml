@@ -1,0 +1,327 @@
+# Prompt Chain Specification v1.0
+# Defines reusable, composable prompt execution workflows as DAGs.
+
+spec_version: "1.0.0"
+description: >
+  Formal specification for chaining prompts into multi-step workflows.
+  Each chain defines a directed acyclic graph (DAG) of prompt executions
+  with data flow between steps.
+
+# ============================================================================
+# CHAIN DEFINITIONS
+# ============================================================================
+
+chains:
+
+  # --------------------------------------------------------------------------
+  # Feature Development: Requirements -> Architecture -> Code -> Tests
+  # --------------------------------------------------------------------------
+  feature-development:
+    id: chain-feature-dev-001
+    name: "Full Feature Development Pipeline"
+    description: "End-to-end feature implementation from user story to tested code"
+    version: "1.0.0"
+    trigger: manual  # manual | on-commit | on-pr | scheduled
+
+    inputs:
+      user_story:
+        type: string
+        required: true
+        description: "User story or feature description"
+      tech_stack:
+        type: string
+        required: true
+        description: "Target technology stack"
+        enum: [python-fastapi, typescript-express, java-spring, dotnet-webapi]
+      test_framework:
+        type: string
+        required: false
+        default: "pytest"
+
+    guardrails:
+      - guardrails/coding-standards.yaml
+      - guardrails/security-rules.yaml
+      - guardrails/performance-rules.yaml
+
+    steps:
+      - id: requirements
+        prompt: sdlc/02-requirements/requirements-gathering.md
+        inputs:
+          user_story: "$chain.inputs.user_story"
+        outputs:
+          - name: requirements_doc
+            type: markdown
+            description: "Structured requirements document"
+
+      - id: architecture
+        prompt: sdlc/03-architecture/architecture-decision.md
+        depends_on: [requirements]
+        inputs:
+          requirements: "$steps.requirements.outputs.requirements_doc"
+          tech_stack: "$chain.inputs.tech_stack"
+        outputs:
+          - name: architecture_decision
+            type: markdown
+            description: "Architecture decision record"
+          - name: component_design
+            type: markdown
+            description: "Component breakdown"
+
+      - id: code_generation
+        prompt: "languages/${chain.inputs.tech_stack}/code-generation-*.md"
+        depends_on: [architecture]
+        inputs:
+          architecture: "$steps.architecture.outputs.component_design"
+          requirements: "$steps.requirements.outputs.requirements_doc"
+        outputs:
+          - name: source_code
+            type: code
+            description: "Generated source code"
+
+      - id: test_generation
+        prompt: sdlc/05-testing/unit-test-generation.md
+        depends_on: [code_generation]
+        inputs:
+          source_code: "$steps.code_generation.outputs.source_code"
+          test_framework: "$chain.inputs.test_framework"
+        outputs:
+          - name: test_code
+            type: code
+            description: "Generated unit tests"
+
+      - id: code_review
+        prompt: sdlc/06-review/code-review.md
+        depends_on: [code_generation, test_generation]
+        inputs:
+          source_code: "$steps.code_generation.outputs.source_code"
+          test_code: "$steps.test_generation.outputs.test_code"
+          architecture: "$steps.architecture.outputs.architecture_decision"
+        outputs:
+          - name: review_report
+            type: markdown
+            description: "Code review findings"
+
+    on_failure:
+      strategy: halt  # halt | retry | skip | fallback
+      max_retries: 2
+      notification: stdout
+
+    output:
+      artifacts:
+        - "$steps.requirements.outputs.requirements_doc"
+        - "$steps.architecture.outputs.architecture_decision"
+        - "$steps.code_generation.outputs.source_code"
+        - "$steps.test_generation.outputs.test_code"
+        - "$steps.code_review.outputs.review_report"
+      format: directory  # directory | zip | json
+
+  # --------------------------------------------------------------------------
+  # TDD Workflow: Test First -> Implement -> Refactor
+  # --------------------------------------------------------------------------
+  tdd-red-green-refactor:
+    id: chain-tdd-001
+    name: "TDD Red-Green-Refactor Cycle"
+    description: "Test-driven development workflow"
+    version: "1.0.0"
+    trigger: manual
+
+    inputs:
+      feature_spec:
+        type: string
+        required: true
+      language:
+        type: string
+        required: true
+        enum: [python, typescript, java, dotnet]
+
+    guardrails:
+      - guardrails/coding-standards.yaml
+
+    steps:
+      - id: red_phase
+        name: "RED: Write Failing Tests"
+        prompt: sdlc/05-testing/unit-test-generation.md
+        inputs:
+          feature_spec: "$chain.inputs.feature_spec"
+          mode: "test_first"
+        outputs:
+          - name: failing_tests
+            type: code
+
+      - id: green_phase
+        name: "GREEN: Minimal Implementation"
+        prompt: "languages/${chain.inputs.language}/code-generation-*.md"
+        depends_on: [red_phase]
+        inputs:
+          tests: "$steps.red_phase.outputs.failing_tests"
+          mode: "minimal_implementation"
+        outputs:
+          - name: implementation
+            type: code
+
+      - id: refactor_phase
+        name: "REFACTOR: Improve Code Quality"
+        prompt: sdlc/06-review/code-review.md
+        depends_on: [green_phase]
+        inputs:
+          source_code: "$steps.green_phase.outputs.implementation"
+          tests: "$steps.red_phase.outputs.failing_tests"
+          mode: "refactor_suggestions"
+        outputs:
+          - name: refactored_code
+            type: code
+          - name: refactor_notes
+            type: markdown
+
+    output:
+      artifacts:
+        - "$steps.red_phase.outputs.failing_tests"
+        - "$steps.refactor_phase.outputs.refactored_code"
+        - "$steps.refactor_phase.outputs.refactor_notes"
+
+  # --------------------------------------------------------------------------
+  # Code Health Assessment Pipeline
+  # --------------------------------------------------------------------------
+  code-health-check:
+    id: chain-health-001
+    name: "Code Health Assessment"
+    description: "Comprehensive code quality and health evaluation"
+    version: "1.0.0"
+    trigger: on-pr
+
+    inputs:
+      codebase_path:
+        type: string
+        required: true
+      language:
+        type: string
+        required: true
+
+    steps:
+      - id: static_analysis
+        prompt: project-types/legacy-modernization/code-health-assessment.md
+        inputs:
+          codebase: "$chain.inputs.codebase_path"
+          analysis_type: "static"
+        outputs:
+          - name: health_report
+            type: markdown
+
+      - id: security_scan
+        prompt: guardrails/security-rules.yaml
+        depends_on: []
+        parallel_with: [static_analysis]
+        inputs:
+          codebase: "$chain.inputs.codebase_path"
+        outputs:
+          - name: security_report
+            type: markdown
+
+      - id: recommendations
+        prompt: sdlc/06-review/code-review.md
+        depends_on: [static_analysis, security_scan]
+        inputs:
+          health_report: "$steps.static_analysis.outputs.health_report"
+          security_report: "$steps.security_scan.outputs.security_report"
+        outputs:
+          - name: action_plan
+            type: markdown
+
+    output:
+      artifacts:
+        - "$steps.static_analysis.outputs.health_report"
+        - "$steps.security_scan.outputs.security_report"
+        - "$steps.recommendations.outputs.action_plan"
+
+  # --------------------------------------------------------------------------
+  # Legacy Modernization Pipeline
+  # --------------------------------------------------------------------------
+  legacy-modernization:
+    id: chain-legacy-001
+    name: "Legacy System Modernization"
+    description: "Assess, plan, and execute legacy system modernization"
+    version: "1.0.0"
+    trigger: manual
+
+    inputs:
+      legacy_codebase:
+        type: string
+        required: true
+      target_stack:
+        type: string
+        required: true
+      modernization_strategy:
+        type: string
+        enum: [strangler-fig, big-bang, incremental]
+        default: strangler-fig
+
+    steps:
+      - id: assess
+        prompt: project-types/legacy-modernization/code-health-assessment.md
+        inputs:
+          codebase: "$chain.inputs.legacy_codebase"
+        outputs:
+          - name: assessment
+            type: markdown
+
+      - id: plan
+        prompt: orchestration/workflows/07-operations/legacy-modernization.md
+        depends_on: [assess]
+        inputs:
+          assessment: "$steps.assess.outputs.assessment"
+          strategy: "$chain.inputs.modernization_strategy"
+          target_stack: "$chain.inputs.target_stack"
+        outputs:
+          - name: migration_plan
+            type: markdown
+
+      - id: design
+        prompt: orchestration/workflows/08-strategic/ddd-system-design.md
+        depends_on: [plan]
+        inputs:
+          migration_plan: "$steps.plan.outputs.migration_plan"
+        outputs:
+          - name: domain_model
+            type: markdown
+          - name: bounded_contexts
+            type: markdown
+
+      - id: implement
+        prompt: orchestration/workflows/02-backend/modular-monolith.md
+        depends_on: [design]
+        inputs:
+          domain_model: "$steps.design.outputs.domain_model"
+          bounded_contexts: "$steps.design.outputs.bounded_contexts"
+        outputs:
+          - name: implementation_guide
+            type: markdown
+
+    output:
+      artifacts:
+        - "$steps.assess.outputs.assessment"
+        - "$steps.plan.outputs.migration_plan"
+        - "$steps.design.outputs.domain_model"
+        - "$steps.implement.outputs.implementation_guide"
+
+# ============================================================================
+# EXECUTION ENGINE CONFIGURATION
+# ============================================================================
+
+execution:
+  engine: sequential  # sequential | parallel | hybrid
+  max_parallel_steps: 3
+  step_timeout_seconds: 300
+  retry_policy:
+    max_retries: 2
+    backoff_seconds: 5
+    retry_on: [timeout, rate_limit]
+
+  context_management:
+    strategy: rolling_window  # full | rolling_window | summary
+    max_context_tokens: 100000
+    summarize_after_tokens: 80000
+
+  output_handling:
+    save_intermediates: true
+    output_directory: "./chain-output"
+    timestamp_directories: true

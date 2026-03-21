@@ -1,0 +1,87 @@
+# Model Adapter Interface Specification v1.0
+
+adapter_interface:
+  name: "PromptAdapter"
+  version: "1.0.0"
+  description: >
+    Standard interface that all model adapters must implement.
+    Ensures prompts are portable across LLM providers.
+
+  methods:
+    initialize:
+      description: "Set up the adapter with provider credentials and configuration"
+      parameters:
+        config:
+          type: object
+          properties:
+            api_key_env_var:
+              type: string
+              description: "Environment variable name containing the API key"
+            model_name:
+              type: string
+              description: "Specific model identifier"
+            base_url:
+              type: string
+              required: false
+              description: "Custom API endpoint (for Azure, self-hosted)"
+            max_tokens:
+              type: integer
+              default: 4096
+            temperature:
+              type: float
+              default: 0.3
+            timeout_seconds:
+              type: integer
+              default: 120
+
+    execute_prompt:
+      description: "Send a composed prompt to the model and return the response"
+      parameters:
+        system_prompt:
+          type: string
+          description: "System-level instructions (from core-prompts/system-prompts.md)"
+        user_prompt:
+          type: string
+          description: "The composed user prompt with injected context"
+        context:
+          type: object
+          required: false
+          description: "Additional context (guardrails, prior outputs)"
+      returns:
+        type: object
+        properties:
+          response:
+            type: string
+          model:
+            type: string
+          tokens_used:
+            type: integer
+          latency_ms:
+            type: integer
+
+    validate_response:
+      description: "Run output validation against guardrails"
+      parameters:
+        response:
+          type: string
+        guardrails:
+          type: array[string]
+          description: "List of guardrail file paths to apply"
+      returns:
+        type: object
+        properties:
+          passed:
+            type: boolean
+          violations:
+            type: array[string]
+
+supported_features:
+  streaming:
+    description: "Whether the adapter supports streaming responses"
+    required: false
+  function_calling:
+    description: "Whether the adapter supports function/tool calling"
+    required: false
+  vision:
+    description: "Whether the adapter supports image inputs"
+    required: false

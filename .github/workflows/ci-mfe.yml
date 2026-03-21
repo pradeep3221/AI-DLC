@@ -1,0 +1,74 @@
+# ===========================================================================
+# MFE (Micro Frontend) CI Pipeline
+# ===========================================================================
+# Triggers on pushes/PRs that touch the MFE template.
+# Builds both shell and remote-features apps.
+# ---------------------------------------------------------------------------
+
+name: CI – MFE Template
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "project-starters/03-frontend/react/greenfield/starter-mfe/**"
+      - ".github/workflows/ci-mfe.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "project-starters/03-frontend/react/greenfield/starter-mfe/**"
+      - ".github/workflows/ci-mfe.yml"
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  build-shell:
+    name: Build Shell (Host)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: project-starters/03-frontend/react/greenfield/starter-mfe/shell
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build production
+        run: npm run build
+
+  build-remote:
+    name: Build Remote (Features MFE)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: project-starters/03-frontend/react/greenfield/starter-mfe/remote-features
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build production
+        run: npm run build

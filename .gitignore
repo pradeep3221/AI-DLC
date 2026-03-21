@@ -1,0 +1,54 @@
+# =============================================================================
+# AI-DLC Framework .gitignore
+# =============================================================================
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Editor & IDE files
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Node.js (if prompt tooling is added)
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Python (if prompt tooling is added)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# .NET (project scaffolds)
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Build outputs
+dist/
+build/
+out/
+
+# Logs
+*.log
+logs/
+
+# Embeddings & generated indexes
+prompt-library/embeddings/
+
+# Environment overrides (keep templates, ignore local overrides)
+.env.local
+.env.*.local

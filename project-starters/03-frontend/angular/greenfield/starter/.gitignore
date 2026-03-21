@@ -1,0 +1,25 @@
+# Angular Starter .gitignore (supplements repo root .gitignore)
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.angular/
+
+# Environment files
+src/environments/environment.ts
+src/environments/environment.development.ts
+
+# Testing
+coverage/
+*.lcov
+
+# IDE
+.idea/
+.vscode/
+
+# Misc
+npm-debug.log*
+yarn-error.log
+.DS_Store

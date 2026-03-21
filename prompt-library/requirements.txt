@@ -1,0 +1,12 @@
+# AI-DLC Prompt Library — Python Dependencies
+# Install:  pip install -r requirements.txt
+
+# ── Core (required) ──────────────────────────────────────────────
+pyyaml>=6.0
+
+# ── Testing (required for pytest suite) ──────────────────────────
+pytest>=7.0
+
+# ── LLM Adapters (optional — install the one you need) ──────────
+# openai>=1.0          # For OpenAI / Azure OpenAI adapter
+# anthropic>=0.20      # For Anthropic / Claude adapter
