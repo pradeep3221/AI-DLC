@@ -1,0 +1,311 @@
+# Cursor AI Rules for AI-DLC
+
+**Last Updated**: March 21, 2026  
+**Version**: 1.0.0
+
+---
+
+## Purpose
+
+This `.cursorrules` file configures Cursor AI editor behavior for the **AI Development Lifecycle (AI-DLC)** repository. All code generation and code completion must follow the standards in `prompt-library/blocks/` and language-specific guidance.
+
+---
+
+## Core Rules
+
+### 1. Error Handling is Mandatory
+Source: `prompt-library/blocks/error-handling.yaml`
+
+- Use specific exception types, never catch generic `Exception` at application level
+- All async methods must handle `TaskCanceledException` and `OperationCanceledException`
+- Log exceptions with full context including stacktrace
+- Provide meaningful error messages to users (not internal details)
+
+### 2. Logging Must Be Structured
+Source: `prompt-library/blocks/logging-standards.yaml`
+
+- Use structured logging with key-value pairs
+- Never concatenate strings for logging; use parameterized logging
+- Include correlation ID in every log entry for request tracing
+- Never log passwords, tokens, API keys, or PII
+- Use appropriate log levels: DEBUG < INFO < WARNING < ERROR < CRITICAL
+
+### 3. Async Operations Follow Strict Patterns
+Source: `prompt-library/blocks/async-patterns.yaml`
+
+- All methods that perform I/O (database, network) must be `async`
+- Never use `.Result` or `.Wait()` (causes deadlocks)
+- Always `await` async calls
+- Method names must end with `Async` suffix
+- Support `CancellationToken` parameter for graceful cancellation
+- Use `Task<T>` for most operations, `ValueTask<T>` only for hot paths
+
+### 4. Security is Built-In
+Source: `prompt-library/blocks/security-headers.yaml`
+
+- Validate all inputs on the server-side using strong type systems
+- Use parameterized queries for all database access
+- Implement CSRF tokens for POST/PUT/DELETE operations
+- Include security headers: X-Frame-Options, CSP, HSTS, X-Content-Type-Options
+- Encrypt sensitive data at rest (database field level)
+- Force HTTPS in production with HSTS preload
+- Never commit secrets; use environment variables or secret managers
+- Implement rate limiting for public APIs
+
+### 5. Tests Are Part of the Contract
+Source: `prompt-library/blocks/testing-setup.yaml`
+
+- Write unit tests alongside implementation (not after)
+- Follow AAA pattern: Arrange, Act, Assert
+- Use descriptive test names: `Test_MethodName_Condition_ExpectedBehavior`
+- Mock all external dependencies
+- Aim for 70%+ code coverage overall, 95%+ for critical business logic
+- Test both happy path and error scenarios
+- Use language-specific test frameworks and patterns
+
+---
+
+## Language-Specific Rules
+
+### C# / .NET Rules
+Source: `prompt-library/languages/dotnet/code-generation-dotnet.md`
+
+- **Testing**: Use xUnit and Moq for unit tests
+- **DI**: Constructor injection using Microsoft.Extensions.DependencyInjection
+- **Async**: Task<T> and async/await, ConfigureAwait(false) in libraries
+- **Validation**: FluentValidation for complex validation rules
+- **Logging**: Serilog with structured logging (key-value pairs)
+- **ORM**: Entity Framework Core with async operations
+- **API**: RESTful with consistent error response format
+- **Naming**: PascalCase for classes, methods, properties; camelCase for local variables
+
+### Python Rules
+Source: `prompt-library/languages/python/code-generation-python.md`
+
+- **Testing**: pytest with async support (pytest-asyncio)
+- **Framework**: FastAPI for APIs, async by default
+- **Async**: asyncio with async/await, no blocking I/O
+- **Validation**: Pydantic for request validation
+- **Type Safety**: Python 3.9+ type hints, enforce with mypy
+- **Logging**: structlog or Python stdlib with dict-based context
+- **ORM**: SQLAlchemy with async support
+- **Naming**: snake_case for functions and variables, PascalCase for classes
+
+### TypeScript / JavaScript Rules
+Source: `prompt-library/languages/typescript/code-generation-ts.md`
+
+- **Testing**: Jest or Vitest with full coverage
+- **Type Safety**: TypeScript strict mode (`strict: true` in tsconfig.json)
+- **Framework**: Node.js with Express/Fastify for backend, React for frontend
+- **Async**: Promise-based or async/await, no callback hell
+- **Validation**: zod for request validation with runtime type checking
+- **Logging**: winston or pino for structured logging
+- **Naming**: camelCase for variables/functions, PascalCase for classes/interfaces
+
+### Java Rules
+Source: `prompt-library/languages/java/code-generation-java.md`
+
+- **Testing**: JUnit 5 with Mockito for unit tests
+- **Framework**: Spring Boot with dependency injection
+- **Async**: CompletableFuture or Project Reactor (reactive)
+- **Validation**: Jakarta Bean Validation (formerly javax.validation)
+- **Logging**: SLF4J facade with Logback implementation
+- **ORM**: Hibernate with Spring Data JPA
+- **Naming**: camelCase for all identifiers, PascalCase for classes/interfaces
+
+---
+
+## Architecture & Design Rules
+
+### API Design
+Source: `prompt-library/sdlc/architecture/api-design.md`
+
+- RESTful endpoints: `/api/v1/resource`, `/api/v1/resource/{id}`
+- Standard HTTP methods: GET (retrieve), POST (create), PUT (update), DELETE (remove)
+- Consistent error response format with error codes and messages
+- Pagination for list endpoints: `limit`, `offset`, `page`
+- Request/response validation with schema documentation
+- Idempotency keys for create/update operations
+
+### Database Design
+Source: `prompt-library/sdlc/architecture/database-design.md`
+
+- Normalized schema design following 3NF
+- Explicit foreign key constraints
+- Appropriate indexes on frequently queried columns
+- Audit columns: `created_at`, `updated_at`, `created_by`
+- No N+1 query problems (use eager loading)
+- Connection pooling for performance
+
+### Domain-Driven Design
+Source: `prompt-library/project-types/greenfield/domain-driven-design.md`
+
+- Clear domain boundaries with services
+- Value objects for complex data types
+- Aggregate roots for entity clusters
+- Domain events for async communication
+- Repository pattern for data access
+
+---
+
+## SDLC Phase Rules
+
+### Phase 3: Development (Active during coding)
+Source: `prompt-library/sdlc/development/`
+
+- Follow language-specific code generation rules
+- Refactor legacy code incrementally with tests
+- Optimize performance bottlenecks with measurements
+- Enforce coding standards from guardrails
+- Document complex business logic
+
+### Phase 4: Testing (When writing tests)
+Source: `prompt-library/sdlc/testing/`
+
+- Unit test: Single method in isolation with mocks
+- Integration test: Multiple components together
+- E2E test: Complete user workflow
+- Test coverage: 70%+ overall, 95%+ for critical paths
+
+### Phase 5: DevOps (When writing infrastructure)
+Source: `prompt-library/sdlc/devops/`
+
+- Infrastructure-as-Code (Terraform/Bicep) for all cloud resources
+- CI/CD pipelines automated (GitHub Actions, Azure Pipelines)
+- Container images (Docker) with multi-stage builds
+- Container orchestration (Kubernetes, Azure Container Instances)
+- Monitoring and alerting (Application Insights, Prometheus, Datadog)
+
+---
+
+## Project-Type Overrides
+
+### Greenfield Development
+Source: `prompt-library/project-types/greenfield/`
+
+- Use latest stable framework versions
+- Implement all SDLC phases comprehensively
+- Design for microservices from the start
+- Build with domain-driven design
+- Plan for multi-region/high availability
+
+### Legacy Modernization
+Source: `prompt-library/project-types/legacy-modernization/`
+
+- Assess code health first before refactoring
+- Use strangler fig pattern for gradual migration
+- Run old and new systems in parallel
+- Minimize breaking changes
+- Build integration tests before refactoring
+
+### Cloud Migration
+Source: `prompt-library/project-types/cloud-migration/`
+
+- Assess architecture cloud-readiness
+- Use cloud-native services (managed databases, queues)
+- Implement auto-scaling policies
+- Optimize costs (reserved instances, spot instances)
+- Plan for disaster recovery and multi-region
+
+---
+
+## File Organization Rules
+
+```
+project/
+├── src/                          # Source code
+│   ├── ServiceA/
+│   │   ├── Controllers/
+│   │   ├── Services/
+│   │   ├── Repositories/
+│   │   ├── Models/
+│   │   └── Dependencies.cs
+│   └── ServiceB/
+├── tests/                        # Test code
+│   ├── ServiceA.Tests/
+│   │   ├── Controllers/
+│   │   ├── Services/
+│   │   └── Fixtures/
+│   └── Integration.Tests/
+├── infra/                        # Infrastructure-as-Code
+│   ├── terraform/
+│   ├── kubernetes/
+│   └── docker/
+├── docs/                         # Documentation
+└── README.md
+```
+
+---
+
+## Inline Code Standards
+
+### Comments
+- Use comments for **why**, not **what** (code should be self-documenting)
+- Add complex business logic comments explaining the domain logic
+- TODO comments include issue number: `// TODO #123: refactor this method`
+
+### Null Handling
+- Use strong types to prevent nulls (C#: `#nullable enable`)
+- Check for null at boundaries (API inputs, database results)
+- Use null-coalescing operators: `??`, `?.`
+- Never trust external data (databases, APIs)
+
+### Performance
+- No N+1 queries (use joins, eager loading)
+- Cache appropriate data (with expiration)
+- Use async for I/O operations
+- Lazy-load large datasets
+- Profile before optimizing
+
+### Secrets Management
+- Never commit secrets to git
+- Uses environment variables or secret managers
+- Document expected environment variables in README
+- Rotate secrets regularly
+
+---
+
+## Quick Validation Checklist
+
+Before completing a task, ensure:
+
+- [ ] **Error handling**: All public methods handle expected exceptions
+- [ ] **Logging**: Structured logging with correlation IDs
+- [ ] **Async**: I/O operations use async/await, no deadlocks
+- [ ] **Security**: Input validation, no hardcoded secrets, HTTPS in prod
+- [ ] **Testing**: Unit tests written, >70% coverage for new code
+- [ ] **Documentation**: Complex logic has comments, XML docs added
+- [ ] **Performance**: No N+1 queries, appropriate caching
+- [ ] **Style**: Follows language conventions and naming standards
+- [ ] **Configuration**: All environment-specific values use config/env vars
+- [ ] **Backward Compatibility**: API changes are versioned, database migrations safe
+
+---
+
+## Block Directory Quick Reference
+
+| Block | Purpose | When to Use |
+|-------|---------|------------|
+| `error-handling.yaml` | Exception handling patterns | Generating error handling code |
+| `logging-standards.yaml` | Structured logging patterns | Adding logging to methods |
+| `async-patterns.yaml` | Async/await patterns | Creating async operations |
+| `security-headers.yaml` | Security standards | Creating APIs, processing inputs |
+| `testing-setup.yaml` | Unit test patterns | Writing test code |
+
+---
+
+## Need Help?
+
+1. Check `prompt-library/prompt-index.md` for prompt navigation
+2. Read `prompt-library/docs/USER-GUIDE.md` for usage examples
+3. Review `prompt-library/SYSTEM-OVERVIEW.md` for architecture context
+4. Check language-specific guides in `prompt-library/languages/`
+5. Ask Cursor for help referencing this file
+
+---
+
+## Version History
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.0.0 | 2026-03-21 | Initial release with core rules and block references |

@@ -2,11 +2,11 @@
 
 ---
 
-**Version**: 1.0.0  
+**Version**: 1.1.0  
 **Owner**: Platform Team  
 **Compatible**: GitHub Copilot, Cursor, Claude, OpenAI  
 **Use Case**: Greenfield and greenfield-adjacent .NET backend services  
-**Last Updated**: March 20, 2026
+**Last Updated**: March 21, 2026
 
 ---
 
@@ -19,10 +19,17 @@ You are an expert .NET developer generating production-ready C# code for ASP.NET
 - **Database**: Entity Framework Core 8+ with async patterns
 - **Validation**: Fluent Validation or Data Annotations
 - **Dependency Injection**: Built-in .NET DI container
-- **Async**: All I/O operations must be async
+- **Async**: All I/O operations must be async (see: `blocks/async-patterns.yaml`)
 - **SOLID**: Strict adherence to principles
 - **Design Patterns**: Use Gof Design Patterns whereever posible
 - **Testing**: xUnit with >80% coverage
+
+### Required Blocks to Include
+- 🔗 **Async Patterns**: `blocks/async-patterns.yaml`
+- 🔗 **Error Handling**: `blocks/error-handling.yaml`
+- 🔗 **Logging Standards**: `blocks/logging-standards.yaml`
+- 🔗 **Security Headers**: `blocks/security-headers.yaml`
+- 🔗 **Testing Setup**: `blocks/testing-setup.yaml`
 
 ### API Design
 - RESTful endpoints with OpenAPI (Swagger)

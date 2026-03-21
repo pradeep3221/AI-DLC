@@ -1,0 +1,399 @@
+id: "workflow-greenfield-dev"
+name: "Greenfield Development Workflow"
+version: "1.0.0"
+description: "Complete workflow for building new projects from scratch with best practices"
+agents:
+  - planner
+  - architect
+  - developer
+  - tester
+  - devops
+estimated_duration: "1-2 weeks per micro-iteration"
+project_type: "greenfield"
+
+steps:
+  # ============================================================================
+  # PHASE 1: REQUIREMENTS (Day 1-2)
+  # ============================================================================
+  
+  1_requirements_analysis:
+    name: "Requirements Analysis"
+    agent: "planner"
+    description: "Generate functional specification and user stories"
+    prompts:
+      - id: "functional_spec"
+        path: "sdlc/requirements/functional-spec.md"
+        inputs:
+          project_name: "{{project.name}}"
+          business_goal: "{{project.business_goal}}"
+          success_criteria: "{{project.success_criteria}}"
+        required: true
+        timeout_seconds: 120
+    outputs:
+      - functional_specification
+      - high_level_requirements
+    validation:
+      output_contains: ["acceptance criteria", "user stories"]
+    next_step: "2_user_stories"
+
+  2_user_stories:
+    name: "User Story Generation"
+    agent: "planner"
+    depends_on: ["1_requirements_analysis"]
+    prompts:
+      - id: "user_stories"
+        path: "sdlc/requirements/user-story-generation.md"
+        inputs:
+          functional_spec: "{{steps.1_requirements_analysis.output.functional_specification}}"
+          project_type: "{{project.type}}"
+        required: true
+    outputs:
+      - user_stories
+      - acceptance_criteria
+    validation:
+      minimum_stories: 5
+      format: "gherkin"
+    next_step: "3_requirements_validation"
+
+  3_requirements_validation:
+    name: "Requirements Validation"
+    agent: "planner"
+    depends_on: ["2_user_stories"]
+    prompts:
+      - id: "validate_requirements"
+        path: "sdlc/requirements/requirements-validation.md"
+        inputs:
+          requirements: "{{steps.1_requirements_analysis.output.functional_specification}}"
+          user_stories: "{{steps.2_user_stories.output.user_stories}}"
+        required: true
+    outputs:
+      - validation_report
+      - gaps_identified
+      - risk_assessment
+    next_step: "4_system_design"
+
+  # ============================================================================
+  # PHASE 2: ARCHITECTURE (Day 3-4)
+  # ============================================================================
+
+  4_system_design:
+    name: "System Architecture Design"
+    agent: "architect"
+    depends_on: ["3_requirements_validation"]
+    description: "Design overall system architecture following SOLID principles"
+    prompts:
+      - id: "system_design"
+        path: "sdlc/architecture/system-design.md"
+        inputs:
+          requirements: "{{steps.1_requirements_analysis.output.functional_specification}}"
+          project_type: "microservices"
+          languages: "{{project.languages}}"
+        required: true
+      - id: "architecture_diagram"
+        path: "sdlc/architecture/system-design.md"
+        inputs:
+          architecture_type: "microservices"
+        optional: true
+    outputs:
+      - system_design_document
+      - service_boundaries
+      - architecture_diagram
+    validation:
+      output_contains: ["components", "interfaces", "data flow"]
+    next_step: "5_api_design"
+
+  5_api_design:
+    name: "API Contract Design"
+    agent: "architect"
+    depends_on: ["4_system_design"]
+    prompts:
+      - id: "api_design"
+        path: "sdlc/architecture/api-design.md"
+        inputs:
+          services: "{{steps.4_system_design.output.service_boundaries}}"
+          api_version: "v1"
+          include_security: true
+        required: true
+    outputs:
+      - api_specifications
+      - openapi_schema
+      - error_contracts
+    validation:
+      includes: ["endpoints", "request/response"]
+    next_step: "6_database_design"
+
+  6_database_design:
+    name: "Database Schema Design"
+    agent: "architect"
+    depends_on: ["4_system_design"]
+    parallel_with: ["5_api_design"]
+    prompts:
+      - id: "database_design"
+        path: "sdlc/architecture/database-design.md"
+        inputs:
+          entities: "{{steps.1_requirements_analysis.output.high_level_requirements}}"
+          relationships: "{{steps.4_system_design.output.service_boundaries}}"
+          scale_requirements: "{{project.scale}}"
+        required: true
+    outputs:
+      - database_schema
+      - migration_strategy
+      - backup_strategy
+    next_step: "7_domain_modeling"
+
+  7_domain_modeling:
+    name: "Domain-Driven Design Modeling"
+    agent: "architect"
+    depends_on: ["4_system_design"]
+    optional: true
+    prompts:
+      - id: "domain_model"
+        path: "sdlc/architecture/domain-modeling.md"
+        inputs:
+          business_domain: "{{project.domain}}"
+          ubiquitous_language: "{{project.ubiquitous_language}}"
+        required: true
+    outputs:
+      - domain_model
+      - aggregate_roots
+      - value_objects
+    next_step: "8_architecture_review"
+
+  8_architecture_review:
+    name: "Architecture Peer Review"
+    agent: "reviewer"
+    depends_on: ["4_system_design", "5_api_design", "6_database_design"]
+    prompts:
+      - id: "review_architecture"
+        path: "sdlc/review/architecture-review.md"
+        inputs:
+          design_document: "{{steps.4_system_design.output.system_design_document}}"
+          api_spec: "{{steps.5_api_design.output.api_specifications}}"
+          database_schema: "{{steps.6_database_design.output.database_schema}}"
+        required: true
+    outputs:
+      - review_feedback
+      - improvements_needed
+      - approval_status
+    validation:
+      approval_required: true
+    next_step: "9_code_generation"
+
+  # ============================================================================
+  # PHASE 3: DEVELOPMENT (Day 5+, multiple bolts)
+  # ============================================================================
+
+  9_code_generation:
+    name: "Backend Service Code Generation"
+    agent: "developer"
+    depends_on: ["8_architecture_review"]
+    description: "Generate production-ready service code"
+    parallel_for_each: "{{services in steps.4_system_design.output.service_boundaries}}"
+    prompts:
+      - id: "code_gen_{{service}}"
+        path: "languages/{{project.language}}/code-generation-{{project.language}}.md"
+        inputs:
+          language: "{{project.language}}"
+          framework: "{{project.framework}}"
+          service_name: "{{service.name}}"
+          endpoints: "{{service.endpoints}}"
+          database_tables: "{{related_tables_for service}}"
+          include_blocks:
+            - "error-handling"
+            - "logging-standards"
+            - "async-patterns"
+            - "security-headers"
+        required: true
+    outputs:
+      - service_code
+      - project_structure
+      - configuration_templates
+    validation:
+      code_quality_gate: ">= 70% coverage"
+    next_step: "10_unit_tests"
+
+  10_unit_tests:
+    name: "Unit Test Generation"
+    agent: "tester"
+    depends_on: ["9_code_generation"]
+    prompts:
+      - id: "unit_tests_{{service}}"
+        path: "sdlc/testing/unit-test-generation.md"
+        inputs:
+          source_code: "{{steps.9_code_generation.output.service_code}}"
+          language: "{{project.language}}"
+          test_framework: "{{project.test_framework}}"
+          coverage_target: "80%"
+        required: true
+    outputs:
+      - unit_tests
+      - test_fixtures
+      - mocking_strategy
+    validation:
+      coverage_minimum: ">= 70%"
+    next_step: "11_integration_tests"
+
+  11_integration_tests:
+    name: "Integration Test Generation"
+    agent: "tester"
+    depends_on: ["9_code_generation", "10_unit_tests"]
+    prompts:
+      - id: "integration_tests"
+        path: "sdlc/testing/integration-test-generation.md"
+        inputs:
+          services: "{{steps.4_system_design.output.service_boundaries}}"
+          api_contracts: "{{steps.5_api_design.output.api_specifications}}"
+          database: "{{steps.6_database_design.output.database_schema}}"
+          language: "{{project.language}}"
+        required: true
+    outputs:
+      - integration_tests
+      - test_containers
+      - ci_cd_setup
+    next_step: "12_frontend_generation"
+
+  12_frontend_generation:
+    name: "Frontend Code Generation"
+    agent: "developer"
+    depends_on: ["5_api_design"]
+    optional: true
+    prompts:
+      - id: "frontend_code"
+        path: "languages/{{project.frontend_language}}/code-generation-{{project.frontend_language}}.md"
+        inputs:
+          framework: "{{project.frontend_framework}}"
+          api_spec: "{{steps.5_api_design.output.openapi_schema}}"
+          component_list: "{{project.frontend_components}}"
+        required: true
+    outputs:
+      - frontend_code
+      - component_library
+      - styling_framework
+    next_step: "13_e2e_tests"
+
+  13_e2e_tests:
+    name: "End-to-End Test Generation"
+    agent: "tester"
+    depends_on: ["12_frontend_generation", "11_integration_tests"]
+    optional: true
+    prompts:
+      - id: "e2e_tests"
+        path: "sdlc/testing/e2e-test-generation.md"
+        inputs:
+          user_stories: "{{steps.2_user_stories.output.user_stories}}"
+          api_endpoints: "{{steps.5_api_design.output.openapi_schema}}"
+          frontend_components: "{{steps.12_frontend_generation.output.component_library}}"
+          test_framework: "{{project.e2e_test_framework}}"
+        required: true
+    outputs:
+      - e2e_test_scenarios
+      - test_automation_scripts
+    next_step: "14_documentation"
+
+  14_documentation:
+    name: "Project Documentation"
+    agent: "developer"
+    depends_on: ["9_code_generation", "12_frontend_generation"]
+    prompts:
+      - id: "api_documentation"
+        path: "sdlc/development/api-documentation.md"
+        inputs:
+          api_spec: "{{steps.5_api_design.output.openapi_schema}}"
+          code: "{{steps.9_code_generation.output.service_code}}"
+      - id: "architecture_documentation"
+        path: "sdlc/development/architecture-documentation.md"
+        inputs:
+          design: "{{steps.4_system_design.output.system_design_document}}"
+          diagram: "{{steps.4_system_design.output.architecture_diagram}}"
+    outputs:
+      - api_documentation
+      - architecture_guide
+      - deployment_guide
+      - developer_quickstart
+    next_step: "15_devops"
+
+  # ============================================================================
+  # PHASE 4: DEVOPS (Deployment & Infrastructure)
+  # ============================================================================
+
+  15_devops:
+    name: "DevOps Pipeline Setup"
+    agent: "devops"
+    depends_on: ["13_e2e_tests", "14_documentation"]
+    prompts:
+      - id: "infrastructure"
+        path: "sdlc/devops/infrastructure-setup.md"
+        inputs:
+          cloud_provider: "{{project.cloud_provider}}"
+          services: "{{steps.4_system_design.output.service_boundaries}}"
+          database: "{{steps.6_database_design.output.database_schema}}"
+          scale_requirements: "{{project.scale}}"
+        required: true
+      - id: "ci_cd_pipeline"
+        path: "sdlc/devops/ci-cd-pipeline.md"
+        inputs:
+          language: "{{project.language}}"
+          test_files: "All generated tests"
+          deployment_target: "{{project.deployment_target}}"
+        required: true
+      - id: "monitoring"
+        path: "sdlc/devops/monitoring-alerting.md"
+        inputs:
+          services: "{{steps.4_system_design.output.service_boundaries}}"
+          slo_targets: "{{project.slo_targets}}"
+        required: true
+    outputs:
+      - infrastructure_code
+      - ci_cd_scripts
+      - monitoring_dashboards
+      - alerts_configuration
+    validation:
+      all_services_deployed: true
+    next_step: "16_deployment"
+
+  16_deployment:
+    name: "Production Deployment"
+    agent: "devops"
+    depends_on: ["15_devops"]
+    manual_confirmation: true
+    steps:
+      - "Run CI/CD pipeline"
+      - "Deploy to staging"
+      - "Run smoke tests"
+      - "Monitor metrics"
+      - "Deploy to production"
+      - "Verify health checks"
+    outputs:
+      - deployment_report
+      - service_urls
+      - monitoring_links
+    next_step: "17_handoff"
+
+  17_handoff:
+    name: "Project Handoff & Knowledge Transfer"
+    agent: "planner"
+    depends_on: ["16_deployment"]
+    outputs:
+      - project_status_report
+      - team_onboarding_guide
+      - runbook
+      - known_issues
+
+# ============================================================================
+# Workflow Completion
+# ============================================================================
+
+completion_criteria:
+  - all_requirements_met: true
+  - code_coverage: ">= 70%"
+  - e2e_tests_passing: true
+  - deployed_to_production: true
+  - monitoring_configured: true
+  - documentation_complete: true
+
+metrics:
+  velocity: "story points per sprint"
+  quality: "code coverage %"
+  deployment_frequency: "per day"
+  lead_time: "time from commit to production"
+  mttr: "mean time to recovery"

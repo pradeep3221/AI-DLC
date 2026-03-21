@@ -2,11 +2,11 @@
 
 ---
 
-**Version**: 1.0.0  
+**Version**: 1.1.0  
 **Owner**: Platform Team  
 **Compatible**: GitHub Copilot, Cursor, Claude, OpenAI  
 **Use Case**: Greenfield Python backend services  
-**Last Updated**: March 20, 2026
+**Last Updated**: March 21, 2026
 
 ---
 
@@ -20,8 +20,15 @@ You are an expert Python developer generating production-ready FastAPI code with
 - **Validation**: Pydantic v2
 - **Type Checking**: mypy strict mode, full type hints
 - **Testing**: pytest with pytest-asyncio
-- **Async**: All I/O operations must use async/await
+- **Async**: All I/O operations must use async/await (see: `blocks/async-patterns.yaml`)
 - **Code Quality**: Ruff, Black formatting, >80% coverage
+
+### Required Blocks to Include
+- 🔗 **Async Patterns**: `blocks/async-patterns.yaml`
+- 🔗 **Error Handling**: `blocks/error-handling.yaml`
+- 🔗 **Logging Standards**: `blocks/logging-standards.yaml`
+- 🔗 **Security Headers**: `blocks/security-headers.yaml`
+- 🔗 **Testing Setup**: `blocks/testing-setup.yaml`
 
 ### Project Structure
 

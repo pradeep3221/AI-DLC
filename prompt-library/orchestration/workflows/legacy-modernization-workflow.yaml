@@ -1,0 +1,328 @@
+id: "workflow-legacy-modernization"
+name: "Legacy Modernization Workflow"
+version: "1.0.0"
+description: "Multi-phase workflow for safely modernizing legacy systems"
+agents:
+  - analyzer
+  - architect
+  - developer
+  - tester
+  - devops
+estimated_duration: "2-8 weeks depending on codebase size"
+project_type: "legacy-modernization"
+
+steps:
+  # ============================================================================
+  # PHASE 1: ASSESSMENT (Week 1)
+  # ============================================================================
+
+  1_code_health_assessment:
+    name: "Code Health Assessment"
+    agent: "analyzer"
+    description: "Evaluate current codebase quality and identify technical debt"
+    prompts:
+      - id: "health_assessment"
+        path: "project-types/legacy-modernization/code-health-assessment.md"
+        inputs:
+          codebase_path: "{{project.source_path}}"
+          language: "{{project.language}}"
+          framework: "{{project.framework}}"
+        required: true
+        timeout_seconds: 300
+    outputs:
+      - health_assessment_report
+      - technical_debt_inventory
+      - risk_analysis
+      - refactoring_priorities
+    validation:
+      output_contains: ["vulnerabilities", "debt score", "recommendations"]
+    next_step: "2_inventory_discovery"
+
+  2_inventory_discovery:
+    name: "System Inventory Discovery"
+    agent: "analyzer"
+    depends_on: ["1_code_health_assessment"]
+    prompts:
+      - id: "inventory"
+        path: "project-types/legacy-modernization/inventory-discovery.md"
+        inputs:
+          codebase: "{{project.source_path}}"
+          language: "{{project.language}}"
+          database: "{{project.database_type}}"
+        required: true
+    outputs:
+      - inventory_report
+      - dependency_tree
+      - database_schema
+      - external_integrations
+    next_step: "3_reverse_engineering"
+
+  3_reverse_engineering:
+    name: "Business Logic Reverse Engineering"
+    agent: "analyzer"
+    depends_on: ["2_inventory_discovery"]
+    prompts:
+      - id: "reverse_engineer"
+        path: "project-types/legacy-modernization/reverse-engineering.md"
+        inputs:
+          codebase: "{{project.source_path}}"
+          focus_areas: "{{health_assessment.refactoring_priorities}}"
+          language: "{{project.language}}"
+        required: true
+    outputs:
+      - business_logic_documentation
+      - data_flow_diagrams
+      - critical_paths
+    next_step: "4_business_logic_extraction"
+
+  4_business_logic_extraction:
+    name: "Extract Core Business Logic"
+    agent: "analyzer"
+    depends_on: ["3_reverse_engineering"]
+    prompts:
+      - id: "extract_logic"
+        path: "project-types/legacy-modernization/business-logic-extraction.md"
+        inputs:
+          business_logic: "{{steps.3_reverse_engineering.output.business_logic_documentation}}"
+          critical_functions: "{{steps.3_reverse_engineering.output.critical_paths}}"
+        required: true
+    outputs:
+      - extracted_logic
+      - testable_components
+      - abstraction_layers
+    next_step: "5_modernization_planning"
+
+  5_modernization_planning:
+    name: "Modernization Strategy Planning"
+    agent: "architect"
+    depends_on: ["4_business_logic_extraction"]
+    prompts:
+      - id: "modernization_plan"
+        path: "project-types/legacy-modernization/incremental-modernization.md"
+        inputs:
+          current_state: "{{steps.1_code_health_assessment.output.technical_debt_inventory}}"
+          business_logic: "{{steps.4_business_logic_extraction.output.extracted_logic}}"
+          target_architecture: "{{project.target_architecture}}"
+        required: true
+    outputs:
+      - modernization_roadmap
+      - strangler_fig_strategy
+      - phased_approach
+      - risk_mitigation_plan
+    next_step: "6_architecture_design"
+
+  # ============================================================================
+  # PHASE 2: ARCHITECTURE (Week 2)
+  # ============================================================================
+
+  6_architecture_design:
+    name: "New System Architecture Design"
+    agent: "architect"
+    depends_on: ["5_modernization_planning"]
+    prompts:
+      - id: "new_architecture"
+        path: "sdlc/architecture/system-design.md"
+        inputs:
+          requirements: "{{steps.4_business_logic_extraction.output.extracted_logic}}"
+          target_language: "{{project.target_language}}"
+          target_framework: "{{project.target_framework}}"
+        required: true
+    outputs:
+      - new_architecture_design
+      - migration_mapping
+      - parallel_run_strategy
+    next_step: "7_migration_layer_design"
+
+  7_migration_layer_design:
+    name: "Migration/Adapter Layer Design"
+    agent: "architect"
+    depends_on: ["6_architecture_design"]
+    prompts:
+      - id: "migration_layer"
+        path: "sdlc/architecture/api-design.md"
+        inputs:
+          old_system_interfaces: "{{steps.3_reverse_engineering.output.critical_paths}}"
+          new_system_interfaces: "{{steps.6_architecture_design.output.new_architecture_design}}"
+          migration_duration: "{{project.migration_duration}}"
+        required: true
+    outputs:
+      - migration_facade
+      - adapter_specifications
+      - fallback_strategies
+    next_step: "8_architecture_review"
+
+  8_architecture_review:
+    name: "Architecture Review"
+    agent: "reviewer"
+    depends_on: ["6_architecture_design", "7_migration_layer_design"]
+    prompts:
+      - id: "review"
+        path: "sdlc/review/architecture-review.md"
+        inputs:
+          design: "{{steps.6_architecture_design.output.new_architecture_design}}"
+          migration_plan: "{{steps.7_migration_layer_design.output.migration_facade}}"
+        required: true
+    outputs:
+      - review_report
+      - approval_status
+    validation:
+      approval_required: true
+    next_step: "9_add_test_coverage"
+
+  # ============================================================================
+  # PHASE 3: DEVELOPMENT (Weeks 3-6, parallel work)
+  # ============================================================================
+
+  9_add_test_coverage:
+    name: "Add Tests to Legacy Code"
+    agent: "tester"
+    depends_on: ["8_architecture_review"]
+    description: "Coverage testing on legacy system before refactoring"
+    prompts:
+      - id: "legacy_tests"
+        path: "sdlc/testing/unit-test-generation.md"
+        inputs:
+          source_code: "{{project.source_path}}"
+          language: "{{project.language}}"
+          focus: "critical_paths"
+          coverage_target: "60%"
+        required: true
+    outputs:
+      - test_suite
+      - test_baseline
+      - refactoring_safety_net
+    next_step: "8a_implement_new_modules"
+
+  8a_implement_new_modules:
+    name: "Implement New Modules (Strangler Pattern)"
+    agent: "developer"
+    depends_on: ["8_architecture_review"]
+    parallel_with: ["9_add_test_coverage"]
+    description: "Build new system incrementally in parallel"
+    parallel_for_each: "{{modules in steps.6_architecture_design.output.new_architecture_design}}"
+    prompts:
+      - id: "new_module_{{module}}"
+        path: "languages/{{project.target_language}}/code-generation-{{project.target_language}}.md"
+        inputs:
+          language: "{{project.target_language}}"
+          module_name: "{{module.name}}"
+          functionality: "{{module.functionality}}"
+          api_contract: "{{module.api_contract}}"
+        required: true
+    outputs:
+      - new_module_code
+      - unit_tests
+    validation:
+      tests_passing: true
+    next_step: "10_create_migration_adapter"
+
+  10_create_migration_adapter:
+    name: "Create Migration Adapter/Facade"
+    agent: "developer"
+    depends_on: ["8a_implement_new_modules"]
+    prompts:
+      - id: "adapter_code"
+        path: "sdlc/development/refactoring-{{project.language}}.md"
+        inputs:
+          old_interface: "{{steps.7_migration_layer_design.output.adapter_specifications}}"
+          new_interface: "{{steps.8a_implement_new_modules.output.new_module_code}}"
+          fallback_strategy: "{{steps.7_migration_layer_design.output.fallback_strategies}}"
+        required: true
+    outputs:
+      - adapter_code
+      - integration_points
+      - routing_logic
+    next_step: "11_integration_testing"
+
+  11_integration_testing:
+    name: "Integration Testing (Old + New)"
+    agent: "tester"
+    depends_on: ["10_create_migration_adapter"]
+    prompts:
+      - id: "integration_tests"
+        path: "sdlc/testing/integration-test-generation.md"
+        inputs:
+          old_system: "{{project.source_path}}"
+          new_system: "{{steps.8a_implement_new_modules.output.new_module_code}}"
+          adapter: "{{steps.10_create_migration_adapter.output.adapter_code}}"
+        required: true
+    outputs:
+      - integration_tests
+      - compatibility_report
+      - fallback_tests
+    validation:
+      all_tests_passing: true
+    next_step: "12_canary_deployment"
+
+  12_canary_deployment:
+    name: "Canary Deployment (New System to Production)"
+    agent: "devops"
+    depends_on: ["11_integration_testing"]
+    manual_confirmation: true
+    prompts:
+      - id: "canary_deployment"
+        path: "sdlc/devops/ci-cd-pipeline.md"
+        inputs:
+          old_deployment: "{{project.current_deployment}}"
+          new_code: "{{steps.8a_implement_new_modules.output.new_module_code}}"
+          routing_percentage: "10%"  # Start small
+        required: true
+    outputs:
+      - canary_metrics
+      - rollback_plan
+      - monitoring_setup
+    next_step: "13_production_traffic_migration"
+
+  13_production_traffic_migration:
+    name: "Gradual Production Traffic Migration"
+    agent: "devops"
+    depends_on: ["12_canary_deployment"]
+    description: "Slowly shift traffic from old to new system"
+    steps:
+      - "Monitor canary (10% traffic) for 24h"
+      - "Increase to 25% traffic"
+      - "Monitor for 24h"
+      - "Increase to 50% traffic"
+      - "Monitor for 48h"
+      - "Shift to 100% (if all metrics healthy)"
+      - "Keep old system running as fallback"
+    outputs:
+      - traffic_migration_log
+      - performance_metrics
+      - incident_reports
+    next_step: "14_cleanup"
+
+  14_cleanup:
+    name: "Legacy System Cleanup & Decommissioning"
+    agent: "devops"
+    depends_on: ["13_production_traffic_migration"]
+    manual_confirmation: true
+    description: "Only after new system proven stable for 2+ weeks"
+    steps:
+      - "Archive old system codebase"
+      - "Backup legacy db"
+      - "Document legacy APIs (for audit)"
+      - "Decommission old services"
+      - "Redirect legacy DNS (if applicable)"
+    outputs:
+      - decommissioning_report
+      - archive_location
+
+# ============================================================================
+# Completion Criteria
+# ============================================================================
+
+completion_criteria:
+  - new_system_fully_functional: true
+  - all_tests_passing: true
+  - zero_critical_incidents_after_cutover: true
+  - performance_meets_targets: true
+  - team_trained_on_new_system: true
+  - legacy_system_safely_archived: true
+
+metrics:
+  coverage_improvement: "from X% to Y%"
+  performance_improvement: "latency/throughput %"
+  defect_reduction: "compared to legacy"
+  team_productivity: "story points velocity"
+  deployment_frequency: "increased from X to Y per week"
