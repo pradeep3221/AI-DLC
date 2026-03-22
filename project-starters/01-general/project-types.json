@@ -178,6 +178,15 @@
         "Dataverse solution packaging",
         "ALM pipeline for solution deployment"
       ]
+    },
+    {
+      "id": "Brownfield",
+      "name": "Brownfield",
+      "priority": 1,
+      "status": "backlog",
+      "description": "N",
+      "starterNeeds": [
+      ]
     }
   ]
 }
